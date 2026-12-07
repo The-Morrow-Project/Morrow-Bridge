@@ -38,7 +38,7 @@
 
 import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
-import { existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, realpathSync, rmSync, writeFileSync } from "node:fs";
 import http from "node:http";
 import { createRequire } from "node:module";
 import { tmpdir } from "node:os";
@@ -62,6 +62,11 @@ const { AppUpdater } = installerRequire("electron-updater");
 const updaterRuntime = createRequire(installerRequire.resolve("electron-updater"))("builder-util-runtime");
 const { createElectronUpdaterAdapter } = installerRequire("./shared/electron-updater-adapter.cjs");
 const { createUpdateAttemptStore, createUpdateController } = installerRequire("./shared/updates.cjs");
+const {
+  hardenPrivateDirectory,
+  privateDirectoryAccessAccepted,
+  privateFileAccessAccepted,
+} = await import("../../packages/gateway-core/dist/private-file-access.js");
 
 const FEED_ID = "morrow-local-harness";
 const CACHE_DIRECTORY_NAME = "morrow-update-harness";
@@ -229,13 +234,20 @@ async function startFeed(t, routes) {
  * `electron-updater/out/ElectronAppAdapter.js` exposes, with nothing added.
  */
 function updateHarness(t, { feedUrl, currentVersion = CURRENT_VERSION, platform = "darwin", arch = "arm64", testPlatform = null }) {
-  const directory = mkdtempSync(join(tmpdir(), "morrow-update-harness-"));
+  const directory = realpathSync(mkdtempSync(join(tmpdir(), "morrow-update-harness-")));
   t.after(() => rmSync(directory, { recursive: true, force: true }));
   const stateDirectory = join(directory, "State");
   const configPath = join(directory, "app-update.yml");
   mkdirSync(join(directory, "UserData"), { recursive: true });
   mkdirSync(join(directory, "Caches"), { recursive: true });
   mkdirSync(stateDirectory, { recursive: true, mode: 0o700 });
+  if (process.platform === "win32") {
+    assert.equal(
+      hardenPrivateDirectory(stateDirectory, { trustedRoot: directory }),
+      true,
+      "the harness state directory must be restricted on Windows"
+    );
+  }
   writeFileSync(configPath, [
     "provider: generic",
     `url: ${feedUrl}`,
@@ -272,7 +284,17 @@ function updateHarness(t, { feedUrl, currentVersion = CURRENT_VERSION, platform 
   const controller = createUpdateController({
     adapter,
     policy: { enabled: true, automatic: true, allowPrerelease: false, feed: { id: FEED_ID } },
-    updateAttempts: createUpdateAttemptStore({ stateDirectory }),
+    updateAttempts: createUpdateAttemptStore({
+      stateDirectory,
+      trustedRoot: directory,
+      ...(process.platform === "win32" ? {
+        windowsPrivateAccess: {
+          privateDirectoryAccessAccepted,
+          privateFileAccessAccepted,
+          hardenPrivateDirectory
+        }
+      } : {})
+    }),
     // Every case starts with an empty state directory, so no attempt record
     // exists to resolve and this confirmation is never consulted. The store is
     // here because the install path writes the record through it.

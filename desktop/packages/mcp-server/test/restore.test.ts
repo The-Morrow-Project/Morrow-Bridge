@@ -562,6 +562,7 @@ describe("live restore planning without stubs", () => {
         token,
         extensionId,
         catalogDigest,
+        restorePreimage: false,
         bindings: [{
           sourceBindingId,
           provider: "canvas",

@@ -551,8 +551,19 @@ test("the Claude proof stand-in refuses a taskkill that is not a tree kill", asy
 });
 
 test("Windows Claude setup opens the prepared bundle and reveals only its own extension file", async (t) => {
-  const root = await fs.mkdtemp(path.join(os.tmpdir(), "morrow-claude-desktop-open-"));
+  const root = await fs.realpath(await fs.mkdtemp(path.join(os.tmpdir(), "morrow-claude-desktop-open-")));
   t.after(() => fs.rm(root, { recursive: true, force: true }));
+  const coreRoot = path.join(root, "Payload", "app", "node_modules", "@morrow", "gateway-core");
+  const coreDist = path.join(coreRoot, "dist");
+  await fs.mkdir(coreDist, { recursive: true });
+  await fs.writeFile(path.join(coreRoot, "package.json"), `${JSON.stringify({ name: "@morrow/gateway-core", type: "module" })}\n`);
+  await fs.writeFile(path.join(coreDist, "index.js"), [
+    "export function privateFileAccessAccepted() { return true; }",
+    "export function privateDirectoryAccessAccepted() { return true; }",
+    "export function hardenPrivateDirectory() { return true; }",
+    "export function hardenPrivateFile() { return true; }",
+    ""
+  ].join("\n"));
   const installer = controller(root, { isCurrentClaudeDesktopSetup: async () => true });
   installer.platform = "win32";
   let bundle = path.join(installer.paths.state, "ClaudeDesktop", "setup-fixture", "Morrow.mcpb");

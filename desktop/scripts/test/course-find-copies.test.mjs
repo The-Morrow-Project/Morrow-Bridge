@@ -202,9 +202,18 @@ test("an AbortSignal timeout stops subsequent reads and never claims no copies",
       return [];
     },
   }));
-  const result = await findCourseCopies(runtime, {
-    source_binding_id: "canvas:school:42", course_id: COURSE, needle_kind: "url", needle: OLD,
-  }, { signal: AbortSignal.timeout(25) });
+  // AbortSignal.timeout() does not hold the event loop open, and the pending read never settles on its
+  // own, so a referenced timer drives the abort to keep the test from ending before the signal fires.
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(new DOMException("The operation timed out.", "TimeoutError")), 25);
+  let result;
+  try {
+    result = await findCourseCopies(runtime, {
+      source_binding_id: "canvas:school:42", course_id: COURSE, needle_kind: "url", needle: OLD,
+    }, { signal: controller.signal });
+  } finally {
+    clearTimeout(timer);
+  }
   assert.equal(assignmentsCalled, false);
   assert.equal(result.complete, false);
   assert.equal(result.reason, "deadline_reached");

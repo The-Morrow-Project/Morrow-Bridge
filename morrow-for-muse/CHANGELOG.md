@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.4.16 (2026-12-06)
+## 0.4.16 (2026-12-07)
 
 Install `morrow-muse-connector-0.4.16.zip` from the `muse/v0.4.16`
 release and verify it with `SHA256SUMS` before unzipping, as described

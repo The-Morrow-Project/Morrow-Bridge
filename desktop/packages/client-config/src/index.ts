@@ -651,13 +651,13 @@ function assertDirectory(path: string, label: string): void {
 function canonicalDirectory(path: string, label: string): string {
   const absolute = exactAbsolutePath(path, label);
   assertDirectory(absolute, label);
-  return realpathSync(absolute);
+  return realpathSync.native(absolute);
 }
 
 function canonicalRegularFile(path: string, label: string): string {
   const absolute = exactAbsolutePath(path, label);
   assertRegularFile(absolute, label);
-  return realpathSync(absolute);
+  return realpathSync.native(absolute);
 }
 
 function exactExecutable(path: string, label: string): string {
@@ -1237,7 +1237,7 @@ export function morrowClientConfigPath(input: MorrowClientConfigLocation): strin
       const codexHome = input.codexHomeDirectory ?? process.env.CODEX_HOME;
       if (scope !== "user" || !codexHome) return join(root(), ".codex", "config.toml");
       try {
-        const canonical = realpathSync(codexHome);
+        const canonical = realpathSync.native(codexHome);
         if (!statSync(canonical).isDirectory()) throw new Error("not a directory");
         return join(canonical, "config.toml");
       } catch {

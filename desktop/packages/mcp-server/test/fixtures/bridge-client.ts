@@ -69,6 +69,8 @@ export class BridgeServerAuthenticationError extends Error {
 export interface BridgeTestClientOptions {
   /** Synthetic datasets have no deleted enrollments unless this fixture overrides them. False routes history to onCommand. */
   readonly deletedEnrollmentHistory?: false | ((command: BridgeCommand) => JsonObject);
+  /** Verified Canvas writes probe restore_preimage_get unless overridden or disabled with false. */
+  readonly restorePreimage?: false | ((command: BridgeCommand) => JsonObject);
   readonly port: number;
   readonly token: string;
   readonly extensionId: string;
@@ -109,7 +111,12 @@ export class BridgeTestClient {
   private closeInfo: BridgeCloseInfo | null = null;
   private socketError: Error | null = null;
 
-  constructor(readonly socket: WebSocket, private readonly timeoutMs: number, private readonly deletedEnrollmentHistory?: false | ((command: BridgeCommand) => JsonObject)) {
+  constructor(
+    readonly socket: WebSocket,
+    private readonly timeoutMs: number,
+    private readonly deletedEnrollmentHistory?: false | ((command: BridgeCommand) => JsonObject),
+    private readonly restorePreimage?: false | ((command: BridgeCommand) => JsonObject),
+  ) {
     socket.on("message", (raw) => this.receive(raw.toString()));
     socket.on("error", (error: Error) => {
       this.socketError = new Error(`the bridge socket failed: ${error.message}`);
@@ -294,6 +301,13 @@ export class BridgeTestClient {
         });
         continue;
       }
+      if (this.restorePreimage !== false && command.kind === "restore_preimage_get") {
+        this.commands.shift();
+        this.respond(command, this.restorePreimage ? this.restorePreimage(command) : {
+          schema: "morrow.bridge.restore-preimage.v1", found: false,
+        });
+        continue;
+      }
       if (this.handlers.size === 0) return;
       this.commands.shift();
       for (const handler of this.handlers) handler(command);
@@ -349,7 +363,7 @@ export async function connectBridgeTestClient(options: BridgeTestClientOptions):
   const socket = new WebSocket(`ws://127.0.0.1:${options.port}${BRIDGE_PATH}`, {
     origin: options.origin ?? `chrome-extension://${options.extensionId}`,
   });
-  const client = new BridgeTestClient(socket, options.timeoutMs ?? BRIDGE_TEST_WAIT_MS, options.deletedEnrollmentHistory);
+  const client = new BridgeTestClient(socket, options.timeoutMs ?? BRIDGE_TEST_WAIT_MS, options.deletedEnrollmentHistory, options.restorePreimage);
   try {
     await client.opened();
     const authentication = {

@@ -100,7 +100,8 @@ export type BlackboardApiFailureCode =
   // Morrow could not use its own durable record of the Blackboard changes it has
   // already sent. Reads are unaffected; every change is refused.
   | "blackboard_effect_record_unavailable"
-  | "blackboard_patch_review_required";
+  | "blackboard_patch_review_required"
+  | "learner_label_in_write";
 
 /**
  * Whether a failed Blackboard call had already sent its provider change.

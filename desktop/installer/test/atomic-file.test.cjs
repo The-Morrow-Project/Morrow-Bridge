@@ -149,6 +149,36 @@ test("copyFileAtomic copies through a temporary and leaves the source alone", as
   assert.deepEqual(await entries(directory), ["destination", "source"]);
 });
 
+test("copyFileAtomic copies a read-only source without opening the temporary read-only for sync", async (t) => {
+  const directory = await root(t);
+  const source = path.join(directory, "source");
+  const destination = path.join(directory, "destination");
+  await fs.writeFile(source, "readonly source bytes");
+  if (process.platform !== "win32") await fs.chmod(source, 0o444);
+  const realOpen = fs.open;
+  const openedTemporaryModes = [];
+  fs.open = async (target, flags, ...rest) => {
+    const handle = await realOpen(target, flags, ...rest);
+    if (String(target) !== source && String(target) !== directory) {
+      openedTemporaryModes.push(flags);
+      const realSync = handle.sync.bind(handle);
+      handle.sync = async () => {
+        if (flags === "r") throw Object.assign(new Error("EPERM: operation not permitted, fsync"), { code: "EPERM" });
+        return realSync();
+      };
+    }
+    return handle;
+  };
+  try {
+    await copyFileAtomic(source, destination);
+  } finally {
+    fs.open = realOpen;
+    if (process.platform !== "win32") await fs.chmod(source, 0o600).catch(() => {});
+  }
+  assert.equal(await fs.readFile(destination, "utf8"), "readonly source bytes");
+  assert.ok(openedTemporaryModes.length > 0 && !openedTemporaryModes.includes("r"));
+});
+
 test("classifyFileFault names the six file faults and no others", () => {
   assert.equal(classifyFileFault(Object.assign(new Error("busy"), { code: "EBUSY" })), "file_busy");
   assert.equal(classifyFileFault(Object.assign(new Error("denied"), { code: "EACCES" })), "no_permission");

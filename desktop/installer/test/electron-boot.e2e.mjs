@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
 import { existsSync, readFileSync } from "node:fs";
 import { createRequire } from "node:module";
-import { chmod, cp, mkdir, mkdtemp, readFile, readdir, rm, stat, writeFile } from "node:fs/promises";
+import { chmod, cp, mkdir, mkdtemp, readFile, readdir, realpath, rm, stat, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { dirname, join, resolve, sep } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
@@ -179,7 +179,7 @@ async function stagePayload(root) {
  * the packaged build carries. Linux is not a shipped desktop target, so the
  * same harness narrows only the updater adapter's platform gate there.
  */
-async function harnessDirectory(root, { manifestSha256, nodeSha256 }) {
+async function harnessDirectory(root, appData, userDataDir, { manifestSha256, nodeSha256 }) {
   const directory = join(root, "harness");
   await mkdir(directory, { recursive: true, mode: 0o700 });
   await writeFile(
@@ -209,7 +209,10 @@ Module._load = function (request, parent, isMain) {
   await writeFile(
     join(directory, "main.cjs"),
     `"use strict";
-${linuxShim}const installerPackage = require(${JSON.stringify(INSTALLER_PACKAGE)});
+${linuxShim}const { app: harnessApp } = require("electron");
+harnessApp.setPath("appData", ${JSON.stringify(appData)});
+harnessApp.setPath("userData", ${JSON.stringify(userDataDir)});
+const installerPackage = require(${JSON.stringify(INSTALLER_PACKAGE)});
 installerPackage.morrow = {
   ...(installerPackage.morrow || {}),
   mcpRuntime: {
@@ -247,12 +250,13 @@ async function waitForExit(child) {
   }
 }
 
-const root = await mkdtemp(join(tmpdir(), "morrow-electron-boot-"));
+const root = await realpath(await mkdtemp(join(tmpdir(), "morrow-electron-boot-")));
 const home = join(root, "home");
 const appData = join(root, "appdata");
+const userDataDir = join(appData, "Morrow");
 const localAppData = join(root, "localappdata");
 const temp = join(root, "temp");
-for (const directory of [home, appData, localAppData, temp]) {
+for (const directory of [home, appData, userDataDir, localAppData, temp]) {
   await mkdir(directory, { recursive: true, mode: 0o700 });
 }
 
@@ -261,7 +265,7 @@ assert.equal(inside(root, appData), true);
 assert.notEqual(resolve(home), resolve(process.env.HOME || ""));
 
 const seeded = await stagePayload(root);
-const harness = await harnessDirectory(root, seeded);
+const harness = await harnessDirectory(root, appData, userDataDir, seeded);
 
 const environment = { ...process.env };
 for (const name of ["MORROW_INSTALLER_TEST_MODE", "MORROW_INSTALLER_PAYLOAD"]) delete environment[name];
@@ -297,7 +301,7 @@ let receipt = null;
 try {
   application = await _electron.launch({
     executablePath: electronExecutable,
-    args: [harness],
+    args: [harness, `--user-data-dir=${userDataDir}`],
     cwd: INSTALLER_ROOT,
     env: environment,
     timeout: BOOT_TIMEOUT_MS
@@ -324,7 +328,7 @@ try {
   const renderedTitle = (await page.locator("#action-title").textContent()).trim();
   assert.equal(renderedTitle, expected.title, "the setup view must render the state's real first action");
   assert.equal(renderedTitle, "Choose your assistant.", "the fresh profile must render the real first action");
-  assert.equal((await page.locator("#setup-title").textContent()).trim(), "Connect your assistant to your courses");
+  assert.equal((await page.locator("#page-title").textContent()).trim(), "Connect your assistant to your courses");
 
   const session = await page.context().newCDPSession(page);
   const screenshots = [];
@@ -359,8 +363,9 @@ try {
 
   const pageTitle = await page.title();
   const userData = await application.evaluate(({ app }) => app.getPath("userData"));
-  assert.equal(inside(root, userData), true, "the app must keep its profile inside the throwaway root");
-  assert.notEqual(resolve(userData), resolve(process.env.HOME || ""));
+  const canonicalUserData = await realpath(userData).catch(() => userData);
+  assert.equal(inside(root, canonicalUserData), true, "the app must keep its profile inside the throwaway root");
+  assert.notEqual(resolve(canonicalUserData), resolve(process.env.HOME || ""));
 
   const child = application.process();
   await application.close();

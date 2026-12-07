@@ -47,22 +47,22 @@ const COPY = {
   bridge_not_connected: {
     title: "Morrow is not running on this computer",
     detail: "Morrow Bridge asked the Morrow app on this computer to start a connection, and nothing answered.",
-    action: "Open the Morrow app, then select Pair Morrow again.",
+    action: "Open the Morrow app, then select Connect the Morrow app again.",
   },
   bridge_pairing_refused: {
     title: "Morrow answered but did not start a connection",
     detail: "The Morrow app on this computer answered Morrow Bridge, and it did not start a new connection.",
-    action: "Quit and reopen the Morrow app, then select Pair Morrow again.",
+    action: "Quit and reopen the Morrow app, then select Connect the Morrow app again.",
   },
   bridge_pairing_folder_unconfirmed: {
     title: "Morrow could not confirm this copy of Morrow Bridge",
     detail: "Morrow connects only the Morrow Bridge that Chrome loaded from the folder Morrow set up on this computer, and this copy did not prove it came from that folder.",
-    action: "In the Morrow app, select Show Bridge folder. Load that folder with Load unpacked on the Chrome extensions page, then select Pair Morrow again.",
+    action: "In the Morrow app, select Show Bridge folder. Load that folder with Load unpacked on the Chrome extensions page, then select Connect the Morrow app again.",
   },
   bridge_pairing_sender_refused: {
-    title: "Pair Morrow was not started from Morrow Bridge",
-    detail: "Morrow Bridge starts a connection only when you select Pair Morrow in its popup or its setup guide.",
-    action: "Open the Morrow Bridge popup and select Pair Morrow.",
+    title: "The connection was not started from Morrow Bridge",
+    detail: "Morrow Bridge starts a connection only when you select Connect the Morrow app in its popup or its setup guide.",
+    action: "Open the Morrow Bridge popup and select Connect the Morrow app.",
   },
   bridge_consent_sender_refused: {
     title: "Consent was not withdrawn from Courses & access",
@@ -82,32 +82,32 @@ const COPY = {
   bridge_not_paired: {
     title: "Morrow Bridge is not connected to Morrow in this profile yet",
     detail: "This Chrome profile has no saved connection to Morrow, so there is no connection to move here.",
-    action: "Connect this profile first: select Pair Morrow in the Morrow Bridge popup, then choose Use Morrow in this profile if Morrow is still in another profile.",
+    action: "Connect this profile first: select Connect the Morrow app in the Morrow Bridge popup, then choose Use Morrow in this profile if Morrow is still in another profile.",
   },
   bridge_pairing_response_timeout: {
     title: "Morrow did not answer in time",
     detail: "Morrow Bridge reached the Morrow app on this computer, and the app did not finish answering in time, so nothing was connected.",
-    action: "Check that the Morrow app is open and responding, then select Pair Morrow again.",
+    action: "Check that the Morrow app is open and responding, then select Connect the Morrow app again.",
   },
   bridge_pairing_response_interrupted: {
-    title: "Pair Morrow stopped before it finished",
+    title: "Connecting the Morrow app stopped before it finished",
     detail: "Morrow Bridge was disconnected, or course data use was no longer accepted, while it waited for the Morrow app, so nothing was connected.",
-    action: "Select Pair Morrow again when you want Morrow Bridge to connect.",
+    action: "Select Connect the Morrow app again when you want Morrow Bridge to connect.",
   },
   bridge_pairing_response_invalid: {
-    title: "Morrow Bridge could not read the answer to Pair Morrow",
+    title: "Morrow Bridge could not read the Morrow app's answer",
     detail: "The answer from the Morrow app's address on this computer is not in the form this Morrow Bridge uses, so nothing was connected. The Morrow app may be a different version, or another program may be answering at that address.",
-    action: "Quit and reopen the Morrow app, then select Pair Morrow again. If this continues, follow the Morrow Bridge step in the Morrow app.",
+    action: "Quit and reopen the Morrow app, then select Connect the Morrow app again. If this continues, follow the Morrow Bridge step in the Morrow app.",
   },
   bridge_pairing_response_too_large: {
-    title: "The answer to Pair Morrow was too large to come from Morrow",
+    title: "The Morrow app's answer was too large to come from Morrow",
     detail: "The answer from the Morrow app's address on this computer was far larger than Morrow's answer, so Morrow Bridge stopped reading it and connected nothing. Another program may be answering at that address.",
-    action: "Restart your computer, open the Morrow app, then select Pair Morrow again.",
+    action: "Restart your computer, open the Morrow app, then select Connect the Morrow app again.",
   },
   bridge_pairing_superseded: {
-    title: "A newer Pair Morrow replaced this one",
-    detail: "Pair Morrow was selected again, or Morrow Bridge was disconnected, while this one waited for the Morrow app. Morrow Bridge keeps only the newest request, so this one connected nothing.",
-    action: "Open the Morrow Bridge popup to see whether Morrow is connected. If it is not, select Pair Morrow once.",
+    title: "A newer connection request replaced this one",
+    detail: "Connect the Morrow app was selected again, or Morrow Bridge was disconnected, while this one waited for the Morrow app. Morrow Bridge keeps only the newest request, so this one connected nothing.",
+    action: "Open the Morrow Bridge popup to see whether Morrow is connected. If it is not, select Connect the Morrow app once.",
   },
   bridge_version_mismatch: {
     title: "Morrow and Morrow Bridge versions do not match",

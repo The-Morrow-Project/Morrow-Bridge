@@ -42,7 +42,7 @@
     "moodle-site-inventory-read.js": "3852c0ebcd2fe62f69b3be3b22e1ee1708bb7b8e208105b70d70948de28785de",
     "moodle-subsection-executor.js": "3aaa51907ca68b14b184fc168154f47c98997dbd600acf4040bcf41a7b4e744d",
     "moodle-workshop-executor.js": "7eab3a80247564234f124d4c694c28d020a36e66e007e5f30421a877ac384f14",
-    "service-worker.js": "9576b63eab6bf3f6d2e573da67379c3b49370e283b7df758e2c81d27cf69ee7f"
+    "service-worker.js": "2c308e4a2c02f65c8ceb17965e4223de1da718f2d0521dd459d0e33da9178d8b"
   },
   "operations": {
     "moodle.ajax.core_backup.async_progress.backup.read.v1": {

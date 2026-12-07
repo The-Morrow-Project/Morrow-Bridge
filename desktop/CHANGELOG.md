@@ -2,7 +2,7 @@
 
 Release notes for Morrow Bridge for Mac and Windows. Blackboard is not shipped. Tags use the form `desktop/vX.Y.Z` (see [docs/versioning.md](../docs/versioning.md)). Published installers are on [GitHub Releases](https://github.com/The-Morrow-Project/Morrow-Bridge/releases). Releases before 1.0.5 have no entry here.
 
-## 1.0.17 (2026-12-06)
+## 1.0.17 (2026-12-07)
 
 ### Accessibility, Student View, and course image checks
 

@@ -1,5 +1,5 @@
 import { canonicalJson, isJsonObject, sha256Text, type JsonObject } from "@morrow/contracts";
-import { LearnerRoster, LearnerVault, redactLearnerEgress, resolveLearnerTokens, type LearnerIdentity, type LearnerScope } from "@morrow/gateway-core";
+import { LEARNER_LABEL_IN_WRITE_REFUSAL, LearnerRoster, LearnerVault, redactLearnerEgress, resolveLearnerTokens, type LearnerIdentity, type LearnerScope } from "@morrow/gateway-core";
 import { BlackboardLearnClient } from "./client.js";
 import { deriveBlackboardSourceBindingId } from "./binding.js";
 import { blackboardEffectGrantAccepted, type BlackboardEffectGrant } from "./effect-grant.js";
@@ -538,7 +538,10 @@ export class BlackboardLearnRuntime {
     const roster = await this.preparedRoster(scope, "read", { refresh: true }, signal);
     try {
       return { ...resolveLearnerTokens(textInput, this.learnerVault, roster.learnerScope, roster.learnerRoster), ...(learner_reference === undefined ? {} : { learner_reference }) } as JsonObject;
-    } catch {
+    } catch (error) {
+      if (error instanceof Error && error.message === "learner_label_in_write") {
+        throw new BlackboardApiError("learner_label_in_write", LEARNER_LABEL_IN_WRITE_REFUSAL);
+      }
       throw new BlackboardApiError("blackboard_scope_binding_required", "A learner label does not resolve in this exact Blackboard course. Read the course roster again.");
     }
   }

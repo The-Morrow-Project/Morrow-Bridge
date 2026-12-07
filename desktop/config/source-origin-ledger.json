@@ -1,7 +1,7 @@
 {
   "schema": "morrow.source-origin-ledger.v1",
   "status": "unreviewed",
-  "candidateCommit": "e5f652db2fbe2349a47faa2a549c6fd91153048c",
+  "candidateCommit": "ec782c577dd7fc6f97baadccbe364280a7bf4628",
   "entries": [
     {
       "path": ".better-web-ui.md",
@@ -16,14 +16,14 @@
     },
     {
       "path": ".githooks/pre-commit",
-      "sourceCommit": "e5f652db2fbe2349a47faa2a549c6fd91153048c",
+      "sourceCommit": "3e1ca6b95f9a3bcc55f60ea91c6bdd8215cc94b9",
       "originalPath": ".githooks/pre-commit",
       "ownership": "new",
       "dependencies": [],
       "testMapping": [],
       "reviewer": null,
-      "beforeDigest": null,
-      "afterDigest": "e84e3fb3e695cf933d5096a4327a977ed1b3da3cd9422a3c92e058f0a947eb25"
+      "beforeDigest": "e84e3fb3e695cf933d5096a4327a977ed1b3da3cd9422a3c92e058f0a947eb25",
+      "afterDigest": "dcf50611d34234f31a3b22329ac0f975fdf22c264730ada33fd2e909bdebc3d0"
     },
     {
       "path": ".gitignore",
@@ -60,25 +60,25 @@
     },
     {
       "path": "ARCHITECTURE.md",
-      "sourceCommit": "e5f652db2fbe2349a47faa2a549c6fd91153048c",
+      "sourceCommit": "ec782c577dd7fc6f97baadccbe364280a7bf4628",
       "originalPath": "ARCHITECTURE.md",
       "ownership": "new",
       "dependencies": [],
       "testMapping": [],
       "reviewer": null,
-      "beforeDigest": null,
-      "afterDigest": "2dc940d52372ddeee991641b6a683ed9caca0864b1b779fd44d9ee5acacd21f9"
+      "beforeDigest": "2dc940d52372ddeee991641b6a683ed9caca0864b1b779fd44d9ee5acacd21f9",
+      "afterDigest": "b8bfed5a776d213c8f861fd516c8fc2b4f876dc670102c44c02be47e8a8e512b"
     },
     {
       "path": "CHANGELOG.md",
-      "sourceCommit": "e5f652db2fbe2349a47faa2a549c6fd91153048c",
+      "sourceCommit": "ef8336295f2f35043c0142ce886a5c3cc450090e",
       "originalPath": "CHANGELOG.md",
       "ownership": "new",
       "dependencies": [],
       "testMapping": [],
       "reviewer": null,
-      "beforeDigest": null,
-      "afterDigest": "f76c70ef03e3eb89ed760f8d76d4b993f38bf58ab28439cf70c4760514a1feda"
+      "beforeDigest": "f76c70ef03e3eb89ed760f8d76d4b993f38bf58ab28439cf70c4760514a1feda",
+      "afterDigest": "690fcb639f24f7f71161a4511aa1b4fb51b98fd1b6d32021d8b29c67b6524e94"
     },
     {
       "path": "LICENSE",
@@ -93,25 +93,25 @@
     },
     {
       "path": "LIMITATIONS.md",
-      "sourceCommit": "e5f652db2fbe2349a47faa2a549c6fd91153048c",
+      "sourceCommit": "ec782c577dd7fc6f97baadccbe364280a7bf4628",
       "originalPath": "LIMITATIONS.md",
       "ownership": "new",
       "dependencies": [],
       "testMapping": [],
       "reviewer": null,
-      "beforeDigest": null,
-      "afterDigest": "3a472c6f72d5e93fbfa0f95788f8fa062b1c4b92de3be1c7c9a471e31bbef829"
+      "beforeDigest": "9e8822190e156aa1e26899ee681bfe1049541ad2dcda6e40277bb1089d3ed331",
+      "afterDigest": "d5afd4e8ebb1f62c74263388a1dfc60d92827d0223e17933df919e1665099c7b"
     },
     {
       "path": "README.md",
-      "sourceCommit": "e5f652db2fbe2349a47faa2a549c6fd91153048c",
+      "sourceCommit": "ec782c577dd7fc6f97baadccbe364280a7bf4628",
       "originalPath": "README.md",
       "ownership": "new",
       "dependencies": [],
       "testMapping": [],
       "reviewer": null,
-      "beforeDigest": null,
-      "afterDigest": "bc7913077959fab8ea999c7437646ff76a20ba57b28db2767d9e6515e358d6e0"
+      "beforeDigest": "d525b59d27fc5ab7c17724225313d2739c084ce250e1bcf33f1e996cb02f44e2",
+      "afterDigest": "4870d389005de755ac00d60066db855a9042a63ecf516238e06bb532293a76df"
     },
     {
       "path": "SOURCE-ORIGIN.md",
@@ -181,14 +181,14 @@
     },
     {
       "path": "artifacts/moodle-browser/moodle-browser-routes.json",
-      "sourceCommit": "e5f652db2fbe2349a47faa2a549c6fd91153048c",
+      "sourceCommit": "e00576daa9649bbcf7445796108561f7fb75ad05",
       "originalPath": "artifacts/moodle-browser/moodle-browser-routes.json",
       "ownership": "new",
       "dependencies": [],
       "testMapping": [],
       "reviewer": null,
-      "beforeDigest": null,
-      "afterDigest": "8b7e9a31e90c7a8aaf88c77b308c0db171a286a31e0b91d957ec7ee3514e1d1f"
+      "beforeDigest": "8b7e9a31e90c7a8aaf88c77b308c0db171a286a31e0b91d957ec7ee3514e1d1f",
+      "afterDigest": "eaf21ec7a6575615fcc063226ac8226acc847c4a6c24d0588a1ac26d50fd1e17"
     },
     {
       "path": "config/appendix-c-path-map.json",
@@ -247,14 +247,14 @@
     },
     {
       "path": "config/source-rights.manifest.json",
-      "sourceCommit": "e5f652db2fbe2349a47faa2a549c6fd91153048c",
+      "sourceCommit": "3649285ec9dffe1ce09ae7231fd40f9cf9370b32",
       "originalPath": "config/source-rights.manifest.json",
       "ownership": "new",
       "dependencies": [],
       "testMapping": [],
       "reviewer": null,
-      "beforeDigest": null,
-      "afterDigest": "bd6c49fae10d42ddfc264f454693f54b144346261384ad22884a514941c3db62"
+      "beforeDigest": "9fbb00039c9e1260a53dfdc3731d1f5e4421770b4d634aa9b51479034286e1c8",
+      "afterDigest": "e7ef6c09179bdf7127a4dcd6abbcdf684c3535c41cc92ea7bc7a766ee914fd42"
     },
     {
       "path": "connector/extension-test/versioning.test.mjs",
@@ -643,14 +643,14 @@
     },
     {
       "path": "connector/extension/src/bridge-problem-copy.js",
-      "sourceCommit": "e5f652db2fbe2349a47faa2a549c6fd91153048c",
+      "sourceCommit": "ec782c577dd7fc6f97baadccbe364280a7bf4628",
       "originalPath": "connector/extension/src/bridge-problem-copy.js",
       "ownership": "new",
       "dependencies": [],
       "testMapping": [],
       "reviewer": null,
-      "beforeDigest": null,
-      "afterDigest": "723a5f1d58cfc5c944f6023e0c8eab2951ef2354132b95ef944fa9e385dd09f0"
+      "beforeDigest": "723a5f1d58cfc5c944f6023e0c8eab2951ef2354132b95ef944fa9e385dd09f0",
+      "afterDigest": "e36eee2ddb8ef169fcec7347e96d546ff817e2ea3f90ce7fc8d629c02864e76c"
     },
     {
       "path": "connector/extension/src/bridge-transport.js",
@@ -1424,14 +1424,14 @@
     },
     {
       "path": "connector/extension/src/service-worker.js",
-      "sourceCommit": "e5f652db2fbe2349a47faa2a549c6fd91153048c",
+      "sourceCommit": "3e1ca6b95f9a3bcc55f60ea91c6bdd8215cc94b9",
       "originalPath": "connector/extension/src/service-worker.js",
       "ownership": "new",
       "dependencies": [],
       "testMapping": [],
       "reviewer": null,
-      "beforeDigest": null,
-      "afterDigest": "9576b63eab6bf3f6d2e573da67379c3b49370e283b7df758e2c81d27cf69ee7f"
+      "beforeDigest": "9576b63eab6bf3f6d2e573da67379c3b49370e283b7df758e2c81d27cf69ee7f",
+      "afterDigest": "2c308e4a2c02f65c8ceb17965e4223de1da718f2d0521dd459d0e33da9178d8b"
     },
     {
       "path": "connector/extension/src/verification.js",
@@ -1556,14 +1556,14 @@
     },
     {
       "path": "connector/release-ledger.json",
-      "sourceCommit": "e5f652db2fbe2349a47faa2a549c6fd91153048c",
+      "sourceCommit": "ec782c577dd7fc6f97baadccbe364280a7bf4628",
       "originalPath": "connector/release-ledger.json",
       "ownership": "new",
       "dependencies": [],
       "testMapping": [],
       "reviewer": null,
-      "beforeDigest": null,
-      "afterDigest": "d74f880cb2253ec1d14ccfac45447181d40cdef4bb47eea469a6922612fe3094"
+      "beforeDigest": "1a268a94836cb74b0b196dd9c05cfba5c1358baa89790addf68eb8af4a0f27c2",
+      "afterDigest": "40a1a37e9a40b32b9dc4bd01909ff885a3f1b6a7aa65455f298bfdda1d6c4703"
     },
     {
       "path": "docs/architecture/ADR-001-federated-convergence.md",
@@ -2403,14 +2403,14 @@
     },
     {
       "path": "installer/shared/atomic-file.cjs",
-      "sourceCommit": "e5f652db2fbe2349a47faa2a549c6fd91153048c",
+      "sourceCommit": "3e1ca6b95f9a3bcc55f60ea91c6bdd8215cc94b9",
       "originalPath": "installer/shared/atomic-file.cjs",
       "ownership": "new",
       "dependencies": [],
       "testMapping": [],
       "reviewer": null,
-      "beforeDigest": null,
-      "afterDigest": "63c5f913d2df22e4918e9d2794150780eec96812a510077407215f0e9e117988"
+      "beforeDigest": "63c5f913d2df22e4918e9d2794150780eec96812a510077407215f0e9e117988",
+      "afterDigest": "b03b0393acb48557edeb3e10b68d60878623372b77205e11d062334bbc9845da"
     },
     {
       "path": "installer/shared/blackboard.cjs",
@@ -2667,14 +2667,14 @@
     },
     {
       "path": "installer/test/adversarial.test.cjs",
-      "sourceCommit": "e5f652db2fbe2349a47faa2a549c6fd91153048c",
+      "sourceCommit": "e00576daa9649bbcf7445796108561f7fb75ad05",
       "originalPath": "installer/test/adversarial.test.cjs",
       "ownership": "new",
       "dependencies": [],
       "testMapping": [],
       "reviewer": null,
-      "beforeDigest": null,
-      "afterDigest": "49693e78d758d1d6cd0ae11c2a5d82b3165ad4d27f4f729e8acba075035556a9"
+      "beforeDigest": "49693e78d758d1d6cd0ae11c2a5d82b3165ad4d27f4f729e8acba075035556a9",
+      "afterDigest": "32dc6116f9bc1371b1de8455afce16cb29d09ad43c3b9bff1044448affef2087"
     },
     {
       "path": "installer/test/app-location.test.cjs",
@@ -2711,14 +2711,14 @@
     },
     {
       "path": "installer/test/assistant-management.test.cjs",
-      "sourceCommit": "e5f652db2fbe2349a47faa2a549c6fd91153048c",
+      "sourceCommit": "e00576daa9649bbcf7445796108561f7fb75ad05",
       "originalPath": "installer/test/assistant-management.test.cjs",
       "ownership": "new",
       "dependencies": [],
       "testMapping": [],
       "reviewer": null,
-      "beforeDigest": null,
-      "afterDigest": "0cea6ca9a72ce56b5cf813118c80b313248bc940fd158c59fe5d2f7fe277724c"
+      "beforeDigest": "0cea6ca9a72ce56b5cf813118c80b313248bc940fd158c59fe5d2f7fe277724c",
+      "afterDigest": "f893e9a52ca853a3ea068b9a032297eab2147271a65e02fdcc1dc7d01f3e117c"
     },
     {
       "path": "installer/test/atomic-file-owner.test.cjs",
@@ -2733,14 +2733,14 @@
     },
     {
       "path": "installer/test/atomic-file.test.cjs",
-      "sourceCommit": "e5f652db2fbe2349a47faa2a549c6fd91153048c",
+      "sourceCommit": "3e1ca6b95f9a3bcc55f60ea91c6bdd8215cc94b9",
       "originalPath": "installer/test/atomic-file.test.cjs",
       "ownership": "new",
       "dependencies": [],
       "testMapping": [],
       "reviewer": null,
-      "beforeDigest": null,
-      "afterDigest": "873cdc9e2c569b74e94987a7fe22ed4a3ab3df19f1ea6aca3c5b56dda5f65535"
+      "beforeDigest": "873cdc9e2c569b74e94987a7fe22ed4a3ab3df19f1ea6aca3c5b56dda5f65535",
+      "afterDigest": "f1dd6985620b8ded8c83e4ddf96e854e1d35d59d4feb5b9549c71e350ac9ee19"
     },
     {
       "path": "installer/test/blackboard-payload.test.mjs",
@@ -2832,14 +2832,14 @@
     },
     {
       "path": "installer/test/claude-desktop.test.cjs",
-      "sourceCommit": "e5f652db2fbe2349a47faa2a549c6fd91153048c",
+      "sourceCommit": "e00576daa9649bbcf7445796108561f7fb75ad05",
       "originalPath": "installer/test/claude-desktop.test.cjs",
       "ownership": "new",
       "dependencies": [],
       "testMapping": [],
       "reviewer": null,
-      "beforeDigest": null,
-      "afterDigest": "0c589e05d905b507b82b7053955c6581fd8592148bd513f197471b454636d9e0"
+      "beforeDigest": "0c589e05d905b507b82b7053955c6581fd8592148bd513f197471b454636d9e0",
+      "afterDigest": "23b4fc5da5b9175f3ea857cf7399df556a34102e2afe00aef407699640bf81a7"
     },
     {
       "path": "installer/test/contract.test.cjs",
@@ -2887,14 +2887,14 @@
     },
     {
       "path": "installer/test/electron-boot.e2e.mjs",
-      "sourceCommit": "e5f652db2fbe2349a47faa2a549c6fd91153048c",
+      "sourceCommit": "e00576daa9649bbcf7445796108561f7fb75ad05",
       "originalPath": "installer/test/electron-boot.e2e.mjs",
       "ownership": "new",
       "dependencies": [],
       "testMapping": [],
       "reviewer": null,
-      "beforeDigest": null,
-      "afterDigest": "c2d80c48ba05a7e3e0e1e87922f434fa02d0922a06084fff099a609ff1c2ab5e"
+      "beforeDigest": "08474f445f37945599e44047ece37f6b11034dab298cf39000e7fc1fcca9d556",
+      "afterDigest": "2f0b124e2e516260a69dd2467f76555fd51ab8c91c08c8ca6d330a2ee6a66b9a"
     },
     {
       "path": "installer/test/electron-builder-config.test.cjs",
@@ -3063,14 +3063,14 @@
     },
     {
       "path": "installer/test/installer-controller.test.cjs",
-      "sourceCommit": "e5f652db2fbe2349a47faa2a549c6fd91153048c",
+      "sourceCommit": "e00576daa9649bbcf7445796108561f7fb75ad05",
       "originalPath": "installer/test/installer-controller.test.cjs",
       "ownership": "new",
       "dependencies": [],
       "testMapping": [],
       "reviewer": null,
-      "beforeDigest": null,
-      "afterDigest": "ac5159a0ae770e74e4bc548a195f00b99a891ec09996c34bd2c7309ddfb9ff04"
+      "beforeDigest": "ac5159a0ae770e74e4bc548a195f00b99a891ec09996c34bd2c7309ddfb9ff04",
+      "afterDigest": "0b533f980deae946c1b2cfa0e3c0e7865f3364734208b5064c42a025751abd12"
     },
     {
       "path": "installer/test/main-lifecycle.test.cjs",
@@ -3085,14 +3085,14 @@
     },
     {
       "path": "installer/test/private-access-windows.test.mjs",
-      "sourceCommit": "e5f652db2fbe2349a47faa2a549c6fd91153048c",
+      "sourceCommit": "e00576daa9649bbcf7445796108561f7fb75ad05",
       "originalPath": "installer/test/private-access-windows.test.mjs",
       "ownership": "new",
       "dependencies": [],
       "testMapping": [],
       "reviewer": null,
-      "beforeDigest": null,
-      "afterDigest": "e9fd38bf10cebf7d1a4a27f9faa8ac3303015909215cef0be876eb8fd936ae49"
+      "beforeDigest": "e9fd38bf10cebf7d1a4a27f9faa8ac3303015909215cef0be876eb8fd936ae49",
+      "afterDigest": "934ddaef850025ae9f0fed892cd94ce712842c7a335616423d00bdaa1101d231"
     },
     {
       "path": "installer/test/process-lifetime.test.cjs",
@@ -3959,7 +3959,7 @@
     },
     {
       "path": "packages/blackboard-learn-api/src/runtime.ts",
-      "sourceCommit": "e5f652db2fbe2349a47faa2a549c6fd91153048c",
+      "sourceCommit": "3e1ca6b95f9a3bcc55f60ea91c6bdd8215cc94b9",
       "originalPath": "packages/blackboard-learn-api/src/runtime.ts",
       "ownership": "new",
       "dependencies": [],
@@ -3968,8 +3968,8 @@
         "packages/blackboard-learn-api/test/blackboard-assignments.test.ts"
       ],
       "reviewer": null,
-      "beforeDigest": null,
-      "afterDigest": "dd6a6e932c53a40d8b422dcf6efcc00dd0bfec2de81bbac0452afac9152a74f0"
+      "beforeDigest": "dd6a6e932c53a40d8b422dcf6efcc00dd0bfec2de81bbac0452afac9152a74f0",
+      "afterDigest": "5d1f8c0269f06973189ba7caa224d8e25a3aab428127a893c7eb676503e2dc62"
     },
     {
       "path": "packages/blackboard-learn-api/src/server.ts",
@@ -3987,7 +3987,7 @@
     },
     {
       "path": "packages/blackboard-learn-api/src/types.ts",
-      "sourceCommit": "e5f652db2fbe2349a47faa2a549c6fd91153048c",
+      "sourceCommit": "3e1ca6b95f9a3bcc55f60ea91c6bdd8215cc94b9",
       "originalPath": "packages/blackboard-learn-api/src/types.ts",
       "ownership": "new",
       "dependencies": [],
@@ -3996,8 +3996,8 @@
         "packages/blackboard-learn-api/test/blackboard-assignments.test.ts"
       ],
       "reviewer": null,
-      "beforeDigest": null,
-      "afterDigest": "e551299895bf3614ae853665672dbe2c936d1a61e5963ecbfd805c651e21056c"
+      "beforeDigest": "e551299895bf3614ae853665672dbe2c936d1a61e5963ecbfd805c651e21056c",
+      "afterDigest": "39ac92f30f02efa0ae22b577cd7f5ea8207c4b38cc57657472dacce19d1ff75d"
     },
     {
       "path": "packages/blackboard-learn-api/test/blackboard-announcements.test.ts",
@@ -4155,14 +4155,14 @@
     },
     {
       "path": "packages/blackboard-learn-api/test/blackboard-privacy.test.ts",
-      "sourceCommit": "e5f652db2fbe2349a47faa2a549c6fd91153048c",
+      "sourceCommit": "3e1ca6b95f9a3bcc55f60ea91c6bdd8215cc94b9",
       "originalPath": "packages/blackboard-learn-api/test/blackboard-privacy.test.ts",
       "ownership": "new",
       "dependencies": [],
       "testMapping": [],
       "reviewer": null,
-      "beforeDigest": null,
-      "afterDigest": "643e299ee1bd28ec8d73073ac3423de3d0ced1e98d82a2ba3e3ead3761699a8f"
+      "beforeDigest": "643e299ee1bd28ec8d73073ac3423de3d0ced1e98d82a2ba3e3ead3761699a8f",
+      "afterDigest": "2ad3dfb60a68730a681ad83475f08eee793771d09f248d9d462d99c16f5a1b9b"
     },
     {
       "path": "packages/blackboard-learn-api/test/blackboard-provider-contract.test.ts",
@@ -4799,7 +4799,7 @@
     },
     {
       "path": "packages/client-config/src/index.ts",
-      "sourceCommit": "e5f652db2fbe2349a47faa2a549c6fd91153048c",
+      "sourceCommit": "e00576daa9649bbcf7445796108561f7fb75ad05",
       "originalPath": "packages/client-config/src/index.ts",
       "ownership": "new",
       "dependencies": [],
@@ -4808,8 +4808,8 @@
         "packages/client-config/test/client-config.test.ts"
       ],
       "reviewer": null,
-      "beforeDigest": null,
-      "afterDigest": "b4a5ed399ac78e013cad8d4400fb26291da2b9e3d88c1f3bf79510411fdbb581"
+      "beforeDigest": "b4a5ed399ac78e013cad8d4400fb26291da2b9e3d88c1f3bf79510411fdbb581",
+      "afterDigest": "13b5198b4cfb28b61a29cddf2dd5032b1d3f1014e3faa328e0057d00010377f5"
     },
     {
       "path": "packages/client-config/test/assistant-entry.test.ts",
@@ -4824,14 +4824,14 @@
     },
     {
       "path": "packages/client-config/test/client-config.test.ts",
-      "sourceCommit": "e5f652db2fbe2349a47faa2a549c6fd91153048c",
+      "sourceCommit": "e00576daa9649bbcf7445796108561f7fb75ad05",
       "originalPath": "packages/client-config/test/client-config.test.ts",
       "ownership": "new",
       "dependencies": [],
       "testMapping": [],
       "reviewer": null,
-      "beforeDigest": null,
-      "afterDigest": "20f959ed36479801bf6fdd684567a55c71177f268f65dee4d43bfaa61d4583e8"
+      "beforeDigest": "20f959ed36479801bf6fdd684567a55c71177f268f65dee4d43bfaa61d4583e8",
+      "afterDigest": "4ddb08e49c6b90e10ec99618a0899a7d061f945965605b70e4249ea3df0afc86"
     },
     {
       "path": "packages/client-config/test/client-route.test.ts",
@@ -6583,7 +6583,7 @@
     },
     {
       "path": "packages/mcp-server/src/runtime.ts",
-      "sourceCommit": "e5f652db2fbe2349a47faa2a549c6fd91153048c",
+      "sourceCommit": "3e1ca6b95f9a3bcc55f60ea91c6bdd8215cc94b9",
       "originalPath": "packages/mcp-server/src/runtime.ts",
       "ownership": "new",
       "dependencies": [],
@@ -6592,8 +6592,8 @@
         "packages/mcp-server/test/approval-context.test.ts"
       ],
       "reviewer": null,
-      "beforeDigest": null,
-      "afterDigest": "148046aa12123caa33d066cff70f93374ba9c6137bb4f4b39f6b612ace477595"
+      "beforeDigest": "148046aa12123caa33d066cff70f93374ba9c6137bb4f4b39f6b612ace477595",
+      "afterDigest": "8f05c0b2c419ed5fb4838c359ffd63fc84f4a2f8f80400b4ea5e71c9ea232c87"
     },
     {
       "path": "packages/mcp-server/src/sandbox-upstream.ts",
@@ -7380,14 +7380,14 @@
     },
     {
       "path": "packages/mcp-server/test/fixtures/bridge-client.ts",
-      "sourceCommit": "e5f652db2fbe2349a47faa2a549c6fd91153048c",
+      "sourceCommit": "3e1ca6b95f9a3bcc55f60ea91c6bdd8215cc94b9",
       "originalPath": "packages/mcp-server/test/fixtures/bridge-client.ts",
       "ownership": "new",
       "dependencies": [],
       "testMapping": [],
       "reviewer": null,
-      "beforeDigest": null,
-      "afterDigest": "b7537c33eb553410dadd1d941bff522cf9d492511b02c0315a7eb131296e9fd0"
+      "beforeDigest": "b7537c33eb553410dadd1d941bff522cf9d492511b02c0315a7eb131296e9fd0",
+      "afterDigest": "2d884661f1bece34d1e6342a79696b9526963af02eb7b9db376ea50a28417e0b"
     },
     {
       "path": "packages/mcp-server/test/fixtures/canvas-files/index.mjs",
@@ -8436,14 +8436,14 @@
     },
     {
       "path": "packages/mcp-server/test/restore.test.ts",
-      "sourceCommit": "e5f652db2fbe2349a47faa2a549c6fd91153048c",
+      "sourceCommit": "3e1ca6b95f9a3bcc55f60ea91c6bdd8215cc94b9",
       "originalPath": "packages/mcp-server/test/restore.test.ts",
       "ownership": "new",
       "dependencies": [],
       "testMapping": [],
       "reviewer": null,
-      "beforeDigest": null,
-      "afterDigest": "24e19889a4611d90610d9e4d1c3558405e5e820f76e2fa7b5be2e849365d18e4"
+      "beforeDigest": "24e19889a4611d90610d9e4d1c3558405e5e820f76e2fa7b5be2e849365d18e4",
+      "afterDigest": "dd56817dd02f5d4c1a9b0fd0fb504be44974f6529841c4ae2cde44ca2d6b172c"
     },
     {
       "path": "packages/mcp-server/test/result-artifacts.test.ts",
@@ -9903,14 +9903,14 @@
     },
     {
       "path": "scripts/test/bridge-problem-copy.test.mjs",
-      "sourceCommit": "e5f652db2fbe2349a47faa2a549c6fd91153048c",
+      "sourceCommit": "ec782c577dd7fc6f97baadccbe364280a7bf4628",
       "originalPath": "scripts/test/bridge-problem-copy.test.mjs",
       "ownership": "new",
       "dependencies": [],
       "testMapping": [],
       "reviewer": null,
-      "beforeDigest": null,
-      "afterDigest": "af783121050a80948649df79be0e0a38d4c2872c832309c7bd62e31493271acd"
+      "beforeDigest": "af783121050a80948649df79be0e0a38d4c2872c832309c7bd62e31493271acd",
+      "afterDigest": "b64768ce9d0601e98a20567bb02fa4ccff7553c769777f0b1c146e30cc72be61"
     },
     {
       "path": "scripts/test/bridge-recovery-first-use.mjs",
@@ -10090,14 +10090,14 @@
     },
     {
       "path": "scripts/test/canvas-connector-browser.mjs",
-      "sourceCommit": "e5f652db2fbe2349a47faa2a549c6fd91153048c",
+      "sourceCommit": "ec782c577dd7fc6f97baadccbe364280a7bf4628",
       "originalPath": "scripts/test/canvas-connector-browser.mjs",
       "ownership": "new",
       "dependencies": [],
       "testMapping": [],
       "reviewer": null,
-      "beforeDigest": null,
-      "afterDigest": "6bf202fc066154e0101f7a20e8a8d9f4241ca8bdc89b443aaaf6d76472ebc8b5"
+      "beforeDigest": "6bf202fc066154e0101f7a20e8a8d9f4241ca8bdc89b443aaaf6d76472ebc8b5",
+      "afterDigest": "6967fe2344f425952aa86cae1f5d79b3022b9ebb71ebf5aff175a272ca497ca6"
     },
     {
       "path": "scripts/test/canvas-connector-package.test.mjs",
@@ -10739,14 +10739,14 @@
     },
     {
       "path": "scripts/test/course-find-copies.test.mjs",
-      "sourceCommit": "e5f652db2fbe2349a47faa2a549c6fd91153048c",
+      "sourceCommit": "c750415a91c950ff0f17f407acb853395990407b",
       "originalPath": "scripts/test/course-find-copies.test.mjs",
       "ownership": "new",
       "dependencies": [],
       "testMapping": [],
       "reviewer": null,
-      "beforeDigest": null,
-      "afterDigest": "ae0bcfa16d3a91ecf004054e4f598f69d7a02d56fbfeb56f0a64ca714416c30b"
+      "beforeDigest": "ae0bcfa16d3a91ecf004054e4f598f69d7a02d56fbfeb56f0a64ca714416c30b",
+      "afterDigest": "0dcf946bb7a50584196cd61ba7a352450726d77a0292f5ea6209eeef06ab362b"
     },
     {
       "path": "scripts/test/course-id-from-tab-url.test.mjs",
@@ -10783,14 +10783,14 @@
     },
     {
       "path": "scripts/test/desktop-doc-claims.test.mjs",
-      "sourceCommit": "e5f652db2fbe2349a47faa2a549c6fd91153048c",
+      "sourceCommit": "a76009810d1eb43687614b82eef7596fb98249c3",
       "originalPath": "scripts/test/desktop-doc-claims.test.mjs",
       "ownership": "new",
       "dependencies": [],
       "testMapping": [],
       "reviewer": null,
-      "beforeDigest": null,
-      "afterDigest": "c6f5726ccffcd6cad9731c0d275bb0400e864eddbd3b3ca355a75a4ebebb4fb6"
+      "beforeDigest": "c6f5726ccffcd6cad9731c0d275bb0400e864eddbd3b3ca355a75a4ebebb4fb6",
+      "afterDigest": "597d90d1b091a9c9e041d426e0607c2d83fc6e980d1b1a57a29261c0fbe1221c"
     },
     {
       "path": "scripts/test/desktop-entrypoint-uniqueness.test.mjs",
@@ -10882,14 +10882,14 @@
     },
     {
       "path": "scripts/test/desktop-update-harness.test.mjs",
-      "sourceCommit": "e5f652db2fbe2349a47faa2a549c6fd91153048c",
+      "sourceCommit": "3e1ca6b95f9a3bcc55f60ea91c6bdd8215cc94b9",
       "originalPath": "scripts/test/desktop-update-harness.test.mjs",
       "ownership": "new",
       "dependencies": [],
       "testMapping": [],
       "reviewer": null,
-      "beforeDigest": null,
-      "afterDigest": "17d487c9ff6c292c4ea1272a557cf751918b3c436957fe09f75e12142035892b"
+      "beforeDigest": "17d487c9ff6c292c4ea1272a557cf751918b3c436957fe09f75e12142035892b",
+      "afterDigest": "1c38ef75f75873860604f4c27135f783d009fc7908b6917ff63a55f926eaf155"
     },
     {
       "path": "scripts/test/desktop-windows-smoke-contract.test.mjs",
@@ -11883,14 +11883,14 @@
     },
     {
       "path": "scripts/test/popup-page.test.mjs",
-      "sourceCommit": "e5f652db2fbe2349a47faa2a549c6fd91153048c",
+      "sourceCommit": "ec782c577dd7fc6f97baadccbe364280a7bf4628",
       "originalPath": "scripts/test/popup-page.test.mjs",
       "ownership": "new",
       "dependencies": [],
       "testMapping": [],
       "reviewer": null,
-      "beforeDigest": null,
-      "afterDigest": "f608eac80f02e39e70eeff711427de6053069e5e90eb416b7c3964d585d88054"
+      "beforeDigest": "2b577a8cdd22b3c4eb687ebab4f2ace531376512ea591b2fc3a5e44da5219c1e",
+      "afterDigest": "9675c219ba7c06e49e6401bd41d95bb6c6c30788111d7873c08f4c5bfa138043"
     },
     {
       "path": "scripts/test/popup-view.test.mjs",
@@ -12125,14 +12125,14 @@
     },
     {
       "path": "scripts/test/sealed-desktop-bridge.mjs",
-      "sourceCommit": "e5f652db2fbe2349a47faa2a549c6fd91153048c",
+      "sourceCommit": "ec782c577dd7fc6f97baadccbe364280a7bf4628",
       "originalPath": "scripts/test/sealed-desktop-bridge.mjs",
       "ownership": "new",
       "dependencies": [],
       "testMapping": [],
       "reviewer": null,
-      "beforeDigest": null,
-      "afterDigest": "7c1e7fd29aac55e4b280cfdcc6a97db76409ef25dc77a51a77ea129fa0e5b390"
+      "beforeDigest": "106f6fdc117e838327a679fed109da70f7804e14ac80223c45c0e37d0dd55ce4",
+      "afterDigest": "a0b32d999ce01bf1ebc24104d1a3da85217aefc81f6166027bfbdacb1da7383c"
     },
     {
       "path": "scripts/test/sealed-desktop-bridge.test.mjs",
@@ -12279,14 +12279,14 @@
     },
     {
       "path": "scripts/test/ui-doctrine-helper.test.mjs",
-      "sourceCommit": "e5f652db2fbe2349a47faa2a549c6fd91153048c",
+      "sourceCommit": "3e1ca6b95f9a3bcc55f60ea91c6bdd8215cc94b9",
       "originalPath": "scripts/test/ui-doctrine-helper.test.mjs",
       "ownership": "new",
       "dependencies": [],
       "testMapping": [],
       "reviewer": null,
-      "beforeDigest": null,
-      "afterDigest": "8d9a5c02ce49056aafb3255626d521375ea4ee32ab2f54111419200f88d808da"
+      "beforeDigest": "8d9a5c02ce49056aafb3255626d521375ea4ee32ab2f54111419200f88d808da",
+      "afterDigest": "9a07b29b73c6e7c4fa4c1bba353f91671e9c51ac7ba5004a0a690e1d31e06d49"
     },
     {
       "path": "scripts/test/ui-state-command.test.mjs",
