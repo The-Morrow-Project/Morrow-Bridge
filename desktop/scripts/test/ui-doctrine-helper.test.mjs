@@ -38,6 +38,6 @@ test("helper page sets focus modality at startup and keeps #url visible below 70
   const narrowMedia = html.match(/@media\s*\(max-width:\s*700px\)\s*\{([\s\S]*?)\n\s*\}/);
   assert.ok(narrowMedia, "expected @media (max-width: 700px) block");
   assert.doesNotMatch(narrowMedia[1], /#url\s*\{[^}]*display\s*:\s*none/);
-  assert.doesNotMatch(html, /#stage:focus/);
+  assert.doesNotMatch(html, /#stage:focus(?![-\w])/);
   assert.doesNotMatch(html, /#stage\.typing[^}]*box-shadow/);
 });

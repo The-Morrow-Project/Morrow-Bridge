@@ -367,21 +367,29 @@ describe("Blackboard privacy boundary", () => {
     expect(failed.problem).not.toHaveProperty("diagnostics");
   });
 
-  it("restores a reviewed text label inside Blackboard and keeps public plans and readback readable", async () => {
+  it("refuses a learner label in class-readable Blackboard content and keeps real names out of writes", async () => {
     const fixture = await harness();
     const roster = await fixture.roster();
     const students = roster.learners as JsonObject[];
     const label = String(students.find((entry) => entry.courseRoleId === "Student")!.learnerToken);
-    const patch = { description: `Message for ${label}.` };
-    const plan = await fixture.plan(patch);
-    expect(plan).toMatchObject({ ok: true, patch });
-    expect(JSON.stringify(plan)).not.toContain("Jane");
-    const applied = await fixture.apply(patch, String(plan.planDigest), "effect:00000000-0000-4000-8000-000000000012");
-    expect(applied).toMatchObject({ ok: true, resultState: "applied", content: { description: `Message for ${label}.` } });
-    expect(fixture.privateContent().description).toBe("Message for Jane Doe.");
-    expect(fixture.counts().patchCount).toBe(1);
+    const labelPatch = { description: `Message for ${label}.` };
+    const beforeDescription = fixture.privateContent().description;
+    const refusedLabel = await fixture.plan(labelPatch);
+    expect(refusedLabel).toMatchObject({ ok: false, resultState: "not_sent", problem: { code: "learner_label_in_write" } });
+    expect(JSON.stringify(refusedLabel)).not.toContain("Jane");
+    expect(fixture.privateContent().description).toBe(beforeDescription);
+    expect(fixture.counts().patchCount).toBe(0);
+
     const unknown = await fixture.plan({ description: "Message for Student A999." });
     expect(unknown).toMatchObject({ ok: false, resultState: "not_sent", problem: { code: "blackboard_scope_binding_required" } });
+    expect(fixture.counts().patchCount).toBe(0);
+
+    const cleanPatch = { description: "Updated syllabus notes." };
+    const plan = await fixture.plan(cleanPatch);
+    expect(plan).toMatchObject({ ok: true, patch: cleanPatch });
+    const applied = await fixture.apply(cleanPatch, String(plan.planDigest), "effect:00000000-0000-4000-8000-000000000012");
+    expect(applied).toMatchObject({ ok: true, resultState: "applied", content: { description: "Updated syllabus notes." } });
+    expect(fixture.privateContent().description).toBe("Updated syllabus notes.");
     expect(fixture.counts().patchCount).toBe(1);
   });
 

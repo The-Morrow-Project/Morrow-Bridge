@@ -10888,7 +10888,7 @@ export class GatewayRuntime {
           // point. The write already reached Canvas, so the settle must still complete cleanly.
           try {
             restorePoint = connectorRestorePoint(mapping, settled.forwardedRequest, artifact, verification);
-            if (!restorePoint && this.resultBindingEncryptionKey && settled.sourceOperationId) {
+            if (!restorePoint && mapping.capability?.provider === "canvas" && this.resultBindingEncryptionKey && settled.sourceOperationId) {
               const entries = await this.fetchConnectorRestorePreimage(settled.sourceOperationId);
               const built = entries ? fieldRestorePoint(mapping.publicName, settled.forwardedRequest, entries) : undefined;
               if (built) {
@@ -12827,11 +12827,11 @@ export class GatewayRuntime {
       }
     };
     const reply = await fetch(false);
-    // Ask the extension to forget the entry whatever the reply held: it is either consumed here or
-    // already gone. A failure to clear only shortens the entry's own lifetime.
-    await fetch(true);
     if (!reply || reply.schema !== "morrow.bridge.restore-preimage.v1" || reply.found !== true
       || !Array.isArray(reply.entries)) return null;
+    // Clear the short-lived extension entry once read. A failure to clear only
+    // shortens the entry's own lifetime.
+    await fetch(true);
     try {
       return normalizeCanvasRestorePreimage(reply.entries);
     } catch {

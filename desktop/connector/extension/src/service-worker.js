@@ -6861,6 +6861,14 @@ function imageReply(command, body) {
   return sendResult(command, true, body, null);
 }
 
+/** Cancels an unconsumed fetch response body without waiting on provider cleanup. */
+function cancelResponseBody(response) {
+  try {
+    const cancellation = response?.body?.cancel?.();
+    if (cancellation && typeof cancellation.catch === "function") void cancellation.catch(() => {});
+  } catch {}
+}
+
 /** Reads one course image with the teacher's session, then hands only its bytes to offscreen OCR. */
 async function handleImageOcr(command) {
   const args = courseImageOcrArguments(command);
@@ -6890,6 +6898,7 @@ async function handleImageOcr(command) {
       signal: controller.signal,
     });
     if (!response.ok) {
+      cancelResponseBody(response);
       return imageReply(command, { schema: "morrow.bridge.image-ocr.v1", ok: false, status: "image_unavailable" });
     }
     let finalUrl;
@@ -6897,9 +6906,11 @@ async function handleImageOcr(command) {
     if (!finalUrl || finalUrl.protocol !== "https:" || finalUrl.origin !== binding.origin
       || /(?:\/|^)(?:submissions|conversations)(?:\/|$)/i.test(finalUrl.pathname)
       || /\/users\/self\/files(?:\/|$)/i.test(finalUrl.pathname) || /\.svg$/i.test(finalUrl.pathname)) {
+      cancelResponseBody(response);
       return imageReply(command, { schema: "morrow.bridge.image-ocr.v1", ok: false, status: "image_unavailable" });
     }
     if (responseContentType(response.headers.get("content-type")) === "image/svg+xml") {
+      cancelResponseBody(response);
       return imageReply(command, { schema: "morrow.bridge.image-ocr.v1", ok: false, status: "image_unavailable" });
     }
     const bytes = await boundedResponseBytes(response, IMAGE_OCR_MAX_BYTES, controller.signal);

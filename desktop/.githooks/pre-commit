@@ -18,7 +18,7 @@ unset $GIT_LOCAL_ENV_VARS
 # check-repository has no path filter: the text gates read every tracked file.
 (cd "$REPO_ROOT" && node --test desktop/scripts/test/no-em-dash.test.mjs desktop/scripts/test/product-claims.test.mjs desktop/scripts/test/repository-policy.test.mjs desktop/scripts/test/no-borrowed-credentials.test.mjs desktop/scripts/test/ci-path-filters.test.mjs desktop/scripts/test/public-hygiene-deny-list.test.mjs)
 
-if printf '%s\n' "$STAGED" | grep -Eq '^(desktop/|\.github/|\.gitattributes$|docs/versioning\.md$|privacy-patterns\.v1\.json$|readback-volatile-params\.v1\.json$)'; then
+if printf '%s\n' "$STAGED" | grep -Eq '^(desktop/|\.github/|\.gitattributes$|docs/versioning\.md$|privacy-patterns\.v1\.json$|publish-placeholder-markers\.v1\.json$|readback-volatile-params\.v1\.json$)'; then
   # check-desktop's suite step: pnpm check runs the dependency audit, the
   # generated checks, and the suites (pnpm test ends with the installer suites).
   (cd "$REPO_ROOT/desktop" && pnpm check)

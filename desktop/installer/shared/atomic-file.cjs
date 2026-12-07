@@ -129,23 +129,49 @@ async function writeFileAtomic(destination, bytes, options = {}) {
   }
 }
 
+const COPY_CHUNK_BYTES = 64 * 1024;
+
 /**
  * Copies `source` to a temporary file beside `destination`, then renames it
- * into place. The source bytes are synced before the rename so a crash cannot
- * publish a partly written copy.
+ * into place. Streaming into a write-capable temporary handle lets Windows sync
+ * the bytes (`FlushFileBuffers` fails on read-only handles) without altering
+ * source permissions.
  */
 async function copyFileAtomic(source, destination) {
   const directory = path.dirname(destination);
   const temporary = temporaryPath(destination);
+  let sourceHandle = null;
+  let destinationHandle = null;
   let renamed = false;
   try {
-    await fs.copyFile(source, temporary, fsConstants.COPYFILE_EXCL);
-    const handle = await fs.open(temporary, "r");
-    try { await handle.sync(); } finally { await handle.close().catch(() => {}); }
+    sourceHandle = await fs.open(source, "r");
+    const info = await sourceHandle.stat();
+    const mode = process.platform === "win32" ? 0o600 : (info.mode & 0o777) || 0o600;
+    destinationHandle = await fs.open(temporary, "wx", mode);
+    const buffer = Buffer.allocUnsafe(COPY_CHUNK_BYTES);
+    let offset = 0;
+    for (;;) {
+      const { bytesRead } = await sourceHandle.read(buffer, 0, buffer.length, offset);
+      if (bytesRead === 0) break;
+      let written = 0;
+      while (written < bytesRead) {
+        const result = await destinationHandle.write(buffer, written, bytesRead - written, offset + written);
+        if (result.bytesWritten === 0) throw fileFault("unknown", destination);
+        written += result.bytesWritten;
+      }
+      offset += bytesRead;
+    }
+    await destinationHandle.sync();
+    await destinationHandle.close();
+    destinationHandle = null;
+    await sourceHandle.close();
+    sourceHandle = null;
     await renameWithRetry(temporary, destination);
     renamed = true;
     await syncDirectory(directory);
   } finally {
+    await destinationHandle?.close().catch(() => {});
+    await sourceHandle?.close().catch(() => {});
     if (!renamed) await fs.rm(temporary, { force: true }).catch(() => {});
   }
 }

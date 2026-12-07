@@ -324,7 +324,7 @@ try {
   const renderedTitle = (await page.locator("#action-title").textContent()).trim();
   assert.equal(renderedTitle, expected.title, "the setup view must render the state's real first action");
   assert.equal(renderedTitle, "Choose your assistant.", "the fresh profile must render the real first action");
-  assert.equal((await page.locator("#setup-title").textContent()).trim(), "Connect your assistant to your courses");
+  assert.equal((await page.locator("#page-title").textContent()).trim(), "Connect your assistant to your courses");
 
   const session = await page.context().newCDPSession(page);
   const screenshots = [];
