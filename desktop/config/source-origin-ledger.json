@@ -1,7 +1,7 @@
 {
   "schema": "morrow.source-origin-ledger.v1",
   "status": "unreviewed",
-  "candidateCommit": "3e1ca6b95f9a3bcc55f60ea91c6bdd8215cc94b9",
+  "candidateCommit": "e00576daa9649bbcf7445796108561f7fb75ad05",
   "entries": [
     {
       "path": ".better-web-ui.md",
@@ -181,14 +181,14 @@
     },
     {
       "path": "artifacts/moodle-browser/moodle-browser-routes.json",
-      "sourceCommit": "e5f652db2fbe2349a47faa2a549c6fd91153048c",
+      "sourceCommit": "e00576daa9649bbcf7445796108561f7fb75ad05",
       "originalPath": "artifacts/moodle-browser/moodle-browser-routes.json",
       "ownership": "new",
       "dependencies": [],
       "testMapping": [],
       "reviewer": null,
-      "beforeDigest": null,
-      "afterDigest": "8b7e9a31e90c7a8aaf88c77b308c0db171a286a31e0b91d957ec7ee3514e1d1f"
+      "beforeDigest": "8b7e9a31e90c7a8aaf88c77b308c0db171a286a31e0b91d957ec7ee3514e1d1f",
+      "afterDigest": "eaf21ec7a6575615fcc063226ac8226acc847c4a6c24d0588a1ac26d50fd1e17"
     },
     {
       "path": "config/appendix-c-path-map.json",
@@ -247,14 +247,14 @@
     },
     {
       "path": "config/source-rights.manifest.json",
-      "sourceCommit": "e5f652db2fbe2349a47faa2a549c6fd91153048c",
+      "sourceCommit": "84804b3b2c876665421c8e03f1da850069d11ead",
       "originalPath": "config/source-rights.manifest.json",
       "ownership": "new",
       "dependencies": [],
       "testMapping": [],
       "reviewer": null,
-      "beforeDigest": null,
-      "afterDigest": "bd6c49fae10d42ddfc264f454693f54b144346261384ad22884a514941c3db62"
+      "beforeDigest": "bd6c49fae10d42ddfc264f454693f54b144346261384ad22884a514941c3db62",
+      "afterDigest": "a02c4ac83bef86dc71a007b89eee91f4c978c66f42154a31d73115447b7e28ef"
     },
     {
       "path": "connector/extension-test/versioning.test.mjs",
@@ -2667,14 +2667,14 @@
     },
     {
       "path": "installer/test/adversarial.test.cjs",
-      "sourceCommit": "e5f652db2fbe2349a47faa2a549c6fd91153048c",
+      "sourceCommit": "e00576daa9649bbcf7445796108561f7fb75ad05",
       "originalPath": "installer/test/adversarial.test.cjs",
       "ownership": "new",
       "dependencies": [],
       "testMapping": [],
       "reviewer": null,
-      "beforeDigest": null,
-      "afterDigest": "49693e78d758d1d6cd0ae11c2a5d82b3165ad4d27f4f729e8acba075035556a9"
+      "beforeDigest": "49693e78d758d1d6cd0ae11c2a5d82b3165ad4d27f4f729e8acba075035556a9",
+      "afterDigest": "32dc6116f9bc1371b1de8455afce16cb29d09ad43c3b9bff1044448affef2087"
     },
     {
       "path": "installer/test/app-location.test.cjs",
@@ -2711,14 +2711,14 @@
     },
     {
       "path": "installer/test/assistant-management.test.cjs",
-      "sourceCommit": "e5f652db2fbe2349a47faa2a549c6fd91153048c",
+      "sourceCommit": "e00576daa9649bbcf7445796108561f7fb75ad05",
       "originalPath": "installer/test/assistant-management.test.cjs",
       "ownership": "new",
       "dependencies": [],
       "testMapping": [],
       "reviewer": null,
-      "beforeDigest": null,
-      "afterDigest": "0cea6ca9a72ce56b5cf813118c80b313248bc940fd158c59fe5d2f7fe277724c"
+      "beforeDigest": "0cea6ca9a72ce56b5cf813118c80b313248bc940fd158c59fe5d2f7fe277724c",
+      "afterDigest": "f893e9a52ca853a3ea068b9a032297eab2147271a65e02fdcc1dc7d01f3e117c"
     },
     {
       "path": "installer/test/atomic-file-owner.test.cjs",
@@ -2832,14 +2832,14 @@
     },
     {
       "path": "installer/test/claude-desktop.test.cjs",
-      "sourceCommit": "e5f652db2fbe2349a47faa2a549c6fd91153048c",
+      "sourceCommit": "e00576daa9649bbcf7445796108561f7fb75ad05",
       "originalPath": "installer/test/claude-desktop.test.cjs",
       "ownership": "new",
       "dependencies": [],
       "testMapping": [],
       "reviewer": null,
-      "beforeDigest": null,
-      "afterDigest": "0c589e05d905b507b82b7053955c6581fd8592148bd513f197471b454636d9e0"
+      "beforeDigest": "0c589e05d905b507b82b7053955c6581fd8592148bd513f197471b454636d9e0",
+      "afterDigest": "23b4fc5da5b9175f3ea857cf7399df556a34102e2afe00aef407699640bf81a7"
     },
     {
       "path": "installer/test/contract.test.cjs",
@@ -2887,14 +2887,14 @@
     },
     {
       "path": "installer/test/electron-boot.e2e.mjs",
-      "sourceCommit": "3e1ca6b95f9a3bcc55f60ea91c6bdd8215cc94b9",
+      "sourceCommit": "e00576daa9649bbcf7445796108561f7fb75ad05",
       "originalPath": "installer/test/electron-boot.e2e.mjs",
       "ownership": "new",
       "dependencies": [],
       "testMapping": [],
       "reviewer": null,
-      "beforeDigest": "c2d80c48ba05a7e3e0e1e87922f434fa02d0922a06084fff099a609ff1c2ab5e",
-      "afterDigest": "08474f445f37945599e44047ece37f6b11034dab298cf39000e7fc1fcca9d556"
+      "beforeDigest": "08474f445f37945599e44047ece37f6b11034dab298cf39000e7fc1fcca9d556",
+      "afterDigest": "2f0b124e2e516260a69dd2467f76555fd51ab8c91c08c8ca6d330a2ee6a66b9a"
     },
     {
       "path": "installer/test/electron-builder-config.test.cjs",
@@ -3063,14 +3063,14 @@
     },
     {
       "path": "installer/test/installer-controller.test.cjs",
-      "sourceCommit": "e5f652db2fbe2349a47faa2a549c6fd91153048c",
+      "sourceCommit": "e00576daa9649bbcf7445796108561f7fb75ad05",
       "originalPath": "installer/test/installer-controller.test.cjs",
       "ownership": "new",
       "dependencies": [],
       "testMapping": [],
       "reviewer": null,
-      "beforeDigest": null,
-      "afterDigest": "ac5159a0ae770e74e4bc548a195f00b99a891ec09996c34bd2c7309ddfb9ff04"
+      "beforeDigest": "ac5159a0ae770e74e4bc548a195f00b99a891ec09996c34bd2c7309ddfb9ff04",
+      "afterDigest": "0b533f980deae946c1b2cfa0e3c0e7865f3364734208b5064c42a025751abd12"
     },
     {
       "path": "installer/test/main-lifecycle.test.cjs",
@@ -3085,14 +3085,14 @@
     },
     {
       "path": "installer/test/private-access-windows.test.mjs",
-      "sourceCommit": "e5f652db2fbe2349a47faa2a549c6fd91153048c",
+      "sourceCommit": "e00576daa9649bbcf7445796108561f7fb75ad05",
       "originalPath": "installer/test/private-access-windows.test.mjs",
       "ownership": "new",
       "dependencies": [],
       "testMapping": [],
       "reviewer": null,
-      "beforeDigest": null,
-      "afterDigest": "e9fd38bf10cebf7d1a4a27f9faa8ac3303015909215cef0be876eb8fd936ae49"
+      "beforeDigest": "e9fd38bf10cebf7d1a4a27f9faa8ac3303015909215cef0be876eb8fd936ae49",
+      "afterDigest": "934ddaef850025ae9f0fed892cd94ce712842c7a335616423d00bdaa1101d231"
     },
     {
       "path": "installer/test/process-lifetime.test.cjs",
@@ -4799,7 +4799,7 @@
     },
     {
       "path": "packages/client-config/src/index.ts",
-      "sourceCommit": "e5f652db2fbe2349a47faa2a549c6fd91153048c",
+      "sourceCommit": "e00576daa9649bbcf7445796108561f7fb75ad05",
       "originalPath": "packages/client-config/src/index.ts",
       "ownership": "new",
       "dependencies": [],
@@ -4808,8 +4808,8 @@
         "packages/client-config/test/client-config.test.ts"
       ],
       "reviewer": null,
-      "beforeDigest": null,
-      "afterDigest": "b4a5ed399ac78e013cad8d4400fb26291da2b9e3d88c1f3bf79510411fdbb581"
+      "beforeDigest": "b4a5ed399ac78e013cad8d4400fb26291da2b9e3d88c1f3bf79510411fdbb581",
+      "afterDigest": "13b5198b4cfb28b61a29cddf2dd5032b1d3f1014e3faa328e0057d00010377f5"
     },
     {
       "path": "packages/client-config/test/assistant-entry.test.ts",
@@ -4824,14 +4824,14 @@
     },
     {
       "path": "packages/client-config/test/client-config.test.ts",
-      "sourceCommit": "e5f652db2fbe2349a47faa2a549c6fd91153048c",
+      "sourceCommit": "e00576daa9649bbcf7445796108561f7fb75ad05",
       "originalPath": "packages/client-config/test/client-config.test.ts",
       "ownership": "new",
       "dependencies": [],
       "testMapping": [],
       "reviewer": null,
-      "beforeDigest": null,
-      "afterDigest": "20f959ed36479801bf6fdd684567a55c71177f268f65dee4d43bfaa61d4583e8"
+      "beforeDigest": "20f959ed36479801bf6fdd684567a55c71177f268f65dee4d43bfaa61d4583e8",
+      "afterDigest": "4ddb08e49c6b90e10ec99618a0899a7d061f945965605b70e4249ea3df0afc86"
     },
     {
       "path": "packages/client-config/test/client-route.test.ts",

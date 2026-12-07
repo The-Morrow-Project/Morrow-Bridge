@@ -1317,7 +1317,7 @@
     },
     {
       "path": "packages/client-config/src/index.ts",
-      "sha256": "b4a5ed399ac78e013cad8d4400fb26291da2b9e3d88c1f3bf79510411fdbb581",
+      "sha256": "13b5198b4cfb28b61a29cddf2dd5032b1d3f1014e3faa328e0057d00010377f5",
       "disposition": "direct_owned",
       "review": "Braden approved Morrow parity repairs on 2026-12-06; reviewer=deputy-parity-campaign-review; source=HEAD"
     },
