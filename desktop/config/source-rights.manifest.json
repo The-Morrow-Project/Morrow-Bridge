@@ -21,13 +21,13 @@
     },
     {
       "path": "LIMITATIONS.md",
-      "sha256": "3a472c6f72d5e93fbfa0f95788f8fa062b1c4b92de3be1c7c9a471e31bbef829",
+      "sha256": "9e8822190e156aa1e26899ee681bfe1049541ad2dcda6e40277bb1089d3ed331",
       "disposition": "direct_owned",
       "review": "Braden approved Morrow parity repairs on 2026-12-06; reviewer=deputy-parity-campaign-review; source=HEAD"
     },
     {
       "path": "README.md",
-      "sha256": "bc7913077959fab8ea999c7437646ff76a20ba57b28db2767d9e6515e358d6e0",
+      "sha256": "d525b59d27fc5ab7c17724225313d2739c084ce250e1bcf33f1e996cb02f44e2",
       "disposition": "direct_owned",
       "review": "Braden approved Morrow parity repairs on 2026-12-06; reviewer=deputy-parity-campaign-review; source=HEAD"
     },
