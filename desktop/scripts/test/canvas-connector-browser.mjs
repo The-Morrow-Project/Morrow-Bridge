@@ -45,6 +45,14 @@ const SIGNAL_DOCUMENTS = Object.freeze([
   }),
 ]);
 
+/** A connected course row shows its access only in its Access menu: "edit" or "ask". */
+async function waitForCourseAccess(page, courseId, value) {
+  await page.waitForFunction(({ courseId, value }) => {
+    const select = document.querySelector(`.course-row[data-binding-id$=":c${courseId}"] select.access-select`);
+    return select?.value === value;
+  }, { courseId, value });
+}
+
 async function captureThemes(page, name, width = 900, { allowTechnicalTerms = false } = {}) {
   await page.setViewportSize({ width, height: 760 });
   const mark = page.locator(".brand img, .brand-wordmark img").first();
@@ -1902,14 +1910,13 @@ try {
   for (const [courseId, name] of [["42", "Introduction to Human Biology"], ["43", "Synthetic Human Anatomy"]]) {
     await settings.locator("#course-filter").fill(name);
     const row = settings.locator(`[data-toggle-course$=":c${courseId}"]`);
-    const state = settings.locator(`.course-row[data-binding-id$=":c${courseId}"] .course-row-state`);
-    await state.filter({ hasText: "Edit. All course edits." }).waitFor();
+    await waitForCourseAccess(settings, courseId, "edit");
     await row.click();
     const detail = settings.locator(`.course-detail.is-open[data-binding-id$=":c${courseId}"]`);
     assert.equal(await detail.locator('[data-set-level="all"]').getAttribute("aria-pressed"), "true");
     await detail.locator('[data-set-level="plan"]').click();
     await settings.locator("#notice").filter({ hasText: `${name} is in Ask first. Morrow asks before each change.` }).waitFor();
-    await state.filter({ hasText: "Ask first." }).waitFor();
+    await waitForCourseAccess(settings, courseId, "ask");
     if (await row.getAttribute("aria-expanded") === "true") await row.click();
     await settings.locator("#course-filter").fill("");
   }
@@ -2516,7 +2523,7 @@ try {
   // Only a grant saved while Edit was timed has an end time. Once it passes, the course is in Plan.
   await settings.locator("#notice").filter({ hasText: "1 selected course returned to Ask first. Its earlier Edit access had an end time, and that time has passed." }).waitFor();
   assert.equal(await settings.getByRole("radio", { name: /^Ask first/ }).isChecked(), true);
-  await settings.locator('[data-binding-id$=":c42"] .course-row-state').filter({ hasText: /^Ask first\.$/ }).waitFor();
+  await waitForCourseAccess(settings, "42", "ask");
   await captureThemes(settings, "bridge-settings-expired", 900);
   await captureThemes(settings, "bridge-settings-expired-narrow", 320);
   await settings.evaluate(async ({ sourceBindingId, permission }) => {
@@ -2525,7 +2532,7 @@ try {
   }, { sourceBindingId: binding.sourceBindingId, permission: originalPolicy });
   await settings.setViewportSize({ width: 900, height: 760 });
   await settings.getByRole("button", { name: "Refresh connected courses" }).click();
-  await settings.locator('[data-binding-id$=":c42"] .course-row-state').filter({ hasText: /^Edit\. 1 kind of edit\.$/ }).waitFor();
+  await waitForCourseAccess(settings, "42", "edit");
   assert.doesNotMatch(await settings.locator("#course-list").innerText(), /\buntil\b/);
   // In a narrow window the Edit banner stacks like every other text and button row, so its sentence
   // uses the full banner width instead of wrapping into a column beside the button.
@@ -4013,7 +4020,7 @@ try {
     await captureThemes(secondPopup, "popup-other-profile", 360);
     await secondGuide.reload();
     await secondGuide.getByRole("heading", { name: "Use Morrow in this profile", exact: true }).waitFor();
-    await secondGuide.getByText("Morrow Bridge in another Chrome profile is connected to Morrow", { exact: true }).waitFor();
+    await secondGuide.getByText("Chrome in another profile is connected to Morrow", { exact: true }).waitFor();
     await captureSetupGuide(secondGuide, "setup-guide-other-profile");
     await secondPopup.bringToFront();
     await secondPopup.getByRole("button", { name: "Use Morrow in this profile", exact: true }).click();
