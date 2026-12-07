@@ -9,7 +9,7 @@
     },
     {
       "path": "ARCHITECTURE.md",
-      "sha256": "2dc940d52372ddeee991641b6a683ed9caca0864b1b779fd44d9ee5acacd21f9",
+      "sha256": "b8bfed5a776d213c8f861fd516c8fc2b4f876dc670102c44c02be47e8a8e512b",
       "disposition": "direct_owned",
       "review": "Braden approved Morrow parity repairs on 2026-12-06; reviewer=deputy-parity-campaign-review; source=HEAD"
     },
@@ -21,13 +21,13 @@
     },
     {
       "path": "LIMITATIONS.md",
-      "sha256": "9e8822190e156aa1e26899ee681bfe1049541ad2dcda6e40277bb1089d3ed331",
+      "sha256": "d5afd4e8ebb1f62c74263388a1dfc60d92827d0223e17933df919e1665099c7b",
       "disposition": "direct_owned",
       "review": "Braden approved Morrow parity repairs on 2026-12-06; reviewer=deputy-parity-campaign-review; source=HEAD"
     },
     {
       "path": "README.md",
-      "sha256": "d525b59d27fc5ab7c17724225313d2739c084ce250e1bcf33f1e996cb02f44e2",
+      "sha256": "4870d389005de755ac00d60066db855a9042a63ecf516238e06bb532293a76df",
       "disposition": "direct_owned",
       "review": "Braden approved Morrow parity repairs on 2026-12-06; reviewer=deputy-parity-campaign-review; source=HEAD"
     },
@@ -277,7 +277,7 @@
     },
     {
       "path": "connector/extension/src/bridge-problem-copy.js",
-      "sha256": "723a5f1d58cfc5c944f6023e0c8eab2951ef2354132b95ef944fa9e385dd09f0",
+      "sha256": "e36eee2ddb8ef169fcec7347e96d546ff817e2ea3f90ce7fc8d629c02864e76c",
       "disposition": "direct_owned",
       "review": "Braden approved Morrow parity repairs on 2026-12-06; reviewer=deputy-parity-campaign-review; source=HEAD"
     },
