@@ -116,14 +116,15 @@ describe("withoutMorrowClientJson", () => {
 describe("buildClientConfigBundle", () => {
   it("builds one local browser-connector configuration without credentials", () => {
     const root = resolve("/tmp/morrow-local");
-    const config = buildLocalCanvasConfig(root, "/usr/local/bin/node") as {
+    const nodeCommand = resolve("/usr/local/bin/node");
+    const config = buildLocalCanvasConfig(root, nodeCommand) as {
       toolSurface: string;
       upstreams: Record<string, unknown>[];
     };
     expect(config.toolSurface).toBe("compact");
     expect(config.upstreams).toEqual([expect.objectContaining({
       id: "canvas-session",
-      command: "/usr/local/bin/node",
+      command: nodeCommand,
       cwd: root,
       sourceDisposition: "direct_owned",
       env: {
@@ -218,19 +219,20 @@ describe("buildClientConfigBundle", () => {
     } finally {
       await rm(directory, { recursive: true, force: true });
     }
-  });
+  }, 60_000);
 
   it("generates deterministic ChatGPT/Codex, Claude, Gemini, Cursor, and VS Code configurations", () => {
     const repositoryRoot = resolve("/tmp/Morrow local repo");
     const workspaceRoot = resolve("/tmp/Morrow course workspace");
     const upstreamConfigPath = resolve("/tmp/Morrow local repo/.morrow/upstreams.json");
     const serverEntryPath = resolve(repositoryRoot, "packages/mcp-server/dist/index.js");
+    const nodeCommand = resolve("/usr/local/bin/node");
     const options = {
       repositoryRoot,
       workspaceRoot,
       upstreamConfigPath,
       serverEntryPath,
-      nodeCommand: "/usr/local/bin/node",
+      nodeCommand,
       serverName: "morrow",
       startupTimeoutSeconds: 75,
       toolTimeoutSeconds: 1200,
@@ -244,7 +246,7 @@ describe("buildClientConfigBundle", () => {
       schema: "morrow.client-config-bundle.v1",
       serverName: "morrow",
       transport: "stdio",
-      command: "/usr/local/bin/node",
+      command: nodeCommand,
       args: [serverEntryPath],
       cwd: workspaceRoot,
       environmentNames: ["MORROW_UPSTREAMS_FILE"],
@@ -264,7 +266,7 @@ describe("buildClientConfigBundle", () => {
       mcpServers: {
         morrow: {
           type: "stdio",
-          command: "/usr/local/bin/node",
+          command: nodeCommand,
           args: [serverEntryPath],
           cwd: workspaceRoot,
           env: { MORROW_UPSTREAMS_FILE: upstreamConfigPath },
@@ -277,7 +279,7 @@ describe("buildClientConfigBundle", () => {
     expect(gemini).toEqual({
       mcpServers: {
         morrow: {
-          command: "/usr/local/bin/node",
+          command: nodeCommand,
           args: [serverEntryPath],
           cwd: workspaceRoot,
           env: { MORROW_UPSTREAMS_FILE: upstreamConfigPath },
@@ -292,7 +294,7 @@ describe("buildClientConfigBundle", () => {
       mcpServers: {
         morrow: {
           type: "stdio",
-          command: "/usr/local/bin/node",
+          command: nodeCommand,
           args: [serverEntryPath],
           env: { MORROW_UPSTREAMS_FILE: upstreamConfigPath },
         },
@@ -304,7 +306,7 @@ describe("buildClientConfigBundle", () => {
       servers: {
         morrow: {
           type: "stdio",
-          command: "/usr/local/bin/node",
+          command: nodeCommand,
           args: [serverEntryPath],
           cwd: workspaceRoot,
           env: { MORROW_UPSTREAMS_FILE: upstreamConfigPath },
@@ -418,7 +420,7 @@ describe("project installation and hermetic parity", () => {
     } finally {
       await rm(directory, { recursive: true, force: true });
     }
-  });
+  }, 60_000);
 
   it("keeps a user-scope Codex target separate from the canonical materials workspace", async () => {
     const directory = await mkdtemp(join(tmpdir(), "morrow-client-user-install-"));
@@ -428,6 +430,7 @@ describe("project installation and hermetic parity", () => {
     const home = join(directory, "home");
     const materials = join(directory, "Morrow Materials");
     const originalHome = process.env.HOME;
+    const originalUserProfile = process.env.USERPROFILE;
     try {
       await mkdir(join(repositoryRoot, "packages", "mcp-server", "dist"), { recursive: true });
       await mkdir(home, { recursive: true });
@@ -435,6 +438,7 @@ describe("project installation and hermetic parity", () => {
       await writeFile(serverEntryPath, "console.error('fixture');\n", "utf8");
       await writeFile(upstreamConfigPath, "{}\n", "utf8");
       process.env.HOME = home;
+      process.env.USERPROFILE = home;
       const canonicalMaterials = await realpath(materials);
 
       const installed = installMorrowClient({
@@ -458,6 +462,8 @@ describe("project installation and hermetic parity", () => {
     } finally {
       if (originalHome === undefined) delete process.env.HOME;
       else process.env.HOME = originalHome;
+      if (originalUserProfile === undefined) delete process.env.USERPROFILE;
+      else process.env.USERPROFILE = originalUserProfile;
       await rm(directory, { recursive: true, force: true });
     }
   });
@@ -542,7 +548,7 @@ describe("project installation and hermetic parity", () => {
         configured: true,
         sha256: sha256(withLaterUnrelatedEdit),
       });
-      await writeFile(codexPath, withLaterUnrelatedEdit.replace(canonicalOptions.nodeCommand, "/tmp/not-morrow"), "utf8");
+      await writeFile(codexPath, withLaterUnrelatedEdit.replace(JSON.stringify(canonicalOptions.nodeCommand), JSON.stringify("/tmp/not-morrow")), "utf8");
       expect(morrowClientConfigurationStatus(options)).toMatchObject({
         path: join(canonicalRepositoryRoot, ".codex", "config.toml"),
         configured: false,
@@ -576,7 +582,7 @@ describe("project installation and hermetic parity", () => {
     } finally {
       await rm(directory, { recursive: true, force: true });
     }
-  });
+  }, 60_000);
 
   it("installs Cursor and VS Code entries, preserves unrelated settings, and refuses conflicts", async () => {
     const directory = await mkdtemp(join(tmpdir(), "morrow-client-editor-"));
@@ -642,7 +648,7 @@ describe("project installation and hermetic parity", () => {
     } finally {
       await rm(directory, { recursive: true, force: true });
     }
-  });
+  }, 60_000);
 
   it("merges into existing Cursor and VS Code files and refuses malformed or conflicting entries", async () => {
     const directory = await mkdtemp(join(tmpdir(), "morrow-client-editor-merge-"));
@@ -677,7 +683,7 @@ describe("project installation and hermetic parity", () => {
 
       const mergedCursor = JSON.parse(await readFile(cursorPath, "utf8")) as Record<string, Record<string, unknown>>;
       expect(mergedCursor.mcpServers!.other).toEqual({ command: "other", args: ["--serve"] });
-      expect(mergedCursor.mcpServers!.morrow).toMatchObject({ type: "stdio", command: process.execPath });
+      expect(mergedCursor.mcpServers!.morrow).toMatchObject({ type: "stdio", command: await realpath(process.execPath) });
 
       const mergedVscode = JSON.parse(await readFile(vscodePath, "utf8")) as Record<string, unknown>;
       expect(mergedVscode.inputs).toEqual([{ type: "promptString", id: "api-key", description: "API key" }]);
@@ -721,7 +727,7 @@ describe("project installation and hermetic parity", () => {
     } finally {
       await rm(directory, { recursive: true, force: true });
     }
-  });
+  }, 60_000);
 
   it("preserves custom JSON formatting when it adds Morrow", async () => {
     const directory = await mkdtemp(join(tmpdir(), "morrow-client-json-format-"));
@@ -999,9 +1005,11 @@ describe("project installation and hermetic parity", () => {
       expect(upgraded.status, upgraded.stderr).toBe(0);
       const receipt = JSON.parse(upgraded.stdout) as { changed: boolean; sha256: string };
       const upgradedText = await readFile(settingsPath, "utf8");
+      const canonicalNewServer = await realpath(newRuntime.serverEntryPath);
+      const canonicalOldServer = await realpath(oldRuntime.serverEntryPath);
       expect(receipt).toMatchObject({ changed: true, sha256: sha256(upgradedText) });
-      expect(upgradedText).toContain(newRuntime.serverEntryPath);
-      expect(upgradedText).not.toContain(oldRuntime.serverEntryPath);
+      expect(upgradedText).toContain(JSON.stringify(canonicalNewServer));
+      expect(upgradedText).not.toContain(JSON.stringify(canonicalOldServer));
       expect(upgradedText.startsWith("{\n    \"theme\": \"night\",\n    \"mcpServers\": {")).toBe(true);
 
       expect(installMorrowClient({
@@ -1052,14 +1060,14 @@ describe("project installation and hermetic parity", () => {
       expect(newCodex).toMatchObject({ changed: true, sha256: sha256(codexText) });
       expect(codexText.startsWith(codexPrefix)).toBe(true);
       expect(oldCodex.sha256).toBe(sha256(oldCodexText));
-      expect(codexText).toContain(newRuntime.serverEntryPath);
-      expect(codexText).not.toContain(oldRuntime.serverEntryPath);
+      expect(codexText).toContain(JSON.stringify(canonicalNewServer));
+      expect(codexText).not.toContain(JSON.stringify(canonicalOldServer));
       expect(codexText.match(/\[mcp_servers\.morrow\]/g)).toHaveLength(1);
       expect(codexText.endsWith(laterCodexSection)).toBe(true);
     } finally {
       await rm(directory, { recursive: true, force: true });
     }
-  });
+  }, 60_000);
 
   it("names the documented Claude Desktop file on macOS and Windows and refuses every pair it cannot serve", () => {
     const home = resolve("/tmp/morrow-instructor-home");
@@ -1115,6 +1123,7 @@ describe("project installation and hermetic parity", () => {
     const upstreamConfigPath = join(repositoryRoot, "morrow.upstreams.json");
     const home = join(directory, "home");
     const originalHome = process.env.HOME;
+    const originalUserProfile = process.env.USERPROFILE;
     const options = {
       repositoryRoot,
       upstreamConfigPath,
@@ -1129,6 +1138,7 @@ describe("project installation and hermetic parity", () => {
       await writeFile(serverEntryPath, "console.error('fixture');\n", "utf8");
       await writeFile(upstreamConfigPath, "{}\n", "utf8");
       process.env.HOME = home;
+      process.env.USERPROFILE = home;
 
       if (process.platform === "win32") {
         // A real install here would write the signed-in person's own Claude Desktop file, so this
@@ -1176,6 +1186,8 @@ describe("project installation and hermetic parity", () => {
     } finally {
       if (originalHome === undefined) delete process.env.HOME;
       else process.env.HOME = originalHome;
+      if (originalUserProfile === undefined) delete process.env.USERPROFILE;
+      else process.env.USERPROFILE = originalUserProfile;
       await rm(directory, { recursive: true, force: true });
     }
   });
@@ -1226,6 +1238,7 @@ describe("project installation and hermetic parity", () => {
     const upstreamConfigPath = join(repositoryRoot, "morrow.upstreams.json");
     const home = join(directory, "home");
     const originalHome = process.env.HOME;
+    const originalUserProfile = process.env.USERPROFILE;
     const options = {
       repositoryRoot,
       upstreamConfigPath,
@@ -1239,6 +1252,7 @@ describe("project installation and hermetic parity", () => {
       await writeFile(serverEntryPath, "console.error('fixture');\n", "utf8");
       await writeFile(upstreamConfigPath, "{}\n", "utf8");
       process.env.HOME = home;
+      process.env.USERPROFILE = home;
 
       const cursor = installMorrowClient({ ...options, client: "cursor" });
       expect(cursor).toMatchObject({ scope: "user", path: join(home, ".cursor", "mcp.json"), changed: true });
@@ -1251,6 +1265,8 @@ describe("project installation and hermetic parity", () => {
     } finally {
       if (originalHome === undefined) delete process.env.HOME;
       else process.env.HOME = originalHome;
+      if (originalUserProfile === undefined) delete process.env.USERPROFILE;
+      else process.env.USERPROFILE = originalUserProfile;
       await rm(directory, { recursive: true, force: true });
     }
   });
@@ -1402,7 +1418,7 @@ describe("project installation and hermetic parity", () => {
       const userInstall = spawnSync(process.execPath, [
         cliPath, "mcp", "install", "codex", "--scope", "user", "--repository", repositoryRoot,
         "--workspace-root", materials,
-      ], { encoding: "utf8", env: { ...process.env, HOME: consumerHome } });
+      ], { encoding: "utf8", env: { ...process.env, HOME: consumerHome, USERPROFILE: consumerHome } });
       expect(userInstall.status).toBe(0);
       expect(await readFile(join(consumerHome, ".codex", "config.toml"), "utf8"))
         .toContain(`cwd = ${JSON.stringify(await realpath(materials))}`);
@@ -1410,7 +1426,7 @@ describe("project installation and hermetic parity", () => {
       const invalidWorkspace = spawnSync(process.execPath, [
         cliPath, "mcp", "install", "codex", "--scope", "user", "--repository", repositoryRoot,
         "--workspace-root", "relative-materials",
-      ], { encoding: "utf8", env: { ...process.env, HOME: join(directory, "relative-home") } });
+      ], { encoding: "utf8", env: { ...process.env, HOME: join(directory, "relative-home"), USERPROFILE: join(directory, "relative-home") } });
       expect(invalidWorkspace.status).toBe(1);
       expect(invalidWorkspace.stderr).toContain("workspaceRoot must be an absolute path");
 
@@ -1464,7 +1480,7 @@ describe("project installation and hermetic parity", () => {
     } finally {
       await rm(directory, { recursive: true, force: true });
     }
-  }, 20_000);
+  }, 60_000);
 
   it("makes doctor report live Morrow runtime readiness", () => {
     const repositoryRoot = fileURLToPath(new URL("../../..", import.meta.url));
@@ -1661,7 +1677,7 @@ setInterval(() => {}, 1000);
 describe("private file restriction", () => {
   const succeeds = () => ({ status: 0, stdout: "restricted\n" });
 
-  it("enforces POSIX mode and verifies macOS ACL removal", async () => {
+  it.skipIf(process.platform === "win32")("enforces POSIX mode and verifies macOS ACL removal", async () => {
     const directory = await mkdtemp(join(tmpdir(), "morrow-posix-private-"));
     const path = join(directory, "config.json");
     try {
@@ -1936,7 +1952,7 @@ describe("writeClientConfigBundle", () => {
     } finally {
       await rm(directory, { recursive: true, force: true });
     }
-  });
+  }, 60_000);
 });
 
 describe("existing configuration read bound", () => {
@@ -1997,7 +2013,9 @@ describe("existing configuration read bound", () => {
       // User scope reads this account's home directory, so the test points
       // HOME at the sandbox for the duration of the call.
       const previousHome = process.env.HOME;
+      const previousUserProfile = process.env.USERPROFILE;
       process.env.HOME = directory;
+      process.env.USERPROFILE = directory;
       try {
         expect(() => installMorrowClient({
           client: "codex",
@@ -2008,6 +2026,8 @@ describe("existing configuration read bound", () => {
       } finally {
         if (previousHome === undefined) delete process.env.HOME;
         else process.env.HOME = previousHome;
+        if (previousUserProfile === undefined) delete process.env.USERPROFILE;
+        else process.env.USERPROFILE = previousUserProfile;
       }
       // The oversized file is untouched by the refusal.
       expect((await stat(target)).size).toBe(4 * 1024 * 1024 + 1);

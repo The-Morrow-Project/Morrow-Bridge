@@ -127,6 +127,7 @@ async function temporaryRoot() {
     "export function privateFileAccessAccepted() { return true; }",
     "export function privateDirectoryAccessAccepted() { return true; }",
     "export function hardenPrivateDirectory() { return true; }",
+    "export function hardenPrivateFile() { return true; }",
     ""
   ].join("\n");
   for (const [relative, content] of [["package.json", gatewayCorePackage], ["dist/index.js", gatewayCoreEntry]]) {

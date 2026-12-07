@@ -25,11 +25,26 @@ function sha256(content) {
   return crypto.createHash("sha256").update(content).digest("hex");
 }
 
+async function stageGatewayCoreStub(root) {
+  const coreRoot = path.join(root, "Payload", "app", "node_modules", "@morrow", "gateway-core");
+  const coreDist = path.join(coreRoot, "dist");
+  await fs.mkdir(coreDist, { recursive: true });
+  await fs.writeFile(path.join(coreRoot, "package.json"), `${JSON.stringify({ name: "@morrow/gateway-core", type: "module" })}\n`);
+  await fs.writeFile(path.join(coreDist, "index.js"), [
+    "export function privateFileAccessAccepted() { return true; }",
+    "export function privateDirectoryAccessAccepted() { return true; }",
+    "export function hardenPrivateDirectory() { return true; }",
+    "export function hardenPrivateFile() { return true; }",
+    ""
+  ].join("\n"));
+}
+
 async function temporaryRoot() {
-  const root = await fs.mkdtemp(path.join(os.tmpdir(), "morrow-installer-controller-"));
+  const root = await fs.realpath(await fs.mkdtemp(path.join(os.tmpdir(), "morrow-installer-controller-")));
   await fs.mkdir(path.join(root, "UserData"), { recursive: true });
   await fs.mkdir(path.join(root, "Home"), { recursive: true });
   await fs.mkdir(path.join(root, "Payload"), { recursive: true });
+  await stageGatewayCoreStub(root);
   test.after(() => fs.rm(root, { recursive: true, force: true }));
   return root;
 }
@@ -160,8 +175,10 @@ async function completePayload(root, options = {}) {
     mcpRuntime: { path: "app/mcp-runtime-manifest.json", sha256: manifestSha256 }
   })}\n`);
   if (fsSync.existsSync(PRIVATE_FILE_ACCESS)) {
-    const core = path.join(app, "node_modules", "@morrow", "gateway-core", "dist");
+    const coreRoot = path.join(app, "node_modules", "@morrow", "gateway-core");
+    const core = path.join(coreRoot, "dist");
     await fs.mkdir(core, { recursive: true });
+    await fs.writeFile(path.join(coreRoot, "package.json"), `${JSON.stringify({ name: "@morrow/gateway-core", type: "module" })}\n`);
     await fs.copyFile(PRIVATE_FILE_ACCESS, path.join(core, "private-file-access.js"));
     await fs.writeFile(path.join(core, "index.js"), 'export * from "./private-file-access.js";\n');
   }

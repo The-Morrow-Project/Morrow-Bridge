@@ -208,6 +208,20 @@ function trustedRequest(started) {
   return { sender: started.window.webContents, senderFrame: started.window.webContents.mainFrame };
 }
 
+async function stageGatewayCoreStub(root) {
+  const coreRoot = path.join(root, "Payload", "app", "node_modules", "@morrow", "gateway-core");
+  const coreDist = path.join(coreRoot, "dist");
+  await fs.mkdir(coreDist, { recursive: true });
+  await fs.writeFile(path.join(coreRoot, "package.json"), `${JSON.stringify({ name: "@morrow/gateway-core", type: "module" })}\n`);
+  await fs.writeFile(path.join(coreDist, "index.js"), [
+    "export function privateFileAccessAccepted() { return true; }",
+    "export function privateDirectoryAccessAccepted() { return true; }",
+    "export function hardenPrivateDirectory() { return true; }",
+    "export function hardenPrivateFile() { return true; }",
+    ""
+  ].join("\n"));
+}
+
 async function temporaryRoot(t, label) {
   const root = await fs.mkdtemp(path.join(os.tmpdir(), `morrow-adversarial-${label}-`));
   await fs.mkdir(path.join(root, "UserData"), { recursive: true });
@@ -357,8 +371,10 @@ async function completePayload(root, options = {}) {
     mcpRuntime: { path: "app/mcp-runtime-manifest.json", sha256: manifestSha256 }
   })}\n`);
   if (options.privateFileAccess) {
-    const core = path.join(app, "node_modules", "@morrow", "gateway-core", "dist");
+    const coreRoot = path.join(app, "node_modules", "@morrow", "gateway-core");
+    const core = path.join(coreRoot, "dist");
     await fs.mkdir(core, { recursive: true });
+    await fs.writeFile(path.join(coreRoot, "package.json"), `${JSON.stringify({ name: "@morrow/gateway-core", type: "module" })}\n`);
     await fs.copyFile(PRIVATE_FILE_ACCESS, path.join(core, "private-file-access.js"));
     await fs.writeFile(path.join(core, "index.js"), 'export * from "./private-file-access.js";\n');
   }
@@ -627,6 +643,7 @@ test("the data removal removes the folder Morrow named and never a folder a link
 
 test("an assistant settings file edited by something else is left exactly as it is", async (t) => {
   const root = await temporaryRoot(t, "configuration-conflict");
+  await stageGatewayCoreStub(root);
   const installer = controller(root);
   const target = path.join(root, "Home", ".codex", "config.toml");
   await fs.mkdir(path.dirname(target), { recursive: true });
