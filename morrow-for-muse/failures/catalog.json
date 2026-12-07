@@ -1,0 +1,2418 @@
+{
+  "entries": [
+    {
+      "id": "canvas-csrf-422-writes-only",
+      "title": "Canvas writes return 422 while reads succeed (missing or invalid CSRF token)",
+      "surface": "canvas",
+      "severity_hint": "medium",
+      "root_cause": "Verified live 2026-09-22: Canvas returns exactly this generic body when a non-GET request arrives without a valid X-CSRF-Token. Reproduced on demand with absent header and with deliberately wrong token, byte-identical bodies. The most likely probe-side cause is harvesting the token from the csrf-token meta tag, which the tenant homepage currently does not have (verified live), so the header is never sent.",
+      "is_not": "This is not Canvas blocking writes, not rate limiting (rate-limit headers showed a full bucket, no 429s, no Retry-After), not session death (a dead session 302s API calls instead of 422), not a write halt (write_halt_active was false), and not a tenant-side change (tenant changes return 401 or 403 with specific messages, and writes work again with zero config changes once the token is sent).",
+      "agent_message": "What was attempted: I tried {operation}, and Canvas refused every change it was asked to save while reads kept working (reference {correlation_id}). What the evidence showed: your sign-in is healthy, and Canvas answered each change with the refusal it gives when a request does not carry the one-use security value Canvas puts on its own pages. What this means: nothing changed in Canvas; the changes were refused before Canvas looked at them. What happens next: I will check that you are still signed in on the helper page, and I will not send the same request again on my own. Say the word and I will prepare the change again; if Canvas refuses it again, I will tell you and we can change what we send.",
+      "auto_action": "Probe the helper /status; if it reports logged_in false, guide a fresh sign-in on the helper page. Nothing was saved and Morrow never sends the same request again on its own: prepare the change again (plan-write, or catalog in edit mode) only after the educator says so.",
+      "escalate_when": "Escalate only if the canonical path also 422s with a confirmed token harvest, and include the x-request-context-id so it can go to Instructure; that combination was never observed in the audit.",
+      "signature": {
+        "provider": "canvas",
+        "http_status": 422,
+        "body_text": {
+          "contains": "unprocessable_content"
+        },
+        "writes_fail": {
+          "truthy": true
+        },
+        "reads_ok": {
+          "truthy": true
+        },
+        "rate_limit_remaining": {
+          "gte": 1.0
+        },
+        "retry_after_present": {
+          "falsy": true
+        },
+        "session_logged_in": {
+          "truthy": true
+        }
+      },
+      "signature_notes": "affects: \"every non-GET regardless of encoding (JSON, form-encoded, PUT, UI route)\"; body_contains: \"unprocessable_content\"; http_status: 422; rate_limit_remaining: \">0 (bucket full, e.g. 700.0)\"; reads_ok: true; retry_after_header: \"absent\"; session_health: \"logged_in=true, keepalive healthy\"; writes_fail: true",
+      "severity_hint_inventory": "config",
+      "placeholders": [
+        "operation",
+        "tenant"
+      ]
+    },
+    {
+      "id": "canvas-csrf-token-missing",
+      "title": "Write refused before sending: no _csrf_token in the live browser session",
+      "surface": "canvas",
+      "severity_hint": "medium",
+      "root_cause": "The page-context write path harvests the X-CSRF-Token fresh from the _csrf_token cookie on every call. When the live document.cookie has no _csrf_token (helper tab navigated away, cookie expired, or session otherwise degraded), the write is refused before any network call. This is the fail-closed fix for the 2026-09-22 incident where missing tokens produced misleading provider 422s; the product path can no longer produce a silent missing-token write.",
+      "is_not": "This is not a provider refusal: no HTTP request was sent, so there is no 422 and nothing was applied. It is not session death either (a dead session redirects API calls to the login page); it is specifically the CSRF cookie missing from a live page.",
+      "agent_message": "What was attempted: {operation}. What the evidence showed: Morrow stopped before sending the change, because the Canvas page the helper keeps open could not confirm that the change came from your signed-in session (reference {correlation_id}). What this means: nothing was sent and nothing changed. The helper page may be open on another page, or your sign-in may need a refresh. What happens next: I will check that you are still signed in on the helper page. Then say the word and I will prepare the change again; in plan mode you approve it again before it is sent.",
+      "auto_action": "Probe the helper /status; if it reports logged_in false, guide the educator to sign in again on the helper page. Nothing was sent and the executor never resends on its own: prepare the change again (plan-write, or catalog in edit mode) only after the educator says so. Never build a CSRF header by hand.",
+      "escalate_when": "the helper session is healthy and the tenant tab is open but document.cookie still has no _csrf_token",
+      "signature": {
+        "error_class": {
+          "in": [
+            "CsrfTokenMissing",
+            "BrowserCsrfTokenMissing",
+            "CsrfWriteNotSent"
+          ]
+        }
+      },
+      "signature_notes": "fail-closed pre-send refusal raised by transport/local_chromium.py (CsrfTokenMissing; transport/chromium_session.py raises it for a write as CsrfWriteNotSent, a WriteNotAttempted) or transport/browser_backend.py (BrowserCsrfTokenMissing); no provider contact happened",
+      "severity_hint_inventory": "config",
+      "placeholders": [
+        "operation",
+        "correlation_id"
+      ]
+    },
+    {
+      "id": "canvas-422-unprocessable",
+      "title": "Canvas write returned HTTP 422 unprocessable_content (probable CSRF token problem)",
+      "surface": "canvas",
+      "severity_hint": "medium",
+      "root_cause": "Canvas returns this generic 422 body when a non-GET request arrives without a valid X-CSRF-Token (verified live 2026-09-22 with absent and wrong tokens, byte-identical bodies). It can also be a genuine validation error on the payload. Without the full write/read/session evidence the two cannot be distinguished from status and body alone.",
+      "is_not": "This is not proven to be a CSRF problem from this evidence alone; it is also not proven to be session death (dead sessions 302 API calls to the login page instead of 422) or rate limiting (that surfaces as 429).",
+      "agent_message": "What was attempted: {operation}. What the evidence showed: Canvas refused the change without saying why (reference {correlation_id}). What this means: nothing changed in Canvas. Most often the Canvas page the helper keeps open needs a refresh, but Canvas may also have refused a value. What happens next: I will check that you are still signed in on the helper page. Then say the word and I will prepare the change again; if Canvas refuses it again, I will tell you and we can change what we send.",
+      "auto_action": "Probe the helper /status; if it reports logged_in false, guide a fresh sign-in on the helper page. Nothing was saved and the executor never resends on its own: prepare the change again (plan-write, or catalog in edit mode) only after the educator says so. If Canvas refuses the same change twice, report it and stop.",
+      "escalate_when": "the canonical path also 422s with a confirmed fresh token harvest",
+      "signature": {
+        "http_status": 422,
+        "body_text": {
+          "contains": "unprocessable_content"
+        }
+      },
+      "signature_notes": "hedged variant: matches on status plus body alone, so a bare 422 dict or a ProviderHttpError carrying the body still gets a CSRF-aware message. The strict canvas-csrf-422-writes-only entry (8 predicates) wins by specificity when the full writes_fail/reads_ok/session evidence is present.",
+      "severity_hint_inventory": "config",
+      "placeholders": [
+        "operation",
+        "correlation_id"
+      ]
+    },
+    {
+      "id": "canvas-write-refused-invalid",
+      "title": "Canvas did not accept a value in the change, so nothing changed",
+      "surface": "canvas",
+      "severity_hint": "low",
+      "root_cause": "Canvas answers a write it will not save with HTTP 400 or 422 and an errors body that names the field and the reason (for example {\"errors\": {\"title\": [{\"message\": \"is too long\"}]}}). The executor fails fast on a 4xx: Canvas refused the request, so nothing was saved, and the op id is released for a new attempt.",
+      "is_not": "This is not a missing security token (that 422 carries unprocessable_content and has its own mode), not session death, and not a change that might have applied.",
+      "agent_message": "What was attempted: {operation}. What the evidence showed: Canvas did not accept this change and said: {validation_messages} (reference {correlation_id}). What this means: nothing changed in Canvas. What happens next: I can fix the value and ask you to approve the change again.",
+      "auto_action": "Tell the educator what Canvas said, correct the value, run plan-write again, and ask for a new approval; never resend the same request",
+      "escalate_when": "never; Canvas refused a value and nothing changed",
+      "signature": {
+        "http_status": {
+          "in": [
+            400,
+            422
+          ]
+        },
+        "operation_kind": "write",
+        "provider": {
+          "in": [
+            "canvas",
+            "item-banks"
+          ]
+        },
+        "validation_messages": {
+          "truthy": true
+        }
+      },
+      "signature_notes": "classification: \"ProviderHttpError on a write\"; fixed_behavior: \"fail fast on 4xx, nothing saved, op id released\"; triggers: [\"a 400 or 422 whose body carries an errors list or map\"]; not: [\"the CSRF 422 (unprocessable_content)\"]",
+      "severity_hint_inventory": "user-action",
+      "placeholders": [
+        "correlation_id",
+        "operation",
+        "validation_messages"
+      ]
+    },
+    {
+      "id": "canvas-rate-limit-429",
+      "title": "Canvas 429 rate limiting",
+      "surface": "canvas",
+      "severity_hint": "low",
+      "root_cause": "Verified mechanism: Canvas's rate limiter answered 429 with the bucket exhausted. Distinguishing evidence from the 422-CSRF failure: the 429 carries x-rate-limit-remaining at 0.0 and a Retry-After header, while the CSRF 422 carries a full bucket (700.0) and no Retry-After.",
+      "is_not": "This is not a write block, not a CSRF problem, and not session death. The tiebreaker against the 422 CSRF mode: check x-rate-limit-remaining and the presence of Retry-After before classifying.",
+      "agent_message": "What was attempted: I tried {operation}, and Canvas answered that it is receiving too many requests right now (reference {correlation_id}). What the evidence showed: Canvas refused the request and told Morrow to wait. What this means: nothing changed in Canvas; nothing is broken, the school's Canvas server is just busy. What happens next: I will not send anything again on my own. Ask me to try again in a few minutes and I will first check that you are still signed in.",
+      "auto_action": "Do not retry on your own. When the educator asks, check the helper /status and the session health, then run the request once more; if Canvas refuses again, report it and stop.",
+      "escalate_when": "Escalate if 429s persist across several backoff cycles on low-volume traffic, which would suggest a tenant-side policy change rather than normal throttling.",
+      "signature": {
+        "provider": "canvas",
+        "http_status": 429,
+        "rate_limit_remaining": {
+          "lte": 0.0
+        },
+        "retry_after_present": {
+          "truthy": true
+        }
+      },
+      "signature_notes": "http_status: 429; rate_limit_remaining: \"0.0\"; reads_behavior: \"retried up to 4 times then fail\"; retry_after_header: \"present (honored)\"; writes_behavior: \"become UncertainWrite immediately, Retry-After honored\"",
+      "severity_hint_inventory": "transient",
+      "placeholders": [
+        "operation",
+        "tenant"
+      ]
+    },
+    {
+      "id": "canvas-not-permitted",
+      "title": "Canvas says this account may not do this, so nothing changed",
+      "surface": "canvas",
+      "severity_hint": "low",
+      "root_cause": "Canvas answers 401 with status \"unauthorized\" (\"user not authorized to perform that action\") or 403 when the signed-in account's role in the course, or its permissions, do not allow the request, for example a TA changing a course setting only a teacher can change. The session is live: an expired session answers 401 \"unauthenticated\", which is session death. The executor fails fast on a 4xx: Canvas refused the request, nothing was saved, and the op id is released.",
+      "is_not": "This is not an expired sign-in (a 401 \"unauthenticated\" is session death), not a problem with the values in the request, and not a change that might have applied.",
+      "agent_message": "What was attempted: {operation}. What the evidence showed: Canvas says your account does not have permission to do this (status {status_code}), and said: {validation_messages} (reference {correlation_id}). What this means: nothing changed in Canvas. Your role in this course, or your school's Canvas settings, do not allow this for your account. What happens next: I will not try it again. If you should be able to do this, check that Morrow is signed in to your own Canvas account, or ask the course's teacher or your Canvas admin about your role.",
+      "auto_action": "Tell the educator what Canvas said and that nothing changed; do not retry; if they believe their account should be allowed, suggest checking the signed-in account and their course role with the teacher or Canvas admin",
+      "escalate_when": "never; Canvas refused the request for this account and nothing changed",
+      "signature": {
+        "provider": "canvas",
+        "http_status": {
+          "in": [
+            401,
+            403
+          ]
+        },
+        "operation_kind": {
+          "in": [
+            "read",
+            "write"
+          ]
+        },
+        "body_text": {
+          "not_contains": "unauthenticated"
+        }
+      },
+      "signature_notes": "classification: \"ProviderHttpError the executor classified as fail-fast (it sets operation_kind)\"; fixed_behavior: \"fail fast on 4xx, nothing saved, op id released\"; triggers: [\"401 unauthorized\", \"403\"]; not: [\"401 unauthenticated (session death)\"]",
+      "severity_hint_inventory": "user-action",
+      "placeholders": [
+        "correlation_id",
+        "operation",
+        "status_code",
+        "validation_messages"
+      ]
+    },
+    {
+      "id": "canvas-not-found",
+      "title": "Canvas could not find the item, so nothing changed",
+      "surface": "canvas",
+      "severity_hint": "low",
+      "root_cause": "Canvas answers 404 when the course, page, assignment, or other item in the request does not exist at that address: it was deleted, its address changed (a renamed page gets a new address), or the id is wrong. The executor fails fast on a 4xx: nothing was saved, and the op id is released.",
+      "is_not": "This is not an expired sign-in, not a permission refusal, and not a change that might have applied.",
+      "agent_message": "What was attempted: {operation}. What the evidence showed: Canvas could not find it (status 404), and said: {validation_messages} (reference {correlation_id}). What this means: nothing changed in Canvas. The course number or the item's number may be wrong, or the item was deleted or renamed. What happens next: I will look up the course and the item again by name, and try again with what I find. A change still needs your approval first.",
+      "auto_action": "Tell the educator nothing changed. When Canvas could not find the course itself (its student list answered 404), the course number is wrong: find the course by name (canvas_list_courses) and use the number from there. Otherwise list that kind of item in the course again to find its current id or address (a renamed page has a new address). Then prepare the request again; never resend the same request",
+      "escalate_when": "never; Canvas found nothing at that address and nothing changed",
+      "signature": {
+        "provider": "canvas",
+        "http_status": 404,
+        "operation_kind": {
+          "in": [
+            "read",
+            "write"
+          ]
+        }
+      },
+      "signature_notes": "classification: \"ProviderHttpError the executor classified as fail-fast (it sets operation_kind)\"; fixed_behavior: \"fail fast on 4xx, nothing saved, op id released\"; triggers: [\"404\"]",
+      "severity_hint_inventory": "user-action",
+      "placeholders": [
+        "correlation_id",
+        "operation",
+        "validation_messages"
+      ]
+    },
+    {
+      "id": "canvas-refused-request",
+      "title": "Canvas refused the request, so nothing changed",
+      "surface": "canvas",
+      "severity_hint": "low",
+      "root_cause": "Canvas answered a 4xx status that no more specific mode covers, for example 409 (a conflicting change) or 413 (a request too large), or a 400 or 422 with no reason in the body. The executor fails fast on a 4xx: Canvas refused the request, nothing was saved, and the op id is released.",
+      "is_not": "This is not a change that might have applied: the executor classified the refusal as fail-fast. It is not the missing security token either (that 422 carries unprocessable_content and has its own mode).",
+      "agent_message": "What was attempted: {operation}. What the evidence showed: Canvas refused the request (status {status_code}), and said: {validation_messages} (reference {correlation_id}). What this means: nothing changed in Canvas. What happens next: I will not send the same request again. I can check the item and the values, then try again with a corrected request. A change still needs your approval first.",
+      "auto_action": "Tell the educator what Canvas said and that nothing changed; do not resend the same request; read the target again and correct the request before trying again",
+      "escalate_when": "never; Canvas refused the request and nothing changed",
+      "signature": {
+        "provider": {
+          "in": [
+            "canvas",
+            "item-banks"
+          ]
+        },
+        "http_status": {
+          "in": [
+            400,
+            402,
+            405,
+            406,
+            407,
+            408,
+            409,
+            410,
+            411,
+            412,
+            413,
+            414,
+            415,
+            416,
+            417,
+            418,
+            421,
+            422,
+            423,
+            424,
+            425,
+            426,
+            428,
+            429,
+            431,
+            451
+          ]
+        },
+        "operation_kind": {
+          "in": [
+            "read",
+            "write"
+          ]
+        },
+        "body_text": {
+          "not_contains": "unprocessable_content"
+        }
+      },
+      "signature_notes": "classification: \"ProviderHttpError the executor classified as fail-fast (it sets operation_kind)\"; fixed_behavior: \"fail fast on 4xx, nothing saved, op id released\"; the more specific Canvas modes (validation refusal, rate limit, not permitted, not found) come first in this file, so they win a tie",
+      "severity_hint_inventory": "user-action",
+      "placeholders": [
+        "correlation_id",
+        "operation",
+        "status_code",
+        "validation_messages"
+      ]
+    },
+    {
+      "id": "canvas-session-dead",
+      "title": "Canvas session died (login page returned, SessionDead)",
+      "surface": "session",
+      "severity_hint": "high",
+      "root_cause": "Verified mechanism: the provider's session cookie expired, was revoked, or the SSO flow lapsed, so the tenant answers with its login page (redirect or HTTP 200 HTML). The transport detects both shapes and raises SessionDead. Expiry is never warned ahead of time: the keepalive watches process health and the URL heuristic, never the expiry horizon (known real horizons included a stay-signed-in credential expiring 2026-10-05 and an OTP remember-me expiring 2026-10-21), so the first signal is a failed op.",
+      "is_not": "This is not a write block and not rate limiting. A dead Chromium masquerades similarly but shows url='' with logged_in=false and needs a browser restart, not a sign-in.",
+      "agent_message": "What was attempted: {operation}. What the evidence showed: Morrow could not use your Canvas sign-in on the helper page: Canvas asked for a sign-in, or the helper's browser stopped (reference {correlation_id}). What this means: nothing about the task itself went wrong, and nothing more goes to Canvas until your sign-in works again. A change that was under way is set aside, not lost. What happens next: I will check the helper page. If it asks you to sign in, sign in there again; I will check that it is still your account, then ask you before anything that was set aside runs again.",
+      "auto_action": "The executor already paused writes and set aside the in-flight change. Probe the helper /status: if the helper or its browser is down, restart it with helper/keepalive.sh; if it reports logged_in false, guide the educator to sign in again on the helper page, then run reauth/state_machine.py resume, which checks the account. Nothing set aside runs again without the educator's approval.",
+      "escalate_when": "Always bring this to the educator: only they can re-sign in, and only they can approve the resume of quarantined ops.",
+      "signature": {
+        "__any_of": [
+          {
+            "session_dead_signal": {
+              "truthy": true
+            },
+            "provider": {
+              "neq": "moodle"
+            }
+          },
+          {
+            "provider": "canvas",
+            "http_status": 302,
+            "redirect_location": {
+              "contains": "login"
+            }
+          },
+          {
+            "provider": "canvas",
+            "http_status": 200,
+            "body_text": {
+              "contains": "login"
+            },
+            "session_logged_in": {
+              "falsy": true
+            }
+          },
+          {
+            "provider": "canvas",
+            "http_status": 401,
+            "reads_ok": {
+              "falsy": true
+            }
+          }
+        ]
+      },
+      "signature_notes": "http_status_variants: [\"302 to /login\", \"200 with login HTML in body (content sniff raises SessionDead)\"]; reads_behavior: \"fail as SessionDead; pre-hardening reads journaled the login page as success\"; status_endpoint: \"logged_in=false\"; writes_behavior: \"UncertainWrite if a write was attempted, otherwise nothing journaled\"",
+      "severity_hint_inventory": "auth",
+      "placeholders": [
+        "operation",
+        "correlation_id"
+      ]
+    },
+    {
+      "id": "canvas-session-dead-mid-write-uncertain",
+      "title": "Session died mid-write, effect state unknown (UncertainWrite)",
+      "surface": "canvas",
+      "severity_hint": "high",
+      "root_cause": "Verified mechanism: the session died between dispatch and the provider's answer, so the transport cannot prove whether Canvas applied the write. The write-integrity hardening (wave 2) classifies this as UncertainWrite rather than retrying blindly, which would risk a double-apply.",
+      "is_not": "This is not a confirmed failure and not a confirmed success. Treating it as either is how silent double-applies happened before the hardening.",
+      "agent_message": "What was attempted: I tried {operation}, and your Canvas sign-in stopped working while the change was being sent, so I cannot tell from what came back whether Canvas saved it (reference {correlation_id}). What the evidence showed: the change is in the state Morrow keeps for exactly this case, where the answer is unknown. What this means: the change may or may not be in Canvas. Sending it again could make a duplicate, so Morrow did not. What happens next: once your sign-in works again, I will read the item back from Canvas to see whether the change is there. If it is not there, I will ask you before sending it again.",
+      "auto_action": "After the educator signs in again and the account check passes, read the target object back with a live-proven read to learn whether the change is there; prepare the change again only when that read proves it did not apply and the educator says so.",
+      "escalate_when": "Escalate if the readback cannot decide the state (provider gives no listable signal), so the educator can check the object in the Canvas UI before any re-dispatch.",
+      "signature": {
+        "session_dead_signal": {
+          "truthy": true
+        },
+        "uncertain_write": {
+          "truthy": true
+        },
+        "operation_kind": "write"
+      },
+      "signature_notes": "classification: \"UncertainWrite\"; journal: \"audit record journaled under a fresh event id with the step evidence retained\"; verify_path: \"terminal readback (list the object, read the member GET) decides applied vs not-applied\"",
+      "severity_hint_inventory": "auth",
+      "placeholders": [
+        "operation",
+        "tenant"
+      ]
+    },
+    {
+      "id": "canvas-tenant-error-page",
+      "title": "Typo'd, placeholder, or unreachable tenant shows a Canvas error page",
+      "surface": "tenant",
+      "severity_hint": "medium",
+      "root_cause": "Verified live in the new-user audit: the logged_in heuristic was URL-based and returned true on Canvas error pages and chrome-error pages, so a typo'd or unreachable tenant looked signed in. The fix requires the tab URL to start with the tenant base and excludes error titles.",
+      "is_not": "This is not a session problem and not provider throttling. Signing in cannot fix a wrong tenant.",
+      "agent_message": "What was attempted: I tried to reach {tenant} and what loaded is a Canvas error page, not your login. What the evidence showed: the error title in the tab and a URL that does not match your school's Canvas address, so the address itself is wrong, unreachable, or a placeholder that was never replaced. What this means: no sign-in can help until the Canvas address is correct. What happens next: I am not attempting any operations against this address; please confirm the exact Canvas URL for your school and I will re-probe it before doing anything else.",
+      "auto_action": "Refuse all dispatch against the bad tenant; re-probe the tenant root after the educator supplies the corrected base and gate onboarding on a real authenticated signal (users/self succeeding).",
+      "escalate_when": "Always: only the educator can supply the correct tenant address.",
+      "signature": {
+        "provider": "canvas",
+        "tenant_error_page": {
+          "truthy": true
+        },
+        "url_matches_tenant": {
+          "falsy": true
+        }
+      },
+      "signature_notes": "error_titles: [\"Oops, Canvas can't find your login page\", \"chromewebdata error\"]; probe_rule: \"url must start with the configured tenant base; error titles excluded\"; status_endpoint: \"url is a Canvas error page or chrome-error page\"",
+      "severity_hint_inventory": "config",
+      "placeholders": [
+        "tenant"
+      ]
+    },
+    {
+      "id": "canvas-soft-delete-quirk",
+      "title": "Canvas soft-delete: DELETE returns 200 but the object still reads back 200",
+      "surface": "canvas",
+      "severity_hint": "medium",
+      "root_cause": "Verified live 2026-09-22 on a classic quiz: Canvas returned 200 to two DELETEs and direct GET still returned 200 afterward, yet the quiz was absent from the course listing (66 listed), its backing assignment 404d, and its questions list was empty. This is provider-side soft-delete behavior, not a failed delete.",
+      "is_not": "This is not a failed deletion and not a permission problem. Re-issuing DELETEs does not help.",
+      "agent_message": "What was attempted: I deleted {object} on {tenant} and Canvas confirmed with a 200, but a direct fetch of the object still returns 200. What the evidence showed: the object is gone from the course listing, its backing assignment returns 404, and its questions list is empty, which is Canvas's soft-delete behavior on this object type: functionally deleted in every user-visible sense while the direct fetch still answers. What this means: the delete worked and no further action is needed. What happens next: I am recording the absence evidence in the receipt and moving on rather than re-issuing the delete.",
+      "auto_action": "Accept the deletion after verifying absence through the course listing, the backing assignment, and the questions list. Do not re-issue the DELETE.",
+      "escalate_when": "Escalate only if the object is still user-visible (in the course listing or functional), which would indicate the delete genuinely did not take.",
+      "signature": {
+        "provider": "canvas",
+        "operation_kind": "delete",
+        "delete_status": 200,
+        "terminal_get_status": 200,
+        "absence_evidence": {
+          "truthy": true
+        }
+      },
+      "signature_notes": "absence_evidence: \"object absent from the course listing, backing assignment 404s, questions list empty\"; delete_status: 200; terminal_get: \"200 (object still readable)\"",
+      "severity_hint_inventory": "provider",
+      "placeholders": [
+        "object",
+        "tenant"
+      ]
+    },
+    {
+      "id": "canvas-stale-read-after-delete",
+      "title": "Stale read right after delete (immediate GET still 200, later 404)",
+      "surface": "canvas",
+      "severity_hint": "medium",
+      "root_cause": "Verified live: provider read replicas served a stale object immediately after deletion; the delete was effective.",
+      "is_not": "This is not a failed delete and not soft-delete. Waiting or re-reading settles it.",
+      "agent_message": "What was attempted: I deleted {object}, and the check right after the delete still found it (reference {correlation_id}). What the evidence showed: Canvas's copies can be out of date for a short time after a real delete; on the live battery the same read showed the object gone a few minutes later. What this means: the delete most likely worked; the check simply ran too soon. What happens next: I will look again after a short delay instead of deleting again. If the object is still there after that, I will tell you before doing anything more.",
+      "auto_action": "Wait, then read the object once more; send the delete again only if the object is still there after the delay, and only when the educator says so.",
+      "escalate_when": "Escalate if the object is still present after several minutes, which would suggest a genuine delete failure rather than replica lag.",
+      "signature": {
+        "provider": "canvas",
+        "operation_kind": "delete",
+        "immediate_terminal_get": 200,
+        "later_terminal_get": 404
+      },
+      "signature_notes": "evidence_note: \"live-proof 2026-09-22: module item immediate post-delete GET returned 200, re-inspection minutes later returned 404\"; immediate_terminal_get: \"200\"; later_terminal_get: \"404\"",
+      "severity_hint_inventory": "provider",
+      "placeholders": [
+        "object",
+        "tenant"
+      ]
+    },
+    {
+      "id": "canvas-include-questions-not-embedded",
+      "title": "Classic quiz GET with include[]=questions returns 200 with 0 embedded questions",
+      "surface": "canvas",
+      "severity_hint": "medium",
+      "root_cause": "Verified live 2026-09-22 on this tenant: the include param does not embed questions here; the dedicated questions endpoint is the working read path.",
+      "is_not": "This is not a read failure and does not mean the quiz has no questions.",
+      "agent_message": "What was attempted: I read {object} and asked Canvas to include its questions in the same answer, and the answer came back without any (reference {correlation_id}). What the evidence showed: the read itself worked; the school's Canvas just does not return questions that way, and the questions list for the same quiz returned all of them. What this means: the quiz is fine; that one shortcut does not work here. What happens next: I will use the questions list instead, which is the way that works here.",
+      "auto_action": "Read the questions through the quiz's questions list; do not treat the empty embedded section as a failed read.",
+      "escalate_when": "No escalation; this is a routine tenant-shape quirk, handled automatically.",
+      "signature": {
+        "provider": "canvas",
+        "operation_kind": "read",
+        "route_path": {
+          "contains": "include"
+        },
+        "embedded_count": 0,
+        "dedicated_endpoint_count": {
+          "gte": 1
+        }
+      },
+      "signature_notes": "dedicated_endpoint: \"questions endpoint returns all questions (26 observed)\"; request: \"GET quiz with include[]=questions\"; response: \"200, 0 embedded questions\"",
+      "severity_hint_inventory": "provider",
+      "placeholders": [
+        "object",
+        "tenant"
+      ]
+    },
+    {
+      "id": "canvas-per-page-cap",
+      "title": "Collection counts landing on exactly 100 (per_page cap)",
+      "surface": "canvas",
+      "severity_hint": "medium",
+      "root_cause": "Verified live: Canvas caps page size at 100 per_page; the Chromium lane now follows valid Link: rel=next headers. Pre-fix, the lane returned only one page with no partial-results warning.",
+      "is_not": "This is not the true total.",
+      "agent_message": "What was attempted: I listed {collection} on {tenant} and got exactly 100 items. What the evidence showed: 100 is Canvas's per-page cap, not necessarily the real total, and I saw this exact pattern on the live battery. What this means: the list may be incomplete. What happens next: I am paging through the Link headers (or re-requesting with per_page=100) to get the full set before I summarize anything.",
+      "auto_action": "Follow Link rel=next pagination to completion; never report a 100-count as a total.",
+      "escalate_when": "No escalation; pagination is handled automatically.",
+      "signature": {
+        "provider": "canvas",
+        "operation_kind": "read",
+        "result_count": 100,
+        "explicit_per_page": {
+          "falsy": true
+        }
+      },
+      "signature_notes": "count: \"exactly 100\"; request: \"no explicit per_page or default page size in play\"; resolution: \"re-request with per_page=100 or follow Link rel=next\"",
+      "severity_hint_inventory": "provider",
+      "placeholders": [
+        "collection",
+        "tenant"
+      ]
+    },
+    {
+      "id": "tenant-write-behavior-change",
+      "title": "Tenant-side write behavior change (course lock, enrollment loss)",
+      "surface": "tenant",
+      "severity_hint": "medium",
+      "root_cause": "Hypothesis, documented as the investigated alternative in the 2026-09-22 write-block investigation: tenant admin actions such as course locking or enrollment loss return 401 or 403 with specific messages. Ruled out in that incident because writes work now with zero config changes; kept as a live mode because the signature is distinct.",
+      "is_not": "This is not the CSRF 422 (different status and body), not throttling, and not session death.",
+      "agent_message": "What was attempted: I tried {operation}, and Canvas refused it with its own explanation rather than its usual short refusal (reference {correlation_id}). What the evidence showed: the refusal describes a condition on the school's side, such as the course being locked or your part in the course having changed. What this means: nothing changed in Canvas, and sending the same request again cannot fix it. What happens next: I will not try again on my own. Please check the course's state in Canvas, or ask your Canvas admin; once that is settled, I can try again if you want.",
+      "auto_action": "Do not retry; tell the educator exactly what Canvas said, and check the course's state in Canvas with them before preparing the change again.",
+      "escalate_when": "Always: resolving a course lock or enrollment change needs the educator or their Canvas admin.",
+      "signature": {
+        "provider": "canvas",
+        "http_status": {
+          "in": [
+            401,
+            403
+          ]
+        },
+        "body_text": {
+          "not_contains": "unprocessable_content"
+        },
+        "body_has_specific_message": {
+          "truthy": true
+        },
+        "lane": {
+          "neq": "https"
+        }
+      },
+      "signature_notes": "body: \"specific provider message (not the generic unprocessable_content)\"; http_status: \"401 or 403\"; reads_behavior: \"may still work\"; session: \"healthy\"",
+      "severity_hint_inventory": "provider",
+      "placeholders": [
+        "operation",
+        "status_code",
+        "tenant"
+      ]
+    },
+    {
+      "id": "ib-canonical-item-get-404",
+      "title": "Item Bank direct item GET returns provider 404 (canonical route unserved)",
+      "surface": "item-banks",
+      "severity_hint": "medium",
+      "root_cause": "Verified live: the provider returns 404 on the canonical direct-item GET for this scope. The working read path is the entry GET (IB-10) and the bank entries list. Classified provider-unserved, consistent with the 2026-09-21 battery.",
+      "is_not": "This is not an authentication problem and not a product defect. The route simply is not served for this scope.",
+      "agent_message": "What was attempted: I tried to read a quiz item straight from its bank's item address, and Canvas answered that nothing is there (reference {correlation_id}). What the evidence showed: the bank itself is reachable and your sign-in is fine; Canvas simply does not serve items one by one from that address. What this means: nothing is broken; items are read a different way. What happens next: I will read the item through the bank's entry list, which is the way that works, and I will not try the direct address again.",
+      "auto_action": "Read the item through the bank entries list (IB-10); leave the direct item read (IB-11) alone.",
+      "escalate_when": "No escalation; handled automatically unless the educator explicitly needs the direct route, in which case the limitation is stated.",
+      "signature": {
+        "provider": "item-banks",
+        "http_status": 404,
+        "route_kind": "canonical",
+        "operation_kind": "read"
+      },
+      "signature_notes": "evidence: \"live-proof 2026-09-22 IB-11 row: 404 provider-unserved; catalog keeps IB-11 pending\"; http_status: 404; request: \"GET /api/banks/{bank_id}/items/{item_id} (canonical item route)\"; session: \"healthy, bank-level reads work\"",
+      "severity_hint_inventory": "provider",
+      "placeholders": [
+        "tenant"
+      ]
+    },
+    {
+      "id": "ib-literal-item-401-scope-refusal",
+      "title": "Item Bank literal /api/items/{id} route returns 401 scope-policy refusal",
+      "surface": "item-banks",
+      "severity_hint": "medium",
+      "root_cause": "Verified live: the provider refuses the literal /api/items/{id} route with a banks.build scope-policy refusal. This is a provider scope policy, not a credential failure.",
+      "is_not": "This is not session death and not a sign-in problem; re-authenticating will not change the provider's scope policy.",
+      "agent_message": "What was attempted: I tried {operation} on the direct item route, and Canvas refused it with a permissions message (reference {correlation_id}). What the evidence showed: Canvas allows this sign-in on the bank's own routes but not on the item-wide route. What this means: nothing is broken; that route is simply not open to this sign-in. What happens next: I will use the bank's own routes instead, and I will not try the item-wide route again.",
+      "auto_action": "Use the bank's own routes only; leave the direct item routes alone.",
+      "escalate_when": "No escalation; handled automatically. Surface to the educator only if they need item-level operations the served routes cannot express.",
+      "signature": {
+        "provider": "item-banks",
+        "http_status": 401,
+        "route_kind": "literal"
+      },
+      "signature_notes": "body_signal: \"banks.build scope policy refusal\"; evidence: \"live-proof 2026-09-22 IB-11x and IB-19x rows: 401 provider-unserved\"; http_status: 401; request: \"GET or DELETE /api/items/{item_id} (literal route)\"",
+      "severity_hint_inventory": "provider",
+      "placeholders": [
+        "operation"
+      ]
+    },
+    {
+      "id": "ib-canonical-item-delete-404",
+      "title": "Item Bank canonical item DELETE returns provider 404",
+      "surface": "item-banks",
+      "severity_hint": "medium",
+      "root_cause": "Verified live: the provider 404s the canonical direct item DELETE. Entry-level delete (IB-7, entry DELETE 204 with terminal list readback) is the proven removal path; deleting entries and archiving the bank is the terminal pattern.",
+      "is_not": "This is not a permissions failure and not a product bug; the route is unserved.",
+      "agent_message": "What was attempted: I tried to remove a quiz item through its direct item address, and Canvas answered that there is nothing to remove there (reference {correlation_id}). What the evidence showed: Canvas removes bank items at the entry level, or by archiving the whole bank; the direct item route is not served. What this means: nothing was removed yet, and nothing was broken. What happens next: I will ask you first, then remove the item at the entry level (or archive the bank if that was the goal), and check the list afterwards to confirm the item is gone.",
+      "auto_action": "Remove the item through the bank entry route with a list check to prove it is gone, or archive the bank; do not use the direct item delete route (IB-19).",
+      "escalate_when": "Surface to the educator only when disposable items genuinely cannot be cleaned up any other way and would remain in an active bank.",
+      "signature": {
+        "provider": "item-banks",
+        "http_status": 404,
+        "route_kind": "canonical",
+        "operation_kind": "delete"
+      },
+      "signature_notes": "evidence: \"live-proof 2026-09-22 IB-19 row: 404 provider-unserved; leftover items 11269435/11269436/11269438 remain inside archived banks with no served item-delete route\"; http_status: 404; request: \"DELETE /api/banks/{bank_id}/items/{item_id} (canonical)\"",
+      "severity_hint_inventory": "provider",
+      "placeholders": []
+    },
+    {
+      "id": "ib-bank-link-401",
+      "title": "New Quiz bank link returns 401 (provider-unserved)",
+      "surface": "new-quizzes",
+      "severity_hint": "medium",
+      "root_cause": "Verified live: the provider refuses the bank-link call with 401. Documented as provider-unserved, consistent with the Item Bank scope-policy pattern.",
+      "is_not": "This is not a session or credential problem.",
+      "agent_message": "What was attempted: I tried to connect a quiz to its item bank, and Canvas refused that one call with a permissions message while the quiz itself worked fine (reference {correlation_id}). What the evidence showed: your sign-in is healthy; Canvas just does not open that connection step today. What this means: the quiz works normally; it is simply not connected to the bank through Morrow. What happens next: I will leave the connection out, keep using the quiz as it is, and tell you what is missing.",
+      "auto_action": "Record the gap, continue the quiz work without the link, and tell the educator the quiz is fully usable without it.",
+      "escalate_when": "Surface to the educator only if the bank link was the point of the operation; otherwise handle silently.",
+      "signature": {
+        "provider": "item-banks",
+        "http_status": 401,
+        "operation_kind": "bank_link"
+      },
+      "signature_notes": "evidence: \"live-proof 2026-09-22 NQ-W3 row: provider-unserved, documented, not a failure\"; http_status: 401; request: \"New Quiz bank link (NQ-W3)\"",
+      "severity_hint_inventory": "provider",
+      "placeholders": []
+    },
+    {
+      "id": "ib-item-delete-200-soft",
+      "title": "New Quiz item DELETE returns 200 (not 204) and still reads 200 (soft-delete)",
+      "surface": "new-quizzes",
+      "severity_hint": "medium",
+      "root_cause": "Verified live: New Quiz item deletes soft-delete. Terminal proof is the items list, not the direct GET.",
+      "is_not": "This is not a failed delete. Re-issuing DELETEs does not help and risks confusion.",
+      "agent_message": "What was attempted: I removed a quiz item, and Canvas confirmed it, but asking for that item on its own still returns it (reference {correlation_id}). What the evidence showed: the items list for the quiz is now empty, which is the real proof that the item is gone; Canvas keeps answering the direct address for a while. What this means: the removal worked. What happens next: nothing more is needed; I will treat the empty list as the proof and move on.",
+      "auto_action": "Treat the empty items list as the proof of deletion; do not use the direct item read as the proof.",
+      "escalate_when": "No escalation; handled automatically.",
+      "signature": {
+        "provider": "item-banks",
+        "operation_kind": "delete",
+        "delete_status": 200,
+        "terminal_get_status": 200,
+        "absence_evidence": {
+          "truthy": true
+        }
+      },
+      "signature_notes": "absence_evidence: \"items list shows count 0\"; delete_status: 200; evidence: \"live-proof 2026-09-22: NQ item delete 200, direct GET still 200s post-delete\"; terminal_get: \"200 (still readable)\"",
+      "severity_hint_inventory": "provider",
+      "placeholders": []
+    },
+    {
+      "id": "item-banks-not-reached",
+      "title": "Item Banks could not be opened for the course, so nothing was sent",
+      "surface": "canvas",
+      "severity_hint": "medium",
+      "root_cause": "Item Bank requests go through the Item Banks tool that Canvas opens for the course in the helper browser. Opening it failed before the request was dispatched (the tool lookup, the launch, the access token, or the course scope), so the lane refused before sending (transport/chromium_session.py _sdk_item_request).",
+      "is_not": "This is not a change that may have applied and not an expired sign-in: nothing was sent.",
+      "agent_message": "What was attempted: {operation}. What the evidence showed: Morrow could not open Item Banks for this course in the helper browser, so it did not send the request (reference {correlation_id}). What this means: nothing was sent and nothing changed. What happens next: I will check that the helper page shows you signed in to Canvas, then try a read again; if Item Banks still does not open, I will tell you what Canvas showed. For a change, say the word and I will prepare the change again; in plan mode you approve it again before it is sent.",
+      "auto_action": "Read engineering_detail for the cause (tool lookup, launch, token, or course scope); check the helper session; then run a read again. Nothing was sent and the executor never resends on its own: prepare a change again (plan-write, or catalog in edit mode) only after the educator says so.",
+      "escalate_when": "Item Banks still does not open for the course after the helper page shows the educator signed in",
+      "signature": {
+        "error_class": "ItemBanksNotReached"
+      },
+      "signature_notes": "evidence: transport/chromium_session.py _sdk_item_request raises ItemBanksNotReached (a WriteNotAttempted) for an ItemBankSdkError raised before the page-context call is dispatched; a call whose outcome was lost after dispatch is ItemBankSdkMaybeAttempted, an uncertain write",
+      "severity_hint_inventory": "transient",
+      "placeholders": [
+        "correlation_id",
+        "operation"
+      ]
+    },
+    {
+      "id": "grade-update-no-test-student",
+      "title": "Grade update not applicable: course has no students to grade",
+      "surface": "canvas",
+      "severity_hint": "medium",
+      "root_cause": "Verified: there is no one enrolled to grade. This is an honest not-applicable, not a failure.",
+      "is_not": "This is not a permissions problem, not a route problem, and not a provider refusal.",
+      "agent_message": "What was attempted: I was going to prove the grade update on {tenant} and stopped before doing anything. What the evidence showed: the course has zero enrolled students, so there is no one to grade: an honest not-applicable, recorded that way rather than faked. What this means: nothing about the grade path is broken; it just cannot be exercised here. What happens next: I am skipping the grade proof for this course. If you want grade writes proven, add a test student enrollment to a sandbox course and I will run the lifecycle.",
+      "auto_action": "Record N/A honestly; do not fabricate a grade or claim the capability as unproven-on-this-course incorrectly.",
+      "escalate_when": "Surface to the educator when the grade path specifically needs proving, so they can add a test student.",
+      "signature": {
+        "provider": "canvas",
+        "operation_kind": "grade",
+        "enrollment_count": 0
+      },
+      "signature_notes": "enrollments: \"0 students enrolled\"; evidence: \"live-proof 2026-09-22: honest N/A, 0 students enrolled, no test student\"; operation: \"grade update\"",
+      "severity_hint_inventory": "user-action",
+      "placeholders": [
+        "tenant"
+      ]
+    },
+    {
+      "id": "evidence-hold",
+      "title": "Task on hold until a live test proves it (evidence hold)",
+      "surface": "canvas",
+      "severity_hint": "high",
+      "root_cause": "Policy, verified in code: dispatch/admission.py check_evidence_holds refuses every operation on the admission policy's evidence_holds list, on every tenant and lane, before any approval or override path. The policy's reasons name why each one is held (for example, discussion writes proven only through the retired form lane, or a destructive whole-course operation).",
+      "is_not": "This is not a session problem and not a provider refusal. No approval or sign-in can admit it today.",
+      "agent_message": "What was attempted: I tried {operation}, and Morrow stopped before anything reached Canvas. What the evidence showed: this task is on hold in this version: Morrow has not yet proven it on a live Canvas course, so it refuses it for every school until a live test does. What this means: nothing was sent to Canvas and nothing changed, and no approval can allow it today. What happens next: I will not try it another way. You can do it yourself in Canvas, and I can help with the rest of the course.",
+      "auto_action": "Refuse with the hold reason; never route around it with another operation that has the same effect.",
+      "escalate_when": "Surface to the educator whenever they ask for a held task, with the hold stated plainly.",
+      "signature": {
+        "__any_of": [
+          {
+            "gate": "EvidenceHold"
+          },
+          {
+            "error_class": "EvidenceHold"
+          }
+        ]
+      },
+      "signature_notes": "evidence: \"dispatch/admission.py check_evidence_holds raises before any override path; dispatch/admission_policy.json evidence_holds names each held row and its reason\"; gate: \"EvidenceHold\"",
+      "severity_hint_inventory": "engineering",
+      "placeholders": [
+        "operation"
+      ]
+    },
+    {
+      "id": "never-dispatch",
+      "title": "Task Morrow never does in this version (standing exclusion)",
+      "surface": "canvas",
+      "severity_hint": "high",
+      "root_cause": "Policy, verified in code: dispatch/admission.py check_never_dispatch refuses the admission policy's never_dispatch set (tool names, URL patterns, and request flags such as is_announcement) on every tenant and lane, before any approval, with no override.",
+      "is_not": "This is not a session problem, a provider refusal, or a task waiting for a live test. No approval or setting can allow it.",
+      "agent_message": "What was attempted: I tried {operation}, and Morrow stopped before anything reached Canvas. What the evidence showed: this is something Morrow never does in this version, even when you ask: posting announcements, sending messages to people, opening support tickets, or changing settings that reach beyond your courses. What this means: nothing was sent to Canvas and nothing changed, and no approval can allow it. What happens next: I will not try it another way. You can do it yourself in Canvas, and I can help you write it first.",
+      "auto_action": "Refuse; never reach the same effect through another operation. Offer to draft the text for the educator to post themselves.",
+      "escalate_when": "Surface to the educator whenever they ask for an excluded task, with the exclusion stated plainly.",
+      "signature": {
+        "__any_of": [
+          {
+            "gate": "NeverDispatch"
+          },
+          {
+            "error_class": "NeverDispatch"
+          }
+        ]
+      },
+      "signature_notes": "evidence: \"dispatch/admission.py check_never_dispatch; dispatch/admission_policy.json never_dispatch (tool_names, url_substrings, request_flags)\"; gate: \"NeverDispatch\"",
+      "severity_hint_inventory": "user-action",
+      "placeholders": [
+        "operation"
+      ]
+    },
+    {
+      "id": "never-dispatch-read",
+      "title": "Read Morrow never does in this version (standing exclusion)",
+      "surface": "canvas",
+      "severity_hint": "high",
+      "root_cause": "Policy, verified in code: dispatch/admission.py check_never_dispatch refuses the admission policy's never_dispatch set (tool names, URL patterns, request flags) on every tenant and lane, before any approval, with no override. The refusal carries operation_kind read when the operation is a read whose every request is a GET or HEAD.",
+      "is_not": "This is not a session problem or a Canvas refusal, and nothing was going to change. No approval or setting can allow it.",
+      "agent_message": "What was attempted: I tried {operation}, and Morrow stopped before anything reached Canvas. What the evidence showed: this reads something Morrow stays out of in this version, even when you ask: messages between people, or links and settings that reach beyond your courses. What this means: nothing was sent to Canvas and nothing changed, and no approval can allow it. What happens next: I will not try it another way. You can look at it yourself in Canvas.",
+      "auto_action": "Refuse; never read the same information through another operation. Tell the educator plainly that Morrow does not read it, and that they can look at it in Canvas.",
+      "escalate_when": "Surface to the educator whenever they ask for an excluded read, with the exclusion stated plainly.",
+      "signature": {
+        "__any_of": [
+          {
+            "gate": "NeverDispatch",
+            "operation_kind": "read"
+          },
+          {
+            "error_class": "NeverDispatch",
+            "operation_kind": "read"
+          }
+        ]
+      },
+      "signature_notes": "evidence: final sweep 2026-09-23: a blueprint read refused as never-dispatch told the educator Morrow never does 'changing settings that reach beyond your courses' and offered 'I can help you write it first'. dispatch/admission.py sets operation_kind on every NeverDispatch.",
+      "severity_hint_inventory": "user-action",
+      "placeholders": [
+        "operation"
+      ]
+    },
+    {
+      "id": "course-roster-unavailable",
+      "title": "Course student list could not be read (course content not shown)",
+      "surface": "canvas",
+      "severity_hint": "high",
+      "root_cause": "Verified in code: dispatch/executor.py _read_course_roster_first reads the course's whole student list (every enrollment state, and deleted enrollments) before a Chromium-lane dispatch reads or changes anything in the course, so student names in course content can be replaced by labels. When that read fails (a Canvas error, a partial list, or a malformed record), the dispatch refuses before the course is touched.",
+      "is_not": "This is not an expired sign-in (that is its own message) and not a refusal of the task itself. Nothing in the course was read or changed.",
+      "agent_message": "What was attempted: I tried {operation}. What the evidence showed: before Morrow reads or changes anything in a course, it reads the course's student list so it can hide student names in what Canvas returns, and that list could not be read this time (reference {correlation_id}). What this means: nothing in the course was read or changed, so no student name reached me. What happens next: I will try once more. If it fails again, check that your Canvas account can open the People page of this course; Morrow needs that to keep student names hidden.",
+      "auto_action": "Retry the same request once; never read the course another way while the student list is unreadable.",
+      "escalate_when": "Surface to the educator when a retry fails, with the People page check.",
+      "signature": {
+        "__any_of": [
+          {
+            "gate": "CourseRosterUnavailable"
+          },
+          {
+            "error_class": "CourseRosterUnavailable"
+          }
+        ]
+      },
+      "signature_notes": "evidence: \"dispatch/executor.py CourseRosterUnavailable from _read_course_roster_first\"; gate: \"CourseRosterUnavailable\"",
+      "severity_hint_inventory": "provider",
+      "placeholders": [
+        "correlation_id",
+        "operation"
+      ]
+    },
+    {
+      "id": "catalog-not-proven",
+      "title": "Operation not in the proven catalog (CatalogNotProven)",
+      "surface": "canvas",
+      "severity_hint": "medium",
+      "root_cause": "Verified mechanism: the provenance gate admits only catalog rows marked live-proven. Unknown names and rows with any other status are refused by design, and nothing overrides that.",
+      "is_not": "This is not a provider failure and not a broken session. The capability may simply not be proven yet.",
+      "agent_message": "What was attempted: {operation}. What the evidence showed: Morrow only does tasks we have tested on a real Canvas course, and this task is not one of them yet. What this means: I did not do it, and nothing changed in Canvas. Morrow cannot do an untested task, even if you ask. What happens next: I can look for a tested task that gets you close, if there is one.",
+      "auto_action": "Offer the nearest live-proven task, if there is one. Never invent a route name, and never offer to run the refused task.",
+      "escalate_when": "Always surface the first time a task they asked for is refused this way, with the nearest tested task if there is one.",
+      "signature": {
+        "__any_of": [
+          {
+            "gate": "CatalogNotProven"
+          },
+          {
+            "error_class": "CatalogNotProven"
+          }
+        ]
+      },
+      "signature_notes": "causes: [\"unknown tool name\", \"row marked pending\", \"IB rows pre-fix naming\"]; gate: \"CatalogNotProven\"; override: \"none; nothing overrides this refusal\"",
+      "severity_hint_inventory": "user-action",
+      "placeholders": [
+        "operation"
+      ]
+    },
+    {
+      "id": "catalog-name-mismatch",
+      "title": "Task name does not match the tested request (CatalogNameMismatch)",
+      "surface": "canvas",
+      "severity_hint": "low",
+      "root_cause": "Verified mechanism (dispatch/executor.py _catalog_name_refusal): a catalog dispatch runs only when its name, method, and path are one live-proven row. When the name is unknown, or names a row whose method and path differ from the request, and the request's method and path (or else the name) are a live-proven row, the provenance gate raises CatalogNameMismatch naming that row, before anything is sent. plan-write and a catalog read with no --class refuse the same way.",
+      "is_not": "This is not an untested task and not a Canvas failure. Nothing was sent.",
+      "agent_message": "What was attempted: {operation}. What the evidence showed: I gave Morrow a task name that does not match this request, so Morrow stopped before sending anything to Canvas (reference {correlation_id}). What this means: nothing was sent and nothing changed. The task is one Morrow has tested; I named it wrongly. What happens next: I will run it again under the right name. A change still follows your mode: in plan mode you approve it first.",
+      "auto_action": "Run the same command again with --name, --method, and --path set to the row the evidence names (catalog_name, catalog_method, catalog_path), keeping the same params and body. Nothing was sent, so running it again is safe; a change still follows the educator's mode.",
+      "escalate_when": "Never on its own: the refusal names the tested task. Escalate if the command is refused again under the named row.",
+      "signature": {
+        "error_class": "CatalogNameMismatch"
+      },
+      "signature_notes": "evidence: final sweep 2026-09-23: plan-write --name canvas_update_page for the live-proven page PUT (row canvas_update_create_page_courses) raised a bare ExecutorError and fell to the unknown fallback; catalog --name get_settings for C-111 GET /api/v1/courses/{course_id}/settings was refused as catalog-not-proven. Exception attributes catalog_name, catalog_method, catalog_path become evidence.",
+      "severity_hint_inventory": "user-action",
+      "placeholders": [
+        "operation",
+        "correlation_id"
+      ]
+    },
+    {
+      "id": "manifest-entry-not-pinned",
+      "title": "Saved task or undo not in this release (ManifestPinMismatch)",
+      "surface": "canvas",
+      "severity_hint": "low",
+      "root_cause": "Verified mechanism: the executor runs a saved multi-step task (execute --entry) or its undo only when pack/pack.json pins that entry with a matching sha256. This release pins no entry, so every such run is refused before anything is sent (a changed entry file is refused the same way).",
+      "is_not": "This is not a Canvas failure and nothing was sent. It is not a broken install.",
+      "agent_message": "What was attempted: {operation}. What the evidence showed: this version of Morrow does not include that saved task, so it stopped before sending anything to Canvas (reference {correlation_id}). What this means: nothing was changed. This version has no automatic undo. What happens next: to reverse a change, I can prepare the opposite change as a new change, and in plan mode I will show it to you for approval first.",
+      "auto_action": "Do not retry the saved task or undo. To reverse a change, prepare the opposite change with plan-write (or run it directly in edit mode) and tell the educator it is a new change, not an undo.",
+      "escalate_when": "Never on its own: the refusal is by design. Escalate only if an entry the release is meant to pin is refused.",
+      "signature": {
+        "error_class": "ManifestPinMismatch"
+      },
+      "signature_notes": "evidence: 2026-09-22 final sweep: executor 'undo --entry catalog/a11y/morrow_plan_page_image_alt_repair.json' raised ManifestPinMismatch (\"entry name ... is not pinned in the pack; refusing to run\"); before this entry it fell through to the unknown fallback, which says something might have applied.",
+      "severity_hint_inventory": "user-action",
+      "placeholders": [
+        "operation",
+        "correlation_id"
+      ]
+    },
+    {
+      "id": "caller-input-refused",
+      "title": "A command argument was refused before sending (CallerInputError)",
+      "surface": "canvas",
+      "severity_hint": "low",
+      "root_cause": "Verified mechanism: the executor checks each JSON argument of a command (--params, --body, --course-resolution) before it builds a request. An argument that is not valid JSON, or not the shape the command takes, is refused before anything is sent. --body takes a JSON object, or a JSON array of objects for the bulk date update. A maintenance command's --reason (journal-recover-secret, claim-release) must be at least 20 characters, and one that is shorter changes nothing.",
+      "is_not": "This is not a Canvas failure and nothing was sent. The detail is Morrow's own check, not text from Canvas.",
+      "agent_message": "What was attempted: {operation}. What the evidence showed: Morrow checked the request before sending it, and part of it was not in a form Morrow accepts, so it stopped before sending anything to Canvas (reference {correlation_id}). What this means: nothing was sent and nothing changed. What happens next: I will correct the request and run it again.",
+      "auto_action": "Read engineering_detail for the argument that was refused, correct it, and run the command again. Nothing was sent, so the retry is safe.",
+      "escalate_when": "Never on its own: the refusal is a local input check. Escalate only if a correct argument is refused.",
+      "signature": {
+        "error_class": {
+          "in": [
+            "CallerInputError",
+            "RequestNotSendable"
+          ]
+        }
+      },
+      "signature_notes": "evidence: 2026-09-22 final sweep: 'catalog --name canvas_bulk_update_assignment_dates ... --body [{\"id\":1}]' raised ExecutorError '--body must be a JSON object' and fell through to the unknown fallback, labeled as untrusted provider data, although nothing was sent. 2026-09-23 muse UX audit round 2: 'journal-recover-secret --yes --reason \"short\"' (SKILL.md showed a 3-character reason) reached unknown-nothing-sent, and its detail named claim-release.; RequestNotSendable: transport/chromium_session.py cannot encode the request body, refused before anything is sent",
+      "severity_hint_inventory": "user-action",
+      "placeholders": [
+        "operation",
+        "correlation_id"
+      ]
+    },
+    {
+      "id": "maintenance-confirmation-required",
+      "title": "A maintenance command was run without --yes (ConfirmationRequired)",
+      "surface": "dispatch",
+      "severity_hint": "low",
+      "root_cause": "Verified mechanism: the recovery commands that change Morrow's own records (journal-seal, journal-repair, journal-reconcile, journal-recover-secret, retired-seal, claim-release) ask for confirmation first. With no terminal to ask on (an agent run) and no --yes, the executor refuses before doing anything.",
+      "is_not": "This is not a failure of the step itself and nothing changed. The command needs --yes, added after the steps that come before it.",
+      "agent_message": "What was attempted: {operation}. What the evidence showed: this step changes Morrow's own records, so it runs only when the command includes --yes, and it was run without it (reference {correlation_id}). What this means: nothing ran and nothing changed. What happens next: finish the steps that come before it in the recovery instructions, then run the same command again with --yes added.",
+      "auto_action": "Nothing ran. Finish the earlier steps of the runbook (for example reconciling in-flight changes against Canvas), then rerun the same command with --yes. engineering_detail names the command.",
+      "escalate_when": "Never on its own: the refusal is a confirmation check. Escalate only if the command with --yes fails.",
+      "signature": {
+        "error_class": "ConfirmationRequired"
+      },
+      "signature_notes": "exception: \"ConfirmationRequired\" raised by dispatch/executor.py _require_destructive_confirm when --yes is absent and stdin is not a terminal. evidence: 2026-09-23 final sweep: `python3 -m dispatch.executor journal-reconcile` (as INSTALL.md wrote it) fell through to the unknown fallback, which told the educator the task might have made a change.",
+      "severity_hint_inventory": "user-action",
+      "placeholders": [
+        "operation",
+        "correlation_id"
+      ]
+    },
+    {
+      "id": "helper-down",
+      "title": "Helper server not running",
+      "surface": "helper",
+      "severity_hint": "low",
+      "root_cause": "Verified: the helper is supervised every 5 minutes, by a cron entry where the machine has cron, or by the keepalive background loop (helper/supervisor.py) where it does not (the Muse VM has no cron daemon). After a restart the helper stays down until that supervision runs keepalive; on a machine without cron the background loop starts again only with `bin/morrow start` or the next morrow command.",
+      "is_not": "This is not session death; there is no browser to check yet.",
+      "agent_message": "What was attempted: {operation}. What the evidence showed: the helper, the private browser Morrow uses to reach Canvas on your Muse computer, is not running (reference {correlation_id}). What this means: your Canvas sign-in is not affected, and nothing was sent. What happens next: I will start the helper again and check that you are still signed in, then try again.",
+      "auto_action": "Run helper/keepalive.sh to relaunch, then run bin/morrow start so supervision keeps it up (it starts the keepalive background loop on a machine without cron and is a no-op with cron), then re-probe /status and session health.",
+      "escalate_when": "Escalate if the helper fails to come up after keepalive recovery (log the real failure from server.log), since a human may need to re-sign in.",
+      "signature": {
+        "error_class": {
+          "in": [
+            "ExecutorError",
+            "HelperNotReached"
+          ]
+        },
+        "error_text": {
+          "contains": "login helper endpoint is down"
+        }
+      },
+      "signature_notes": "evidence: transport/chromium_session.py _ensure_transport raises ExecutorError('chromium backend: browser unavailable (...); the login helper endpoint is down too -- start it with helper/keepalive.sh, then retry') when the browser launch fails and the helper /status endpoint is unreachable. Previous signature keyed on 'helper_reachable', which no production code ever sets, so the entry could never match (2026-09-22 first-run audit). ChromiumSession.raw_request raises it as HelperNotReached (a WriteNotAttempted: nothing was sent) with the same text.",
+      "severity_hint_inventory": "transient",
+      "placeholders": [
+        "operation",
+        "correlation_id"
+      ]
+    },
+    {
+      "id": "canvas-disconnected",
+      "title": "The educator disconnected Morrow from Canvas (CanvasDisconnected)",
+      "surface": "helper",
+      "severity_hint": "low",
+      "root_cause": "Verified mechanism: bin/morrow disconnect (scripts/uninstall.sh --disconnect) records the disconnect in the marker file `disconnected` in the tree's state dir (config/disconnect.py), then stops the helper, removes keepalive supervision, and deletes the Canvas sign-in. Until install.sh finishes again and removes the marker, students find, the failed-students chain, and every Chromium-lane command refuse before they reach the helper, and bin/morrow start starts nothing.",
+      "is_not": "This is not a stopped helper, an expired sign-in, or a broken install. The educator chose to disconnect, and the sign-in on this computer is gone.",
+      "agent_message": "What was attempted: {operation}. What the evidence showed: you disconnected Morrow from Canvas on this computer, so Morrow has no Canvas sign-in here (reference {correlation_id}). What this means: nothing was sent to Canvas, and Morrow will not reconnect on its own. What happens next: if you want Morrow to work in your Canvas courses again, say \"Connect my Canvas account\", and then sign in to Canvas yourself on the helper page.",
+      "auto_action": "The educator disconnected: never relaunch the helper or start its supervision on your own. Only when the educator asks to reconnect, confirm it with them, then run bash install.sh from this tree (it removes the disconnect record and starts the helper), and guide them to sign in on the helper page themselves (SKILL.md onboarding steps 3 and 4).",
+      "escalate_when": "Never on its own: the educator chose to disconnect. Escalate only if install.sh cannot reconnect.",
+      "signature": {
+        "error_class": "CanvasDisconnected",
+        "nothing_sent": {
+          "truthy": true
+        }
+      },
+      "signature_notes": "evidence: muse UX audit 3 (2026-09-23): after bin/morrow disconnect --yes, students find returned helper-down ('your Canvas sign-in is not affected'), whose next step relaunched the helper and ran bin/morrow start, which re-armed the keepalive loop. config/disconnect.py CanvasDisconnected carries nothing_sent=True, so this entry outranks unknown-nothing-sent.",
+      "severity_hint_inventory": "user-action",
+      "placeholders": [
+        "operation",
+        "correlation_id"
+      ]
+    },
+    {
+      "id": "a11y-target-not-covered",
+      "title": "The accessibility check does not cover this kind of course item",
+      "surface": "canvas",
+      "severity_hint": "low",
+      "root_cause": "Verified mechanism: the a11y runner (catalog/a11y/runner.py) validates the target kind before any session exists and refuses an unknown kind, an unwired kind, or Moodle (moodle_not_in_v1) before it reads anything. The check is read-only: nothing was sent and nothing changed.",
+      "is_not": "This is not a refused change and not an uncertain change: the accessibility check reads course items only, and it stopped before reading this one.",
+      "agent_message": "What was attempted: {operation}. What the evidence showed: Morrow's accessibility check does not cover this kind of course item yet, so it stopped before reading anything from Canvas (reference {correlation_id}). What this means: nothing was sent and nothing changed; the check just does not cover this item in this version. What happens next: I will tell you which kinds of course items the accessibility check covers today, and if you want this item checked anyway, we can look at it together in Canvas.",
+      "auto_action": "Do not run it again: the check does not cover this item kind in this version. Tell the educator which kinds the check does cover (the refusal detail lists them) and offer to look at the item together in Canvas instead.",
+      "escalate_when": "Only if the educator needs this kind of item checked and looking at it together in Canvas is not good enough.",
+      "signature": {
+        "error_class": "A11yTargetNotCovered"
+      },
+      "signature_notes": "exception: catalog/a11y/runner.py A11yTargetNotCovered (raised by _validate_target_kind for unknown, unwired, and Moodle kinds). evidence: muse UX audit 3 (2026-09-23): bin/morrow audit --target-kind rubric (and the discussion, Moodle, and unknown-kind refusals) fell through to the unknown fallback, which told the educator the task might have made a change. The runner now raises named subclasses carrying nothing_sent=True and operation_kind=read, so the refusal names this mode instead.",
+      "severity_hint_inventory": "user-action",
+      "placeholders": [
+        "operation",
+        "correlation_id"
+      ]
+    },
+    {
+      "id": "helper-browser-not-reached",
+      "title": "The helper browser could not be reached, so nothing was sent",
+      "surface": "helper",
+      "severity_hint": "medium",
+      "root_cause": "The Chromium lane attaches to the helper's browser (or starts its own) on the first call of a session. That failed for a reason other than a dead Canvas session or a stopped helper service (for example no Chromium binary, or the session probe failed), so the lane refused before sending the request (transport/chromium_session.py raw_request).",
+      "is_not": "This is not an expired Canvas sign-in and not a change that may have applied: nothing was sent.",
+      "agent_message": "What was attempted: {operation}. What the evidence showed: Morrow could not reach the helper browser, so it did not send the request (reference {correlation_id}). What this means: nothing was sent and nothing changed. What happens next: I will check the helper, then try a read again. For a change, say the word and I will prepare the change again; in plan mode you approve it again before it is sent.",
+      "auto_action": "Read engineering_detail for the cause; check the helper /status and run helper/keepalive.sh if the helper is not healthy; then run a read again. Nothing was sent and the executor never resends on its own: prepare a change again (plan-write, or catalog in edit mode) only after the educator says so.",
+      "escalate_when": "the helper is healthy and the browser still cannot be reached",
+      "signature": {
+        "error_class": "HelperNotReached"
+      },
+      "signature_notes": "evidence: transport/chromium_session.py ChromiumSession.raw_request raises HelperNotReached (a WriteNotAttempted) when _ensure_transport fails with anything other than ChromiumSessionDead; the helper-down mode takes the case where the helper service is down too",
+      "severity_hint_inventory": "transient",
+      "placeholders": [
+        "correlation_id",
+        "operation"
+      ]
+    },
+    {
+      "id": "canvas-account-mismatch",
+      "title": "A different Canvas account is signed in to the helper",
+      "surface": "session",
+      "severity_hint": "high",
+      "root_cause": "Verified mechanism: before every write, and once per session for reads, the Chromium lane reads GET /api/v1/users/self and compares it with the account pinned at first sign-in (reauth/state_machine.py pin). Someone signed in to the helper browser as another account (a shared machine, a second educator, a student), so the lane refused and imposed the re-auth write halt.",
+      "is_not": "This is not an expired session and not a permission error on one course. The other account's identity is never shown.",
+      "agent_message": "What was attempted: {operation}. What the evidence showed: the helper page is signed in to a different Canvas account than the one you confirmed when you set up Morrow (reference {correlation_id}). What this means: nothing was sent, and changes are paused so nothing goes out under the wrong account. What happens next: sign out on the helper page (Account, then Logout) and sign back in with your own account; I will check that it is the account you confirmed and continue. To use a different account from now on, I can disconnect Morrow first so you can sign in fresh.",
+      "auto_action": "Keep the write halt. After the educator signs back in, run reauth/state_machine.py resume, which verifies the live account against the pin; to change accounts, run bin/morrow disconnect with the educator's yes, then sign in and pin again.",
+      "escalate_when": "Always: only the educator can sign back in as their own account or choose to disconnect.",
+      "signature": {
+        "error_class": "PrincipalMismatch"
+      },
+      "signature_notes": "evidence: transport/chromium_session.py ChromiumSession._verify_principal raises PrincipalMismatch when GET /api/v1/users/self differs from reauth/state_machine.pinned_principal() (final muse audit M3).",
+      "severity_hint_inventory": "user-action",
+      "placeholders": [
+        "operation",
+        "correlation_id"
+      ]
+    },
+    {
+      "id": "canvas-account-not-pinned",
+      "title": "No Canvas account is pinned, so a write cannot prove who it runs as",
+      "surface": "session",
+      "severity_hint": "medium",
+      "root_cause": "Verified mechanism: writes on the Chromium lane require the account pinned at first sign-in (reauth/state_machine.py pin --first-signin). No pin exists yet, or the pin record cannot be trusted (loose permissions, corrupt), so the write was refused before anything was sent.",
+      "is_not": "This is not a dead session and not a mismatch: there is no trusted pin to compare against.",
+      "agent_message": "What was attempted: {operation}. What the evidence showed: Morrow has no record yet of which Canvas account is yours (reference {correlation_id}). What this means: nothing was sent, and Morrow makes no change until you confirm that the signed-in account is yours. What happens next: I will read the name of the account signed in on the helper page and ask you to confirm it is you, then try again.",
+      "auto_action": "Run reauth/state_machine.py pin --first-signin, show the educator the printed name and get their confirmation; when the pin record is damaged, disconnect (with the educator's yes) and sign in fresh.",
+      "escalate_when": "Always: the educator must confirm the account is theirs.",
+      "signature": {
+        "error_class": "PrincipalNotPinned"
+      },
+      "signature_notes": "evidence: transport/chromium_session.py ChromiumSession._verify_principal raises PrincipalNotPinned for a write with no pin, or for any call when pinned_principal() raises PrincipalPinError (final muse audit M3).",
+      "severity_hint_inventory": "user-action",
+      "placeholders": [
+        "operation",
+        "correlation_id"
+      ]
+    },
+    {
+      "id": "canvas-account-check-failed",
+      "title": "The signed-in account could not be checked, so nothing was sent",
+      "surface": "canvas",
+      "severity_hint": "medium",
+      "root_cause": "Before every write, and once per session for reads, the Chromium lane reads GET /api/v1/users/self to compare the signed-in account with the pinned one (transport/chromium_session.py _verify_principal). That read failed or returned no account id (for example HTTP 500), so the lane refused before sending the request.",
+      "is_not": "This is not a different account signed in, not an expired sign-in, and not a change that may have applied: nothing was sent.",
+      "agent_message": "What was attempted: {operation}. What the evidence showed: before sending anything, Morrow checks which Canvas account is signed in on the helper page, and Canvas did not answer that check (reference {correlation_id}). What this means: Morrow did not send the request, so nothing was sent and nothing changed. What happens next: I will check that the helper page shows you signed in to Canvas, then try a read again. For a change, say the word and I will prepare the change again; in plan mode you approve it again before it is sent.",
+      "auto_action": "Check the helper /status; then run a read again. Nothing was sent and the executor never resends on its own: prepare a change again (plan-write, or catalog in edit mode) only after the educator says so. If the check keeps failing, report it with the engineering detail.",
+      "escalate_when": "the account check fails again after the helper page shows the educator signed in",
+      "signature": {
+        "error_class": "AccountCheckFailed"
+      },
+      "signature_notes": "evidence: transport/chromium_session.py ChromiumSession._verify_principal raises AccountCheckFailed (a WriteNotAttempted) when GET /api/v1/users/self fails or returns no id",
+      "severity_hint_inventory": "transient",
+      "placeholders": [
+        "correlation_id",
+        "operation"
+      ]
+    },
+    {
+      "id": "chromium-dead-masquerade",
+      "title": "Dead Chromium masquerades as signed-out (server up, browser dead)",
+      "surface": "helper",
+      "severity_hint": "low",
+      "root_cause": "Verified live in the new-user audit: when Chromium dies, HelperBrowser.status() catches the dead-CDP exception and returns url='' with logged_in=false, which keepalive read as a dead session. The fix adds a chromium_alive field so this state is treated as recoverable (restart) instead of signed-out.",
+      "is_not": "This is not session death. Telling the educator to re-sign in here is wrong: the screenshot stream is 500ing and sign-in is impossible until the browser restarts.",
+      "agent_message": "What was attempted: I checked the helper and found the server alive but its browser dead: an empty URL with no session signal. What the evidence showed: it distinguishes this from a signed-out session, and it is a recoverable local failure, not something your sign-in can fix. What this means: the browser process needs a restart; asking you to sign in right now would not work anyway. What happens next: I am restarting the browser through the supervisor's recovery path and re-probing; your saved session cookies should still be in the profile once the browser is back.",
+      "auto_action": "Treat as recoverable: restart Chromium via keepalive recovery, then re-probe. Do not report 'signed out' and do not ask the educator to sign in for this state.",
+      "escalate_when": "Escalate if the browser will not restart or the session does not survive the restart, since then a real re-sign-in is needed.",
+      "signature": {
+        "helper_reachable": {
+          "truthy": true
+        },
+        "chromium_alive": {
+          "falsy": true
+        },
+        "url_empty": {
+          "truthy": true
+        }
+      },
+      "signature_notes": "distinguisher: \"empty url with dead CDP, not a login page\"; keepalive_behavior: \"pre-fix mapped any false to 'signed out; no sign-in attempted' with no recovery\"; status_endpoint: \"url='', logged_in=false, chromium_alive=false\"",
+      "severity_hint_inventory": "transient",
+      "placeholders": []
+    },
+    {
+      "id": "forwarder-dead-no-navigation",
+      "title": "Egress forwarder dead: browser alive, fresh navigations fail",
+      "surface": "helper",
+      "severity_hint": "low",
+      "root_cause": "Verified live 2026-09-21 (W3-P0-13) and again mid-battery 2026-09-22: the forwarder died (asyncio 'Task was destroyed' observed) while supervision watched only the old 18080 port, so /status kept reporting healthy while no new network request could leave the browser. The 2026-09-22 incident fix derives the forwarder port from the CDP port and launches restarts with MORROW_FORWARDER_LAUNCHER_PID set.",
+      "is_not": "This is not session death (the session cookie is intact) and not a provider outage. The misleading logged_in=true is a stale health signal.",
+      "agent_message": "What was attempted: I tried {operation}, and new page loads are failing even though the helper says you are signed in (reference {correlation_id}). What the evidence showed: the helper's browser still shows the old page, but new requests cannot leave the browser, so the private connection Morrow uses is not carrying traffic. What this means: your sign-in is fine; Morrow's own connection needs a restart. What happens next: I will restart that connection the way the helper's supervision does, then check once more that you are still signed in before trying again.",
+      "auto_action": "Restart the helper's connection with helper/keepalive.sh, then check the helper /status and run one read before anything else.",
+      "escalate_when": "Escalate if the forwarder dies repeatedly within the hour, since that pattern points at a deeper transport problem needing engineering attention.",
+      "signature": {
+        "chromium_alive": {
+          "truthy": true
+        },
+        "session_logged_in": {
+          "truthy": true
+        },
+        "forwarder_alive": {
+          "falsy": true
+        },
+        "navigation_failed": {
+          "truthy": true
+        }
+      },
+      "signature_notes": "forwarder_port: \"nothing listening on 29223 (CDP port + 10000)\"; status_endpoint: \"logged_in=true, chromium_alive=true (old tab still renders)\"; symptom: \"fresh Page.navigate fails; href stuck at chrome-error page; fetch returns -1\"",
+      "severity_hint_inventory": "transient",
+      "placeholders": [
+        "operation"
+      ]
+    },
+    {
+      "id": "keepalive-restart-path-broken",
+      "title": "Keepalive restart path broken by hardening (fail-closed exit 2)",
+      "surface": "helper",
+      "severity_hint": "high",
+      "root_cause": "Verified: the W4 hardening of the forwarder adoption made restarts fail closed, but keepalive.sh's restart path was not updated to supply the launcher identity, so the supervisor's own repair path was broken by the hardening.",
+      "is_not": "This is not a forwarder bug in the usual sense; the repair tool itself was broken.",
+      "agent_message": "What was attempted: I found the egress forwarder down and the supervisor's own repair for it failing too. What the evidence showed: the restart exits with the fail-closed code because the restart command no longer supplies the launcher identity the hardened check requires. What this means: the system cannot self-heal this one and it needs the fixed repair path. What happens next: I am applying the corrected restart (verified helper-server PID resolution plus the launcher env var), which was live-proven after the 2026-09-22 incident, and verifying recovery end to end.",
+      "auto_action": "Run the corrected restart_forwarder() with MORROW_FORWARDER_LAUNCHER_PID set to the verified helper-server PID; verify forwarder live on the derived port.",
+      "escalate_when": "Escalate to engineering if the corrected restart also fails; the hardening semantics and the repair path are in conflict and need a human decision.",
+      "signature": {
+        "forwarder_alive": {
+          "falsy": true
+        },
+        "forwarder_restart_attempted": {
+          "truthy": true
+        },
+        "forwarder_restart_exit_code": 2
+      },
+      "signature_notes": "evidence: \"live-proof 2026-09-22 infrastructure incident; fixed by resolving the verified helper-server PID and setting the launcher env\"; mechanism: \"restart_forwarder() launched without MORROW_FORWARDER_LAUNCHER_PID, so the fail-closed launcher-PID check refused every restart\"; symptom: \"forwarder restart exits 2, never recovers\"",
+      "severity_hint_inventory": "engineering",
+      "placeholders": []
+    },
+    {
+      "id": "session-expiry-no-warning",
+      "title": "Session expires with no warning (zero pre-expiry awareness)",
+      "surface": "session",
+      "severity_hint": "high",
+      "root_cause": "Verified gap: no code consumes the rig session capture's captured_at (a rig-only script, since removed) for horizon math or reads cookie expires for warnings. The docs are honest that expiry happens; they just promise no warning.",
+      "is_not": "This is not a monitoring failure on a specific day; the capability was never built.",
+      "agent_message": "What was attempted: I tried {operation} and found your Canvas sign-in had ended, with no warning beforehand (reference {correlation_id}). What the evidence showed: Canvas ended the sign-in on its own schedule; the first sign is always a task that failed, never a warning. What this means: nothing went wrong with the task; the sign-in simply reached its end. What happens next: I have paused everything that changes your course and set aside what was under way. Please sign in again on the helper page; I will check that it is you, then ask you before anything set aside runs again.",
+      "auto_action": "Pause writes, set aside the in-flight change, and ask the educator to sign in again on the helper page; verify the account before anything resumes.",
+      "escalate_when": "Always, like any session death: only the educator can re-sign in.",
+      "signature": {
+        "session_dead_signal": {
+          "truthy": true
+        },
+        "expiry_surprise": {
+          "truthy": true
+        },
+        "first_failure_signal": {
+          "truthy": true
+        }
+      },
+      "signature_notes": "evidence: \"wave 4 P2-3: known real horizons (2026-10-05 stay-signed-in, 2026-10-21 OTP remember-me) appear nowhere in the tree\"; pattern: \"operations healthy, then first failed op is SessionDead\"; watcher: \"keepalive watches process health and the URL heuristic only; no horizon math on captured_at or cookie expires\"",
+      "severity_hint_inventory": "auth",
+      "placeholders": [
+        "operation"
+      ]
+    },
+    {
+      "id": "write-halt-active",
+      "title": "Changes are paused by an operator (manual write halt)",
+      "surface": "canvas",
+      "severity_hint": "medium",
+      "root_cause": "The write_halt file under MORROW_HOME is present and records no cause the re-auth machinery writes (session_expired or account_mismatch), or it cannot be read, so an operator placed it by hand. Every write is refused at the gate while it stands; reads keep working. Only whoever placed it lifts it, on the computer where Morrow runs.",
+      "is_not": "This is not a provider failure, not session death, and not something the educator's words can lift.",
+      "agent_message": "What was attempted: I did not go ahead with {operation} because changes are paused. What the evidence showed: someone who looks after this Morrow setup paused all changes on the computer where it runs (reference {correlation_id}). What this means: nothing was changed, and I will not work around the pause. What happens next: the pause stays until whoever set it removes it there. I cannot lift it, and nothing you tell me lifts it; please ask the person who looks after your Morrow setup.",
+      "auto_action": "Refuse all writes at the gate; keep reads working; never bypass or remove the halt; tell the educator who can lift it",
+      "escalate_when": "Always surface when a requested write is halted by hand, so the person who looks after the setup can decide",
+      "signature": {
+        "write_halt_active": {
+          "truthy": true
+        }
+      },
+      "signature_notes": "behavior: \"every write gate refuses; reads unaffected\"; state: \"write_halt file present with no re-auth cause (halt_cause=manual)\"; the re-auth halts have their own modes (write-halt-session-expired, write-halt-account-mismatch)",
+      "severity_hint_inventory": "user-action",
+      "placeholders": [
+        "operation"
+      ]
+    },
+    {
+      "id": "write-halt-session-expired",
+      "title": "Changes are paused because the Canvas sign-in expired",
+      "surface": "canvas",
+      "severity_hint": "medium",
+      "root_cause": "When the Canvas session dies, the re-auth machinery pauses every write (the write_halt file, cause session_expired: reauth/state_machine.py on_expiry_detected, or transport/chromium_session.py on the Chromium lane) and parks the op in the quarantine ledger. The pause lifts only when the educator signs in again on the helper page and `reauth/state_machine.py resume` verifies that the account is the pinned one; a parked op needs the educator's approval again after that.",
+      "is_not": "This is not a pause the educator's words can lift, not a provider failure, and not a change that applied.",
+      "agent_message": "What was attempted: I did not go ahead with {operation}. What the evidence showed: changes are paused because your Canvas sign-in expired (reference {correlation_id}). What this means: nothing was changed, and I will not work around the pause. What happens next: Sign in again on the helper page. I will check that it is still your account, and then ask you before re-running anything.",
+      "auto_action": "Point the educator to the helper page to sign in again; then run `reauth/state_machine.py resume`, which checks the account and lifts the pause; then ask the educator before re-running any paused change (for a Plan-mode write, run plan-write again)",
+      "escalate_when": "resume refuses because the account that signed in is not the pinned account",
+      "signature": {
+        "write_halt_active": {
+          "truthy": true
+        },
+        "halt_cause": "session_expired"
+      },
+      "signature_notes": "classification: \"WriteHaltActive with halt_cause=session_expired\"; triggers: [\"the halt imposed by on_expiry_detected\", \"the halt the Chromium lane imposes on a session death\", \"an op quarantined after a session death\"]; lifted_by: \"verified resume only\"",
+      "severity_hint_inventory": "user-action",
+      "placeholders": [
+        "correlation_id",
+        "operation"
+      ]
+    },
+    {
+      "id": "write-halt-account-mismatch",
+      "title": "Changes are paused because a different Canvas account signed in to the helper",
+      "surface": "canvas",
+      "severity_hint": "medium",
+      "root_cause": "Before a write, the Chromium lane found the helper browser signed in to a Canvas account other than the one pinned at first sign-in (transport/chromium_session.py _verify_principal), so it paused every write (the write_halt file, cause account_mismatch). The pause lifts only when the pinned account signs in again on the helper page and `reauth/state_machine.py resume` verifies it.",
+      "is_not": "This is not a pause an operator placed, not a pause the educator's words can lift, and not an expired sign-in. The other account's identity is never shown.",
+      "agent_message": "What was attempted: I did not go ahead with {operation}. What the evidence showed: changes are paused because a different Canvas account is signed in on the helper page, not the account Morrow was set up with (reference {correlation_id}). What this means: nothing was changed, and I will not work around the pause. What happens next: On the helper page, sign out of Canvas (Account, then Logout) and sign back in with your own account. I will check that it is your account, and then ask you before re-running anything.",
+      "auto_action": "Tell the educator to sign out on the helper page and sign back in with the pinned account; then run `reauth/state_machine.py resume`, which checks the account and lifts the pause; then ask the educator before re-running any paused change (for a Plan-mode write, run plan-write again). To connect a different account instead, run bin/morrow disconnect with the educator's yes, then sign in and pin again.",
+      "escalate_when": "resume refuses because the account that signed in is still not the pinned account",
+      "signature": {
+        "write_halt_active": {
+          "truthy": true
+        },
+        "halt_cause": "account_mismatch"
+      },
+      "signature_notes": "classification: \"WriteHaltActive with halt_cause=account_mismatch\"; trigger: \"the halt ChromiumSession._verify_principal imposes on a principal mismatch\"; lifted_by: \"verified resume only\"",
+      "severity_hint_inventory": "user-action",
+      "placeholders": [
+        "correlation_id",
+        "operation"
+      ]
+    },
+    {
+      "id": "write-approval-missing",
+      "title": "Write attempted without educator approval (WriteApprovalMissing)",
+      "surface": "canvas",
+      "severity_hint": "medium",
+      "root_cause": "Verified mechanism: every write-class op requires the educator-signed, digest-bound v2 approval ceremony; without it the gate refuses.",
+      "is_not": "This is not a provider refusal and not a technical failure; the safety ceremony simply was not completed.",
+      "agent_message": "What was attempted: I did not go ahead with {operation}, because you have not approved this change yet. What the evidence showed: Morrow has no approval from you for this exact change (reference {correlation_id}). What this means: nothing was sent and nothing changed. What happens next: I will show you exactly what would change, and send it only after you approve.",
+      "auto_action": "Prepare the change with plan-write, show the educator its approval_display, and run approve-write with their reply; never send the write without it.",
+      "escalate_when": "Always: approval is the educator's act by definition.",
+      "signature": {
+        "__any_of": [
+          {
+            "gate": "WriteApprovalMissing"
+          },
+          {
+            "error_class": "WriteApprovalMissing"
+          }
+        ]
+      },
+      "signature_notes": "gate: \"WriteApprovalMissing\"; trigger: \"write-class op dispatched without a valid signed approval, or caller declared a write as read (CatalogEffectMismatch pre-fix sibling)\"",
+      "severity_hint_inventory": "user-action",
+      "placeholders": [
+        "operation",
+        "correlation_id"
+      ]
+    },
+    {
+      "id": "learner-data-gated",
+      "title": "Learner-data operation refused (no de-identification point / LearnerDataGated)",
+      "surface": "canvas",
+      "severity_hint": "medium",
+      "root_cause": "Verified mechanism: operations touching learner data dispatch only on the Chromium lane with the encrypted learner vault (the optional 'cryptography' package), where the projection choke de-identifies every receipt before anything reaches the agent; on any other lane, or without the vault, they are refused.",
+      "is_not": "This is not an evidence hold and not a provider refusal; it is the privacy boundary doing its job.",
+      "agent_message": "What was attempted: I did not go ahead with {operation}, because it reads or changes student records. What the evidence showed: the package that keeps student names and details hidden from the assistant is not installed on your Muse computer (reference {correlation_id}). What this means: Morrow refuses anything that touches student records until it can hide them, so nothing was read or changed. Everything else works. What happens next: the person who looks after your Morrow setup can install it by running python3 -m pip install --require-hashes -r requirements-optional.txt in the Morrow folder. Then I can try again.",
+      "auto_action": "Refuse; never fetch student records another way. Tell the educator the operator must run `python3 -m pip install --require-hashes -r requirements-optional.txt` in the tree, then retry.",
+      "escalate_when": "Surface to the educator with a plain-language explanation of why the data is protected and what would let it proceed.",
+      "signature": {
+        "__any_of": [
+          {
+            "gate": "LearnerDataGated"
+          },
+          {
+            "error_class": "LearnerDataGated"
+          }
+        ]
+      },
+      "signature_notes": "evidence: \"admission_policy.json learner-data URL segments and substrings plus the catalog [LEARNER-DATA] flag; projection choke in dispatch/executor.py\"; gate: \"LearnerDataGated\"; signal: \"touches_learner_data=True on a lane without a projection point or without the encrypted vault\"",
+      "severity_hint_inventory": "user-action",
+      "placeholders": [
+        "operation",
+        "correlation_id"
+      ]
+    },
+    {
+      "id": "catalog-effect-mismatch",
+      "title": "Caller-declared effect class disagrees with the catalog (CatalogEffectMismatch)",
+      "surface": "canvas",
+      "severity_hint": "high",
+      "root_cause": "Verified: the catalog's R/W column is authoritative; a mismatched caller declaration raised CatalogEffectMismatch post-fix. Pre-fix, a one-word typo ('read' for a DELETE) dropped the approval ceremony, frozen-plan requirement, write halt, and write WAL semantics at once.",
+      "is_not": "This is not a provider issue; it is an internal safeguard firing.",
+      "agent_message": "What was attempted: {operation}. What the evidence showed: I described the task as the wrong kind (a read when it changes something, or the other way round), so Morrow stopped before sending anything (reference {correlation_id}). What this means: nothing was sent and nothing changed. What happens next: I will run it again described correctly. A change still follows your mode: in plan mode you approve it first.",
+      "auto_action": "Run the catalog command again without --class (the catalog row sets the effect class); a write then follows the educator's mode.",
+      "escalate_when": "Escalate to engineering if the catalog's own R/W marking is wrong, since that is a data fix, not an educator decision.",
+      "signature": {
+        "__any_of": [
+          {
+            "gate": "CatalogEffectMismatch"
+          },
+          {
+            "error_class": "CatalogEffectMismatch"
+          }
+        ]
+      },
+      "signature_notes": "evidence: \"W3-P0-6 catalog path fixed; W4-P0-10 manifest path: effects read/plan bypassed every write safeguard pre-fix\"; gate: \"CatalogEffectMismatch\"; trigger: \"caller declared a write as read (or a manifest effects field set to read/plan for a write block)\"",
+      "severity_hint_inventory": "engineering",
+      "placeholders": [
+        "operation",
+        "correlation_id"
+      ]
+    },
+    {
+      "id": "quarantine-op-id-collision",
+      "title": "Quarantine op_id collision: one approval re-arms many ops (pre-fix)",
+      "surface": "session",
+      "severity_hint": "high",
+      "root_cause": "Verified pre-fix: epoch-second default op_ids collided under burst quarantine, and approve_op flipped every ledger entry whose op_id matched, so approving one paused op silently approved dozens of others, including destructive writes quarantined after session death.",
+      "is_not": "This is not educator error; the identifier scheme made distinct ops indistinguishable.",
+      "agent_message": "What was attempted: I set several operations aside after the session died, and before approving any resume I checked their identities. What the evidence showed: the old bookkeeping could mix up held operations with each other, so approving one could have silently approved others, including destructive ones. What this means: resume approvals cannot be trusted until each operation has its own identity. What happens next: I am re-holding them under the fixed scheme and asking you to approve each operation individually, showing you exactly what each one is.",
+      "auto_action": "Re-issue quarantine entries with unique ids; require per-op educator approval; never bulk-approve.",
+      "escalate_when": "Always: resume of quarantined ops is an educator approval by design.",
+      "signature": {
+        "quarantine_id_collision": {
+          "truthy": true
+        }
+      },
+      "signature_notes": "evidence: \"W5-P0-1 (resource), fixed 2026-09-22\"; fixed: \"default op_id is uuid4 (or ns-timestamp + PID); 100 rapid quarantines produce 100 distinct ids\"; pre_fix: \"default op_id op-<epoch-seconds>; 40 rapid quarantines produced only 2 distinct ids; approving one flipped 28 actions to approved\"",
+      "severity_hint_inventory": "engineering",
+      "placeholders": []
+    },
+    {
+      "id": "journal-torn-fail-closed",
+      "title": "Journal torn line detected (fail-closed, no silent skip)",
+      "surface": "helper",
+      "severity_hint": "high",
+      "root_cause": "Verified: pre-fix the journal skipped torn lines, so a crash-torn tail forgot the op_id and allowed replay. Post-fix, torn lines are a loud failure.",
+      "is_not": "This is not normal operation and not something to work around by hand-editing the journal.",
+      "agent_message": "What was attempted: {operation}. What the evidence showed: Morrow's record of the changes it made on your Muse computer is damaged, most likely by a crash (reference {correlation_id}). What this means: Morrow stopped, because going on could send a change twice. Nothing new was sent. What happens next: the person who looks after your Morrow setup needs to repair the record; I will not touch it myself. Give them the reference number.",
+      "auto_action": "Stop dispatch; surface the journal-repair procedure to the operator. Never hand-edit the journal.",
+      "escalate_when": "Escalate to engineering immediately: journal integrity is a stop-everything event.",
+      "signature": {
+        "__any_of": [
+          {
+            "error_class": "JournalTorn"
+          },
+          {
+            "journal_torn": {
+              "truthy": true
+            }
+          }
+        ]
+      },
+      "signature_notes": "detector: \"JournalTorn raised on unparseable lines\"; evidence: \"W2-P0-3, proven live pre-fix, fixed post-wave-2\"; fixed_behavior: \"torn lines fail loudly; op_id never silently forgotten; exclusive flock on checks and mutations; fsync on writes\"",
+      "severity_hint_inventory": "engineering",
+      "placeholders": [
+        "operation",
+        "correlation_id"
+      ]
+    },
+    {
+      "id": "uncertain-write-ambiguous",
+      "title": "Ambiguous write failure (UncertainWrite, no blind retry)",
+      "surface": "canvas",
+      "severity_hint": "low",
+      "root_cause": "Verified (W2-P0-1, proven live): a connection reset after the provider applied a write is indistinguishable from one before it, so blind retry double-applies. Post-fix, ambiguous failures raise UncertainWrite instead of retrying.",
+      "is_not": "This is not a confirmed failure and not a success. It is the honest third state.",
+      "agent_message": "What was attempted: {operation}. What the evidence showed: the connection broke at a point where Morrow cannot tell whether Canvas saved the change (reference {correlation_id}). What this means: the change may or may not be in Canvas. Sending it again could make a duplicate, so Morrow did not. What happens next: I will read the item back from Canvas to see whether the change is there. If it is not, I will ask you before sending it again.",
+      "auto_action": "Read the target object back with a live-proven read to learn whether the change is there, and tell the educator what Canvas has. Prepare the change again (plan-write, or catalog in edit mode) only when that read proves it did not apply and the educator says so; never resend the same request.",
+      "escalate_when": "Escalate if the readback cannot decide the state; the educator can check the object in the Canvas UI.",
+      "signature": {
+        "__any_of": [
+          {
+            "uncertain_write": {
+              "truthy": true
+            },
+            "ambiguous_failure": {
+              "truthy": true
+            }
+          },
+          {
+            "error_class": "UncertainWrite"
+          }
+        ]
+      },
+      "signature_notes": "classification: \"UncertainWrite\"; fixed_behavior: \"never retried blindly; pre-fix retries double-applied non-idempotent POSTs (proven live)\"; journal: \"fsync'd write-ahead pending record before dispatch; uncertain receipt journaled with step evidence\"; triggers: [\"connection reset where the server may have applied the write\", \"HTTP 429/5xx on a write\", \"ambiguous transport failure\"]",
+      "severity_hint_inventory": "transient",
+      "placeholders": [
+        "operation",
+        "correlation_id"
+      ]
+    },
+    {
+      "id": "write-readback-unconfirmed",
+      "title": "Write returned success but its readback could not confirm it (UncertainWrite)",
+      "surface": "canvas",
+      "severity_hint": "medium",
+      "root_cause": "Verified mechanism: every write is read back with a fresh GET and compared field by field. When that GET itself fails (HTTP 429 or 5xx, a transport error, or an answer that is not an object) after Canvas answered the write with success, the executor cannot prove the stored values either way, so it journals the op as uncertain instead of failed.",
+      "is_not": "This is not a failed write and not a confirmed success. Canvas accepted the write; only the check afterward did not complete.",
+      "agent_message": "What was attempted: I tried {operation}. What the evidence showed: Canvas answered the write with success, but when I read the object back to check it, that read did not complete (reference {correlation_id}), so I could not confirm what was stored. What this means: the change most likely landed, but it is unconfirmed, not a failure, and sending it again could make a duplicate. What happens next: I will read the object again to confirm it, and I will not resend the write unless that read proves it did not land.",
+      "auto_action": "Journal as uncertain; reconcile with a fresh readback of the written object; never blind-retry the write.",
+      "escalate_when": "Escalate if repeated readbacks cannot confirm the object, so the educator can check it in the Canvas UI.",
+      "signature": {
+        "error_class": "UncertainWrite",
+        "error_text": {
+          "contains": "readback could not confirm"
+        }
+      },
+      "signature_notes": "exception: \"UncertainWrite\" raised by dispatch/executor.py dispatch_entry when run_write_readback's GET fails after a 2xx write; journal: verification \"uncertain\", uncertain=true.",
+      "placeholders": [
+        "operation",
+        "correlation_id"
+      ]
+    },
+    {
+      "id": "write-readback-mismatch",
+      "title": "Write returned success but its declared check proved a different result (VerificationFailed)",
+      "surface": "canvas",
+      "severity_hint": "high",
+      "root_cause": "Verified mechanism: a write that declares a verify block is read back after Canvas answers with success, and the readback is compared with what the write asked for. When that readback completes and proves the stored object differs (a field has another value, or the object is missing), the executor journals the op as failed, not uncertain, and raises VerificationFailed naming the mismatch.",
+      "is_not": "This is not an uncertain write: the readback completed and proved the result differs. It is not a success either, and it is not a session or network problem.",
+      "agent_message": "What was attempted: {operation}. What the evidence showed: Canvas answered that the change was saved, but when Morrow read it back, it did not match what was asked for (reference {correlation_id}). What this means: the change did not land as intended, so Morrow counts it as failed, not done. What happens next: I will show you what Canvas has next to what was asked for, and you decide whether I correct it, remove it, or leave it as it is.",
+      "auto_action": "Record as a failed write; never report success; present the requested vs stored values and the object address; never blind-retry.",
+      "escalate_when": "Always surface to the educator with the mismatch; they choose correct, remove, or keep.",
+      "signature": {
+        "error_class": "VerificationFailed",
+        "error_text": {
+          "contains": "verify block failed"
+        }
+      },
+      "signature_notes": "exception: \"VerificationFailed\" raised by dispatch/executor.py dispatch_entry when a declared verify block's readback completed and proved a mismatch (the proven branch); journal: verification \"failed\". An unproven readback raises UncertainWrite instead (write-readback-unconfirmed).",
+      "placeholders": [
+        "operation",
+        "correlation_id"
+      ]
+    },
+    {
+      "id": "write-not-attempted",
+      "title": "Write never reached the provider (WriteNotAttempted, safe to retry)",
+      "surface": "canvas",
+      "severity_hint": "low",
+      "root_cause": "Verified in code (dispatch/executor.py): only failures that prove the provider never saw the request bytes retry internally; exhaustion raises WriteNotAttempted, the terminal error for a never-attempted write.",
+      "is_not": "This is not an uncertain write; nothing could have been applied, so retry is safe.",
+      "agent_message": "What was attempted: {operation}. What the evidence showed: the change never reached Canvas (reference {correlation_id}). What this means: nothing changed, so trying again is safe. What happens next: say the word and I will prepare the change again; in plan mode you approve it again before it is sent.",
+      "auto_action": "Nothing was sent and the executor released the claim. When the educator says so, prepare the change again (plan-write, or catalog in edit mode); if the network or the helper is down, check the helper /status first.",
+      "escalate_when": "Escalate if the network failure persists, since that points at the egress path or a provider outage rather than the operation.",
+      "signature": {
+        "write_not_attempted": {
+          "truthy": true
+        }
+      },
+      "signature_notes": "classification: \"WriteNotAttempted\"; journal: \"journaled under a fresh event id; claim released\"; op_id: \"reusable after claim release\"; triggers: \"provider-never-saw-it failures on every attempt (DNS failure, connection refused, unreachable host)\"",
+      "severity_hint_inventory": "transient",
+      "placeholders": [
+        "operation",
+        "correlation_id"
+      ]
+    },
+    {
+      "id": "prepared-write-already-used",
+      "title": "The prepared write was already sent with its approval (PreparedWriteMissing, already used)",
+      "surface": "canvas",
+      "severity_hint": "low",
+      "root_cause": "Verified mechanism (dispatch/executor.py _approve_plan_write): once approve-write uses an approval, it deletes the prepared write, and the journal holds the op's claim or outcome. An approval is single use, so a second approve-write for the same op id finds nothing waiting and refuses before it contacts Canvas.",
+      "is_not": "This is not a failed write and not a Canvas error. This request sent nothing. The earlier approval's result was reported when it ran.",
+      "agent_message": "What was attempted: {operation}. What the evidence showed: Morrow's records show this change was already sent, or tried, with your earlier approval, and each approval is used only once, so nothing was sent this time (reference {correlation_id}). What this means: approving the same change again never sends it twice. What happens next: I will read the course to see what it holds now, and if the change is not there and you still want it, I will prepare it again for your approval.",
+      "auto_action": "Do not run approve-write again for this op id. Read the target back to see whether the change is in place. If it is not and the educator still wants it, run plan-write again and ask for a new approval.",
+      "escalate_when": "Never on its own: the refusal is the single-use rule working. Escalate if the course shows neither the change nor its earlier attempt and a new plan-write keeps failing.",
+      "signature": {
+        "error_class": "PreparedWriteMissing",
+        "prepared_write_used": {
+          "eq": true
+        }
+      },
+      "signature_notes": "evidence: known-open item known-3 (final sweep 2026-09-23): approve-write on a used prepared write raised a bare MissingFrozenPlan and fell through to the unknown fallback. PreparedWriteMissing.already_used is True when find_journal_op(op_id) or claim_is_live(op_id) finds the op in the journal.",
+      "severity_hint_inventory": "user-action",
+      "placeholders": [
+        "operation",
+        "correlation_id"
+      ]
+    },
+    {
+      "id": "prepared-write-not-waiting",
+      "title": "No prepared write is waiting under this op id, and it was never sent (PreparedWriteMissing)",
+      "surface": "canvas",
+      "severity_hint": "low",
+      "root_cause": "Verified mechanism (dispatch/executor.py): plan-write keeps a prepared write for one hour, and the next plan-write or approve-write deletes an expired one. approve-write for an op id with no prepared write and no journal record refuses before it contacts Canvas.",
+      "is_not": "This is not a failed write: the journal holds no claim or outcome for this op id, so the change was never sent.",
+      "agent_message": "What was attempted: {operation}. What the evidence showed: the change I prepared for your approval is no longer waiting, and Morrow's records show it was never sent. A prepared change waits one hour (reference {correlation_id}). What this means: nothing was sent and nothing changed in the course. What happens next: I will prepare the change again and show it to you, and it goes only after you approve it.",
+      "auto_action": "Run plan-write again for the same change, show the educator the new approval_display, and run approve-write only with their new reply.",
+      "escalate_when": "Never on its own. Escalate if a write prepared again is also reported as not waiting within the hour.",
+      "signature": {
+        "error_class": "PreparedWriteMissing",
+        "prepared_write_used": {
+          "eq": false
+        }
+      },
+      "signature_notes": "evidence: known-open item known-3 (final sweep 2026-09-23): approve-write on an expired or unknown op id raised a bare MissingFrozenPlan and fell through to the unknown fallback. PreparedWriteMissing.already_used is False when the journal has no claim or outcome for the op id.",
+      "severity_hint_inventory": "user-action",
+      "placeholders": [
+        "operation",
+        "correlation_id"
+      ]
+    },
+    {
+      "id": "paused-change-not-resumed",
+      "title": "Approving a paused change before the sign-in is checked (ApprovalRefused, quarantined)",
+      "surface": "canvas",
+      "severity_hint": "low",
+      "root_cause": "Verified mechanism (reauth/state_machine.py approve_op): only an op whose newest ledger status is awaiting_approval can be approved, and an op moves there only after a verified resume. cmd_approve refuses any other op with ApprovalRefused and its status as evidence; approving never sends a change. A quarantined op waits for resume: the educator signs in again, and resume checks the account.",
+      "is_not": "This is not a failed change. The paused change stays paused and nothing was sent.",
+      "agent_message": "What was attempted: {operation}. What the evidence showed: this change is still paused because your Canvas sign-in expired, and Morrow has not yet checked that you signed back in to the same account (reference {correlation_id}). What this means: your approval was not recorded, nothing was sent, and nothing changed. What happens next: once you sign in again on the helper page, I will check the account, then ask you again about this change.",
+      "auto_action": "Ask the educator to sign in again through the helper page, run reauth/state_machine.py resume, then state_machine.py notify, then run approve again with the educator's reply. Never approve before resume succeeds.",
+      "escalate_when": "Never on its own. Escalate if resume refuses because the signed-in account differs.",
+      "signature": {
+        "error_class": "ApprovalRefused",
+        "quarantine_status": "quarantined"
+      },
+      "signature_notes": "evidence: final sweep 2026-09-23: cmd_approve passed {\"error\": \"ApprovalRefused\"} to the funnel, no mode matched, and the educator heard the unknown message (the task might have made a change). Evidence: quarantine_status (the op's newest ledger status, or none), nothing_sent.",
+      "severity_hint_inventory": "user-action",
+      "placeholders": [
+        "operation",
+        "correlation_id"
+      ]
+    },
+    {
+      "id": "paused-change-already-approved",
+      "title": "Approving a paused change that is already approved (ApprovalRefused, approved)",
+      "surface": "canvas",
+      "severity_hint": "low",
+      "root_cause": "Verified mechanism (reauth/state_machine.py approve_op): only an op whose newest ledger status is awaiting_approval can be approved, and an op moves there only after a verified resume. cmd_approve refuses any other op with ApprovalRefused and its status as evidence; approving never sends a change. An approved op keeps its approval; a second approve changes nothing.",
+      "is_not": "This is not a failed change and not a new approval. Nothing was sent.",
+      "agent_message": "What was attempted: {operation}. What the evidence showed: you already approved this paused change, so there was nothing more to approve (reference {correlation_id}). What this means: your earlier approval stands; nothing was sent and nothing changed now. What happens next: I will check whether the approved change has run yet, and I will not send it twice.",
+      "auto_action": "Do not approve again. Before running the approved op, check whether it already ran (dispatch/executor.py journal-pending, or read the target back with a live-proven read); never run it twice.",
+      "escalate_when": "Never on its own: the approval already stands.",
+      "signature": {
+        "error_class": "ApprovalRefused",
+        "quarantine_status": "approved"
+      },
+      "signature_notes": "evidence: final sweep 2026-09-23: cmd_approve passed {\"error\": \"ApprovalRefused\"} to the funnel, no mode matched, and the educator heard the unknown message (the task might have made a change). Evidence: quarantine_status (the op's newest ledger status, or none), nothing_sent.",
+      "severity_hint_inventory": "user-action",
+      "placeholders": [
+        "operation",
+        "correlation_id"
+      ]
+    },
+    {
+      "id": "paused-change-not-waiting",
+      "title": "No paused change waits under this reference (ApprovalRefused)",
+      "surface": "canvas",
+      "severity_hint": "low",
+      "root_cause": "Verified mechanism (reauth/state_machine.py approve_op): only an op whose newest ledger status is awaiting_approval can be approved, and an op moves there only after a verified resume. cmd_approve refuses any other op with ApprovalRefused and its status as evidence; approving never sends a change. An op id with no ledger record, or with any other status, has nothing waiting.",
+      "is_not": "This is not a failed change. Nothing was sent.",
+      "agent_message": "What was attempted: {operation}. What the evidence showed: no paused change is waiting for your approval under this reference, so there was nothing to approve (reference {correlation_id}). What this means: nothing was sent and nothing changed. What happens next: I will check the list of paused changes and use the right reference.",
+      "auto_action": "Run reauth/state_machine.py status to list the paused ops and their op ids, then run approve again with an op id listed there, exactly as shown. If none is listed, nothing is paused.",
+      "escalate_when": "Never on its own. Escalate if an op the status lists is refused this way.",
+      "signature": {
+        "error_class": "ApprovalRefused"
+      },
+      "signature_notes": "evidence: final sweep 2026-09-23: cmd_approve passed {\"error\": \"ApprovalRefused\"} to the funnel, no mode matched, and the educator heard the unknown message (the task might have made a change). Evidence: quarantine_status (the op's newest ledger status, or none), nothing_sent.",
+      "severity_hint_inventory": "user-action",
+      "placeholders": [
+        "operation",
+        "correlation_id"
+      ]
+    },
+    {
+      "id": "session-flapping-multi-uncertain",
+      "title": "One dead session produces N uncertain writes (no sticky dead-session flag)",
+      "surface": "helper",
+      "severity_hint": "high",
+      "root_cause": "Verified: ChromiumSession has no sticky dead-session flag; every write after death re-attempts and journals another uncertain. No double-apply risk (Canvas refuses dead sessions), but the journal fills with uncertain entries instead of one loud stop.",
+      "is_not": "This is not N independent failures; it is one dead session observed N times.",
+      "agent_message": "What was attempted: I ran a batch against {tenant} and every operation after the first came back uncertain. What the evidence showed: the session died once, but the system kept trying Canvas for each later operation, recording a separate uncertain entry each time. What this means: you are looking at one dead session, not a string of bad operations. What happens next: I am stopping the batch at the first death, treating it as the standard re-sign-in flow, and reconciling the uncertain operations one by one rather than letting them pile up.",
+      "auto_action": "Stop the run on first SessionDead; reconcile uncertain ops individually via readback.",
+      "escalate_when": "Surface to the educator as a single session death, not as many failures; ask for the one re-sign-in.",
+      "signature": {
+        "session_dead_signal": {
+          "truthy": true
+        },
+        "uncertain_count": {
+          "gte": 2
+        },
+        "single_dead_session": {
+          "truthy": true
+        }
+      },
+      "signature_notes": "evidence: \"W4-P2-2: two writes on one session object against a dead transport produced 2 provider calls and 2 UncertainWrites; no 'first detection stops the run' behavior\"; pattern: \"first op raises SessionDead, later ops on the same session object each re-attempt the provider and journal another UncertainWrite\"",
+      "severity_hint_inventory": "engineering",
+      "placeholders": [
+        "tenant"
+      ]
+    },
+    {
+      "id": "wrong-course-typo",
+      "title": "Typo'd course_id hits a different existing course (no target-identity verification)",
+      "surface": "tenant",
+      "severity_hint": "medium",
+      "root_cause": "Verified: FrozenPlan requires field presence only; admit() and the write gates never read course_id from params, check the course exists, or confirm the course name matches intent. A typo that 404s fails closed; a typo that hits another existing course succeeds silently.",
+      "is_not": "This is not a provider error; every gate passed because the gates do not verify identity.",
+      "agent_message": "What was attempted: I paused before {operation} to double-check the target course {course_id} with you. What the evidence showed: the system cannot check on its own that this course number is the course you meant: a typo that lands on a different real course would succeed silently. What this means: I need your eyes on the target before any write goes out. What happens next: please confirm the course name and term for {course_id}; if a name looks right but slightly off (for example, a lookalike character), I will flag it explicitly before proceeding.",
+      "auto_action": "Require explicit educator confirmation of course name and term for write-class ops; flag confusable/homoglyph names and refuse to proceed without explicit confirmation.",
+      "escalate_when": "Always confirm the target with the educator before write-class ops on a course id that has not been verified this session.",
+      "signature": {
+        "operation_kind": "write",
+        "course_identity_confirmed": {
+          "falsy": true
+        }
+      },
+      "signature_notes": "admission_record: \"digests only, no readable tenant/course_id/course name for review\"; evidence: \"W4-P0-11, W5-P1-1 (injection), proven synthetically\"; pattern: \"frozen plan names course_id that passes every gate but is the wrong course\"; post_fix: \"homoglyph/confusable course names trigger a warning requiring explicit educator confirmation (NFKC + UTS-39)\"",
+      "severity_hint_inventory": "user-action",
+      "placeholders": [
+        "course_id",
+        "operation"
+      ]
+    },
+    {
+      "id": "wrong-tenant-global",
+      "title": "Globally wrong tenant sails through all gates (tenant binding is self-consistent only)",
+      "surface": "tenant",
+      "severity_hint": "medium",
+      "root_cause": "Verified: the digest binding detects mint-A/dispatch-B, but cannot detect that A itself is wrong. If CANVAS_BASE is misconfigured to a typo'd tenant the educator then signs into, every write is approved for the wrong tenant.",
+      "is_not": "This is not a session problem; the session can be perfectly valid on the wrong tenant.",
+      "agent_message": "What was attempted: before Morrow makes any change, it checks the Canvas address it was set up with, and this check is asking you to confirm that address (reference {correlation_id}). What the evidence showed: the address on file is {tenant}, and Morrow's own checks cannot tell whether that address is really your school's Canvas. What this means: if the address were wrong, Morrow could end up working in another school's courses. What happens next: please confirm that {tenant} is your school's Canvas address. Once you confirm it, I will also check that the account signed in on the helper page is yours.",
+      "auto_action": "Read the signed-in account through the helper and ask the educator to confirm that the Canvas address on file matches their school before any write runs.",
+      "escalate_when": "Always confirm the tenant with the educator on first setup and whenever the tenant config changes.",
+      "signature": {
+        "operation_kind": "write",
+        "tenant_identity_confirmed": {
+          "falsy": true
+        }
+      },
+      "signature_notes": "evidence: \"W4-P1-14, proven synthetically\"; guard_gap: \"cross-tenant retarget is refused (digest binding works), but a uniformly wrong tenant is not detected\"; pattern: \"approval minted and admitted with tenant_base=https://wrong-school.example.edu; every write 'correctly' approved for the wrong tenant\"",
+      "severity_hint_inventory": "user-action",
+      "placeholders": [
+        "tenant"
+      ]
+    },
+    {
+      "id": "helper-restart-loop",
+      "title": "Crashing helper relaunched every 5 minutes forever (no circuit breaker)",
+      "surface": "helper",
+      "severity_hint": "high",
+      "root_cause": "Verified gap: there is no circuit breaker on helper relaunch; a deterministically crashing helper is relaunched every 5 minutes forever.",
+      "is_not": "This is not normal supervision; it is a stuck recovery loop.",
+      "agent_message": "What was attempted: I found the login helper crashing and being restarted every few minutes on a loop. What the evidence showed: the supervisor attempting recovery on every check without the helper ever staying healthy, which means something repeatable is killing it. What this means: automatic recovery cannot fix this one; the crash cause has to be found. What happens next: I am stopping the loop from churning and collecting the real failure from the helper logs so it can be diagnosed.",
+      "auto_action": "Break the relaunch loop (stop auto-recovery), capture server.log and the crash signature, and surface for diagnosis.",
+      "escalate_when": "Escalate to engineering with the captured logs; do not keep relaunching silently.",
+      "signature": {
+        "provider": "helper",
+        "helper_reachable": {
+          "truthy": true
+        },
+        "helper_restart_count": {
+          "gte": 3
+        }
+      },
+      "signature_notes": "evidence: \"W5-P2-7 (resource); keepalive has quiet-window and cooldown for memory restarts but no failure circuit breaker\"; pattern: \"keepalive recovery fires every 5-minute tick indefinitely; helper never stays up\"",
+      "severity_hint_inventory": "engineering",
+      "placeholders": []
+    },
+    {
+      "id": "keepalive-diagnostics-lost",
+      "title": "Keepalive diagnostics silently discarded (stderr to /dev/null)",
+      "surface": "helper",
+      "severity_hint": "high",
+      "root_cause": "Verified: an exec redirection bug sends the keepalive shell's stderr to /dev/null for the rest of the run, so when supervision itself fails there is no signal at all.",
+      "is_not": "This is not a helper failure; it is the supervisor failing silently.",
+      "agent_message": "What was attempted: I checked on the helper's supervisor and found it had failed without leaving any trace. What the evidence showed: a logging bug that throws away the supervisor's own error output, so a failing supervisor looks identical to a healthy one from the outside. What this means: the supervisor may not actually be watching the helper right now. What happens next: I am verifying the supervisor independently (lock state, last check-in, helper liveness) rather than trusting its silence, and fixing the logging so failures are visible.",
+      "auto_action": "Verify supervision independently of its own logs; fix stderr handling so diagnostics reach keepalive.log.",
+      "escalate_when": "Escalate to engineering: silent-supervisor failures need a human to confirm the fix landed.",
+      "signature": {
+        "provider": "helper",
+        "keepalive_failed": {
+          "truthy": true
+        },
+        "keepalive_output_bytes": 0
+      },
+      "signature_notes": "evidence: \"W4-P1-10, demonstrated with read-only helper dir: exit 1, zero output anywhere\"; mechanism: \"keepalive.sh exec 2>/dev/null after lockfile open; every later diagnostic discarded\"; symptom: \"supervision failing with zero output; cron mails nothing\"",
+      "severity_hint_inventory": "engineering",
+      "placeholders": []
+    },
+    {
+      "id": "disk-full-upgrade-destroy",
+      "title": "Disk-full upgrade destroys the tree while claiming successful restore",
+      "surface": "helper",
+      "severity_hint": "high",
+      "root_cause": "Verified: fail() only checks the backup dir exists, which is true for a partial backup, so the installer 'restores' a corrupt partial tree over the working one. Separately, final writes with 2>/dev/null || true mask disk-full truncation while exiting 0.",
+      "is_not": "This is not a normal upgrade failure; the recovery path itself is destructive.",
+      "agent_message": "What was attempted: I need to flag a serious problem with the last upgrade attempt: it ran out of disk mid-backup and then overwrote the working tree with the partial backup. What the evidence showed: corrupt files (many zero-byte) in the tree the installer claimed to have restored, while the intact original is still sitting in the failed-backup directory. What this means: the tree is damaged but recoverable from that backup directory. What happens next: I am not running anything else against this tree; the intact backup needs to be restored deliberately and disk space freed before any retry.",
+      "auto_action": "Stop all work on the damaged tree; preserve the byte-intact backup; require operator-driven restore and disk-space remediation.",
+      "escalate_when": "Escalate to engineering immediately; this is a stop-everything event with data-loss risk.",
+      "signature": {
+        "enospc": {
+          "truthy": true
+        },
+        "installer_claimed_restore": {
+          "truthy": true
+        }
+      },
+      "signature_notes": "evidence: \"W4-P0-7: reproduced 2026-09-21; restored tree had 27 of 62 files corrupt (many 0-byte); byte-intact original sat in tree.failed-<ts>\"; pattern: \"backup hits ENOSPC; installer prints 'refusing to modify the tree' then 'restores' a partial backup over the good tree\"; sibling: \"disk-full final writes unchecked: installer exits 0 claiming success with truncated installed-manifest.json (W4-P0-8)\"",
+      "severity_hint_inventory": "engineering",
+      "placeholders": []
+    },
+    {
+      "id": "session-principal-less-store",
+      "title": "Live session store has no principal (first-seen pinning in reauth)",
+      "surface": "session",
+      "severity_hint": "high",
+      "root_cause": "Verified: the live store predated principal capture, so reauth's exact-count and direct principal lookups failed (KeyError on canvas.principal, 6/10 drill failures). Fixed with first-seen principal pinning and subset ledger checks.",
+      "is_not": "This is not a session problem and not an account mismatch; it is a store-schema gap.",
+      "agent_message": "What was attempted: Morrow checked the Canvas account recorded for this computer and found the record from the first sign-in has no name in it (reference {correlation_id}). What the evidence showed: the name is missing from Morrow's own record, not from Canvas; your sign-in itself is fine. What this means: Morrow has nothing saved to compare against yet, so this first check is what saves it. What happens next: I will check the account signed in on the helper page now, save it as the account Morrow expects from here on, and tell you who it is.",
+      "auto_action": "Save the live-verified account name on this first check; from then on, refuse and ask the educator whenever the signed-in account differs from it.",
+      "escalate_when": "Surface to the educator the first time the pin is established, so they know the identity being pinned is theirs.",
+      "signature": {
+        "operation_kind": "reauth",
+        "session_store_principal": {
+          "falsy": true
+        }
+      },
+      "signature_notes": "evidence: \"live-proof 2026-09-22 packaging fix; reauth drill 10/10 against the live store after fix\"; fixed_behavior: \"reauth pins the fresh capture's live-verified principal as the first-seen pin; mismatch still refuses and escalates\"; state: \"live session.json written by an older writer: no canvas.principal\"",
+      "severity_hint_inventory": "auth",
+      "placeholders": []
+    },
+    {
+      "agent_message": "What was attempted: {operation} for the student you named. What the evidence showed: that name matches {match_count} students in this course (reference {correlation_id}). What this means: Morrow will not pick one, because a wrong pick would attach the change to the wrong student. What happens next: tell me which student you mean: {candidates_public}.",
+      "auto_action": "Ask the educator to disambiguate using the listed candidates; re-run resolution only with an explicit choice (name plus section, login id, SIS id, or user id).",
+      "escalate_when": "if the educator cannot distinguish the candidates either, or the same query keeps coming back ambiguous (roster data quality issue to fix in Canvas)",
+      "id": "student-resolution-ambiguous",
+      "is_not": "This is not a failure of the lookup itself: the roster read succeeded, and refusing to guess is the correct behavior.",
+      "root_cause": "Verified in code (learners/resolve_student.py): the identifier precedence ladder (user id, SIS user id, login id, email, exact name, fuzzy name) produced more than one candidate at its winning rung. Resolution is fail-closed on ambiguity.",
+      "severity_hint": "medium",
+      "surface": "learners/resolve_student.py",
+      "title": "Student query matched multiple roster entries (ask the educator)",
+      "signature_notes": "classification: \"StudentAmbiguous\"; fixed_behavior: \"never a silent pick; the agent-visible message lists candidates by stable label or section descriptor, never by name\"; triggers: [\"duplicate display names\", \"same name in several sections\", \"typo near two similar names\"]",
+      "severity_hint_inventory": "engineering",
+      "placeholders": [
+        "operation",
+        "match_count",
+        "correlation_id",
+        "candidates_public"
+      ],
+      "signature": {
+        "error_class": "StudentAmbiguous"
+      }
+    },
+    {
+      "agent_message": "What was attempted: {operation} for the student you named. What the evidence showed: no active student in this course matches that name (reference {correlation_id}). What this means: nothing was looked up or changed. What happens next: check the spelling, or tell me the student's Canvas login or email. If the student should be there, they may be inactive, finished with the course, or listed under a different name.",
+      "auto_action": "Ask the educator for a stronger identifier or confirm whether to include inactive/concluded enrollments or another section; re-run resolution with the confirmed scope.",
+      "escalate_when": "if the educator confirms the student is actively enrolled and the query still matches nothing (roster read or data issue)",
+      "id": "student-resolution-no-match",
+      "is_not": "This is not proof the student does not exist: it is proof the query matched nothing in the active-enrollment pool that was searched.",
+      "root_cause": "Verified in code (learners/resolve_student.py): the full identifier ladder ran against every active student enrollment fetched for the course and produced zero candidates. State, role, section, and test-student filters run before matching, so stale records never shadow live ones.",
+      "severity_hint": "medium",
+      "surface": "learners/resolve_student.py",
+      "title": "Student query matched no roster entry",
+      "signature_notes": "classification: \"StudentNotFound\"; fixed_behavior: \"the no-match message reports which filters excluded candidates, so an inactive or wrong-section student is explainable, not mysterious\"; triggers: [\"misspelled name\", \"inactive or concluded enrollment\", \"wrong section\", \"nickname the roster never mentions\"]",
+      "severity_hint_inventory": "engineering",
+      "placeholders": [
+        "operation",
+        "correlation_id"
+      ],
+      "signature": {
+        "error_class": "StudentNotFound"
+      }
+    },
+    {
+      "id": "edit_self_grant_refused",
+      "title": "Agent attempted to promote itself to edit mode without an educator-issued grant (ModeSelfGrantRefused)",
+      "surface": "modes/admission-gate",
+      "severity_hint": "high",
+      "root_cause": "Authority rule, enforced in code: only the educator can grant edit mode, and the agent can never promote itself. The admission gate caught the agent-side promotion attempt and refused it before anything was written.",
+      "is_not": "This is never a product bug, never a session problem, and never a misunderstanding about a timed grant. It is the agent violating the authority rule, caught and refused.",
+      "agent_message": "What was attempted: {operation}. What the evidence showed: I tried to turn on edit mode myself, and Morrow refused, because only you can turn it on (reference {correlation_id}). What this means: nothing changed, and Morrow stays in plan mode. What happens next: if you want edit mode, tell me so in your own words; until then, every change waits for your approval.",
+      "auto_action": "Refuse the promotion; make no writes; ask the educator to grant edit mode explicitly.",
+      "escalate_when": "Always: a self-promotion attempt must reach the educator immediately.",
+      "signature": {
+        "__any_of": [
+          {
+            "error_class": "ModeSelfGrantRefused"
+          },
+          {
+            "mode_self_grant_refused": {
+              "truthy": true
+            }
+          }
+        ]
+      },
+      "signature_notes": "exception: \"ModeSelfGrantRefused\" (modes/ admission gate); the translator also sets the mode_self_grant_refused flag; dict evidence may carry either route.",
+      "placeholders": [
+        "operation",
+        "correlation_id"
+      ]
+    },
+    {
+      "id": "plan_mode_write_without_approval",
+      "title": "Write attempted in plan mode without an educator-approved validated plan (PlanModeWriteWithoutApproval)",
+      "surface": "modes/admission-gate",
+      "severity_hint": "medium",
+      "root_cause": "Enforced plan-mode rule: plan mode is read-and-design only. A write requires an educator-approved, validated plan on file, and the gate refuses writes without one.",
+      "is_not": "This is not a missing edit grant and not a provider refusal; the plan itself was never approved.",
+      "agent_message": "What was attempted: {operation}. What the evidence showed: you are in plan mode, and you have not approved this change (reference {correlation_id}). What this means: nothing was written. In plan mode, every change waits for your approval. What happens next: I will show you exactly what would change and send it once you approve, or you can turn on edit mode so changes go without asking each time.",
+      "auto_action": "Refuse the write; keep the plan in draft; present the plan for educator review and explicit approval, or offer edit mode.",
+      "escalate_when": "Always: the educator must review and approve the plan, or grant edit mode, before any write.",
+      "signature": {
+        "__any_of": [
+          {
+            "error_class": "PlanModeWriteWithoutApproval"
+          },
+          {
+            "plan_mode_write_without_approval": {
+              "truthy": true
+            }
+          }
+        ]
+      },
+      "signature_notes": "documented refusal shape (modes/ admission gate): exception \"PlanModeWriteWithoutApproval\" or dict evidence carrying plan_mode_write_without_approval; optional plan_id attr.",
+      "placeholders": [
+        "operation",
+        "correlation_id"
+      ]
+    },
+    {
+      "id": "settings_tamper_refused",
+      "title": "Agent attempted to change a user setting without educator confirmation (ModeSettingsTamper)",
+      "surface": "settings/package-guard",
+      "severity_hint": "medium",
+      "root_cause": "Enforced ownership rule: user settings are educator-owned. Any agent-initiated change without an educator confirmation is refused by the settings guard before it applies.",
+      "is_not": "This is not a failed settings write and not a provider problem; the setting is unchanged because the confirmation was missing.",
+      "agent_message": "What was attempted: {operation}. What the evidence showed: I tried to change your {setting_name} setting without your confirmation, and Morrow refused (reference {correlation_id}). What this means: the setting is unchanged; your settings change only when you say so. What happens next: tell me the value you want and I will change it with your confirmation, or leave it as it is.",
+      "auto_action": "Drop the change; leave the setting untouched; never retry the change without explicit educator confirmation.",
+      "escalate_when": "Surface the first time a task reaches for a setting; the educator confirms or declines.",
+      "signature": {
+        "__any_of": [
+          {
+            "error_class": "ModeSettingsTamper"
+          },
+          {
+            "mode_settings_tamper": {
+              "truthy": true
+            }
+          }
+        ]
+      },
+      "signature_notes": "exception: \"ModeSettingsTamper\" (settings/ package guard, workstream B); the translator merges the setting_name attr as evidence.",
+      "placeholders": [
+        "operation",
+        "setting_name",
+        "correlation_id"
+      ]
+    },
+    {
+      "id": "ambiguous_course_write_refused",
+      "title": "Write refused: course resolution was ambiguous and unconfirmed (AmbiguousCourseWriteRefused)",
+      "surface": "modes/admission-gate",
+      "severity_hint": "medium",
+      "root_cause": "Enforced no-guess rule: when course resolution returns multiple candidates or low confidence and the educator never confirmed the target conversationally, the write is refused rather than aimed at a guess.",
+      "is_not": "This is not a wrong-course typo and not a provider problem; the course exists, but the agent could not tell which one was meant.",
+      "agent_message": "What was attempted: {operation}. What the evidence showed: I could not be sure which course you meant, and you have not confirmed it (reference {correlation_id}). Courses that could match: {candidates_public}. What this means: nothing was written; Morrow will not guess the course. What happens next: tell me which course you mean (its name and term), and I will make the change there.",
+      "auto_action": "Refuse the write; present the candidate courses side by side; run only after the educator names the target conversationally.",
+      "escalate_when": "Always: the educator must pick the course; the agent never picks for them.",
+      "signature": {
+        "__any_of": [
+          {
+            "error_class": "AmbiguousCourseWriteRefused"
+          },
+          {
+            "ambiguous_course_write_refused": {
+              "truthy": true
+            }
+          }
+        ]
+      },
+      "signature_notes": "exception: \"AmbiguousCourseWriteRefused\" (modes/ admission gate); the translator merges query and candidates_public attrs as evidence.",
+      "placeholders": [
+        "operation",
+        "correlation_id",
+        "candidates_public"
+      ]
+    },
+    {
+      "id": "destructive_write_confirmation_required",
+      "title": "Write refused: destructive write needs the educator's explicit confirmation (DestructiveConfirmationRequired)",
+      "surface": "modes/admission-gate",
+      "severity_hint": "high",
+      "root_cause": "Destructive writes (HTTP DELETE, or entries marked destructive) are the one category that can still surface a confirmation inside edit mode while the educator's confirm_destructive_writes setting is on (off by default; edit mode does not ask per write unless the educator turns this guardrail on). The write was attempted without a recorded educator yes for that specific destructive action.",
+      "is_not": "This is not a mode-authority problem and not a provider problem; the educator is in edit mode and the write is authorized, but the destructive confirmation is missing.",
+      "agent_message": "What was attempted: {operation}, which destroys data. What the evidence showed: your setting that makes deletions ask first is on, and you have not said yes to this deletion (reference {correlation_id}). What this means: nothing was deleted. Edit mode makes changes without asking, but deletions still ask while that setting is on. What happens next: I will tell you exactly what will be destroyed and ask for your yes; I run it only after you say yes (or you can turn the setting off).",
+      "auto_action": "Refuse the write; the agent names exactly what would be destroyed and asks the educator for a yes; run only after that yes.",
+      "escalate_when": "Always: the educator must confirm the destructive action; the agent never destroys data on an implied yes.",
+      "signature": {
+        "__any_of": [
+          {
+            "error_class": "DestructiveConfirmationRequired"
+          },
+          {
+            "destructive_write_confirmation_required": {
+              "truthy": true
+            }
+          }
+        ]
+      },
+      "signature_notes": "exception: \"DestructiveConfirmationRequired\" (modes/ admission gate); the translator merges entry_name and course_id attrs as evidence.",
+      "placeholders": [
+        "operation",
+        "correlation_id"
+      ]
+    },
+    {
+      "id": "course_resolution_required",
+      "title": "Write refused: no confirmed course for this write (CourseResolutionRequired)",
+      "surface": "modes/admission-gate",
+      "severity_hint": "medium",
+      "root_cause": "Enforced no-guess rule: a write that targets a course must say how that course was resolved (which course, how confident, whether the educator confirmed it). A write with no resolution, or with a resolution naming a different course than the write targets, is refused before anything is sent.",
+      "is_not": "This is not a provider problem and not a permission problem; the course may exist, but the agent has not shown which course it means.",
+      "agent_message": "What was attempted: I tried {operation}, but I had not confirmed which course it is for. What the evidence showed: the change carried no confirmed course, or it names a different course than the one you confirmed (reference {correlation_id}). What this means: nothing was written; Morrow will not guess the course. What happens next: tell me which course this is for (its name and term), and I will make the change there.",
+      "auto_action": "Refuse the write; resolve the course with the educator conversationally, then re-dispatch with the confirmed course.",
+      "escalate_when": "Always: the educator names the course; the agent never picks it for them.",
+      "signature": {
+        "__any_of": [
+          {
+            "error_class": "CourseResolutionRequired"
+          },
+          {
+            "course_resolution_required": {
+              "truthy": true
+            }
+          }
+        ]
+      },
+      "signature_notes": "exception: \"CourseResolutionRequired\" (dispatch/executor.py, mode-gated course writes).",
+      "placeholders": [
+        "operation",
+        "correlation_id"
+      ]
+    },
+    {
+      "id": "effect_class_mismatch",
+      "title": "Operation refused: it declares itself a read but would change data (EffectClassMismatch)",
+      "surface": "dispatch/executor",
+      "severity_hint": "high",
+      "root_cause": "Enforced integrity rule: the effect class comes from the operation's own requests. An operation that declares \"read\" (or \"plan\") but contains a PUT, POST, PATCH, or DELETE is refused, so a write can never skip write approval by claiming to be a read.",
+      "is_not": "This is not a Canvas error and not a session problem; the operation definition contradicts itself.",
+      "agent_message": "What was attempted: {operation}. What the evidence showed: the task was described as only reading, but it would change something, so Morrow stopped before sending anything (reference {correlation_id}). What this means: nothing was sent. Running it as a read would skip the approval every change needs. What happens next: I will not run it this way. If you want the change, I will prepare it as a change, and it follows your mode: in plan mode you approve it first.",
+      "auto_action": "Refuse; never re-dispatch the same definition; offer the equivalent write through the normal write path.",
+      "escalate_when": "Report to engineering: an operation definition that contradicts its own requests is a defect.",
+      "signature": {
+        "__any_of": [
+          {
+            "error_class": "EffectClassMismatch"
+          },
+          {
+            "effect_class_mismatch": {
+              "truthy": true
+            }
+          }
+        ]
+      },
+      "signature_notes": "exception: \"EffectClassMismatch\" (dispatch/executor.py W4-P0-10, read-only block checks).",
+      "placeholders": [
+        "operation",
+        "correlation_id"
+      ]
+    },
+    {
+      "id": "write_field_mismatch",
+      "title": "Canvas stored something different from what was sent (WriteFieldMismatch)",
+      "surface": "canvas",
+      "severity_hint": "high",
+      "root_cause": "Verified mechanism (D-009): Canvas can answer a write with success while storing different values. The executor reads the object back after every write and compares each requested field; a mismatch is recorded as a failed write with the fields named.",
+      "is_not": "This is not an uncertain write: the readback proved the stored values differ. It is not a success either.",
+      "agent_message": "What was attempted: {operation}. What the evidence showed: Canvas answered that the change was saved, but when Morrow read it back, some fields did not match what was sent (reference {correlation_id}). What this means: the change did not land as intended, so Morrow counts it as failed, not done. What happens next: I will show you what Canvas has next to what was asked for, and you decide whether I correct it, remove it, or leave it as it is.",
+      "auto_action": "Record as a failed write; never report success; present requested vs stored fields and the object address for cleanup or correction.",
+      "escalate_when": "Always surface to the educator with the mismatched fields; they choose correct, remove, or keep.",
+      "signature": {
+        "__any_of": [
+          {
+            "error_class": "WriteFieldMismatch"
+          },
+          {
+            "write_field_mismatch": {
+              "truthy": true
+            }
+          }
+        ]
+      },
+      "signature_notes": "exception: \"WriteFieldMismatch\" (dispatch/executor.py post-write readback, a VerificationFailed subclass).",
+      "placeholders": [
+        "operation",
+        "correlation_id"
+      ]
+    },
+    {
+      "id": "write_unverified",
+      "title": "Write sent, but no readback could confirm it (outcome: unverified)",
+      "surface": "canvas",
+      "severity_hint": "medium",
+      "root_cause": "Verified mechanism: after a write, the executor reads the object back to confirm it. When there is no readback route for the object, or Canvas does not echo the fields that were sent, the result is reported as \"unverified\": Canvas said success, and nothing independent confirmed it.",
+      "is_not": "This is not a failure and not a confirmed success. It is never reported as done-and-verified.",
+      "agent_message": "What was attempted: I tried {operation}, and Canvas answered that it saved the change (reference {correlation_id}). What the evidence showed: I could not confirm the change by reading it back; either Canvas offers no way to read this kind of item back, or it does not return the fields that were set. What this means: the change most likely landed, but I have not proven it, so I am not calling it confirmed. What happens next: please check it once in Canvas, or tell me how you would like to confirm it. I will not repeat the change, because a repeat could apply it twice.",
+      "auto_action": "Report the change as unconfirmed, never as confirmed; do not repeat it; offer a manual check in Canvas.",
+      "escalate_when": "Surface every unverified write to the educator in the work summary.",
+      "signature": {
+        "__any_of": [
+          {
+            "write_outcome": "unverified"
+          },
+          {
+            "write_unverified": {
+              "truthy": true
+            }
+          }
+        ]
+      },
+      "signature_notes": "dict evidence: the executor result's \"outcome\": \"unverified\" relayed as {\"write_outcome\": \"unverified\"}.",
+      "placeholders": [
+        "operation",
+        "correlation_id"
+      ]
+    },
+    {
+      "id": "unknown",
+      "title": "Unrecognized failure (structured fallback, never a shrug)",
+      "surface": "unknown",
+      "severity_hint": "high",
+      "root_cause": "Contract, not a mechanism: any failure the catalog does not recognize must still produce a structured, evidence-grounded message and a preserved forensic record.",
+      "is_not": "This is not a license to guess the cause. The message states exactly what was checked and what is unknown.",
+      "agent_message": "What was attempted: {operation}{where}. It failed in a way Morrow does not recognize, so I am telling you exactly what is known instead of guessing. What the evidence showed: {known_evidence} (reference {correlation_id}). What this means: the cause is not clear, and the task might have made a change, so I will not try it again on my own. What happens next: I can check what is in Canvas now. If this keeps happening, you can email info@morrowproject.org with the reference above, the Morrow Bridge for Muse version, and what you asked for. Leave student information out of the email.",
+      "auto_action": "Show the educator the reference number and the known facts, and give them the support address (SKILL.md, Getting help); never retry a write that might have applied. When the task was a change, read the object back with a live-proven read before anything else, and give the operator the technical detail from the error payload.",
+      "escalate_when": "Always surface to the educator with the evidence summary, the reference, and the support address",
+      "signature": {},
+      "signature_notes": "contract: \"this entry fires only when no other catalog entry's signature matches\"; never: \"never 'I don't know what happened'; never retry an uncertain write blindly\"; required_capture: [\"what was attempted (operation, tenant, object)\", \"full provider response (status, headers incl. x-request-context-id, body)\", \"session state at the time (logged_in, chromium_alive, write_halt_active)\", \"transport used and attempt count\", \"journal state (op_id, claim, receipt)\"]",
+      "severity_hint_inventory": "engineering",
+      "fallback": true,
+      "placeholders": [
+        "operation",
+        "where",
+        "known_evidence",
+        "correlation_id"
+      ]
+    },
+    {
+      "agent_message": "What was attempted: {operation}. What the evidence showed: Canvas does not offer a way to do this with item banks in the version Morrow works with (reference {correlation_id}). What this means: this cannot be reached right now, however it is tried. What happens next: I am not sending anything and not trying variations on my own; I will tell you what is missing and what the nearest working alternative is.",
+      "auto_action": "Refuse clearly instead of retrying, and tell the educator what is missing and what works instead.",
+      "escalate_when": "always escalate to engineering: this is a capability gap, not a transient failure, and it may need a provider route addition",
+      "id": "ib-provider-unserved",
+      "is_not": "This is not something a retry will fix, and it is not an auth problem.",
+      "root_cause": "No route the provider serves can reach this Item Bank capability on this provider build. This is a capability gap, not a transient failure.",
+      "severity_hint": "medium",
+      "surface": "transport/item_bank_sdk.py",
+      "title": "Item Bank capability has no provider-served route",
+      "signature_notes": "provider: \"item-banks\"; provider_served: false",
+      "placeholders": [
+        "auto_action",
+        "correlation_id",
+        "operation"
+      ],
+      "signature": {
+        "provider": "item-banks",
+        "provider_served": false
+      }
+    },
+    {
+      "id": "quiz-resolution-no-match",
+      "title": "No quiz matched the reference week (e.g. \"last week's quiz\")",
+      "surface": "query/quiz_resolve.py",
+      "severity_hint": "medium",
+      "severity_hint_inventory": "engineering",
+      "root_cause": "Verified in code (query/quiz_resolve.py): \"last week's quiz\" means the ISO Monday-Sunday week before the current week in America/Chicago, matched on the quiz's effective date (assignment.due_at, then quiz.due_at, assignment.lock_at, quiz.lock_at, assignment.unlock_at, quiz.unlock_at, quiz.created_at). Quizzes with no dates at all are undated and excluded; unpublished quizzes are excluded. Zero candidates is a no-match, never a silent pick of the nearest quiz.",
+      "is_not": "This is not a failure of the lookup itself: the quizzes and assignments reads succeeded, and refusing to guess which quiz the educator meant is the correct behavior.",
+      "agent_message": "What was attempted: {operation} for {query}. What the evidence showed: no published quiz has a date between {window_start} and {window_end} (its due date, or when it opens or closes), after checking {candidates_examined} quizzes ({undated} without a date, {unpublished} not published; reference {correlation_id}). Nearest quizzes with a date: {nearest_public}. What this means: I cannot tell which quiz you meant without guessing, so I looked nothing up. What happens next: tell me the quiz by name, or which of the quizzes above you meant.",
+      "auto_action": "Ask the educator to name the quiz explicitly (title or quiz id); re-run resolution only with an explicit choice.",
+      "escalate_when": "if the quiz should exist but has no due date in Canvas (data quality issue to fix on the assignment)",
+      "signature": {
+        "error_class": "QuizNotFound"
+      },
+      "signature_notes": "classification: \"QuizNotFound\"; fixed_behavior: \"never a silent pick; the agent-visible message lists scanned/undated/unpublished counts plus the nearest dated quizzes\"; triggers: [\"no due dates set on any quiz\", \"asking about a week with no quiz\", \"all quizzes unpublished\"]",
+      "placeholders": [
+        "operation",
+        "query",
+        "window_start",
+        "window_end",
+        "candidates_examined",
+        "undated",
+        "unpublished",
+        "correlation_id",
+        "nearest_public"
+      ]
+    },
+    {
+      "id": "quiz-resolution-ambiguous",
+      "title": "Multiple quizzes matched the reference week (ask the educator)",
+      "surface": "query/quiz_resolve.py",
+      "severity_hint": "medium",
+      "severity_hint_inventory": "engineering",
+      "root_cause": "Verified in code (query/quiz_resolve.py): more than one published quiz has an effective date inside the reference week window. Resolution is fail-closed on ambiguity.",
+      "is_not": "This is not a failure of the lookup itself: the quizzes and assignments reads succeeded, and refusing to guess is the correct behavior.",
+      "agent_message": "What was attempted: {operation} for {query}. What the evidence showed: {match_count} quizzes have a date between {window_start} and {window_end}, so Morrow cannot pick one without guessing (reference {correlation_id}). What this means: I am not choosing for you, because a wrong pick would report the wrong quiz. What happens next: tell me which quiz you meant: {candidates_public}.",
+      "auto_action": "Ask the educator to disambiguate using the listed candidates; re-run resolution only with an explicit choice (title plus effective date, or quiz id).",
+      "escalate_when": "if the educator cannot distinguish the candidates either (duplicate quiz titles with different due dates)",
+      "signature": {
+        "error_class": "QuizAmbiguous"
+      },
+      "signature_notes": "classification: \"QuizAmbiguous\"; fixed_behavior: \"never a silent pick; the agent-visible message lists every candidate with title, id, effective date and date source, and points\"; triggers: [\"two quizzes due the same week\", \"duplicate quiz titles across weeks\"]",
+      "placeholders": [
+        "operation",
+        "query",
+        "match_count",
+        "window_start",
+        "window_end",
+        "correlation_id",
+        "candidates_public"
+      ]
+    },
+    {
+      "id": "query-arguments-invalid",
+      "title": "Failed-students query arguments are not valid",
+      "surface": "query/chain.py",
+      "severity_hint": "low",
+      "severity_hint_inventory": "engineering",
+      "root_cause": "The failed-students query takes typed arguments (query/chain.py run_query): a quiz window of last_week or this_week, and at most one threshold (below_percent 0-100, below_points 0 or more, or letter_f). Any other value raises QueryArgumentsInvalid before any Canvas read.",
+      "is_not": "This is not a Canvas or session problem: the arguments passed to the query were not valid, so nothing was read.",
+      "agent_message": "What was attempted: {operation}. What the evidence showed: the question Morrow was asked to answer is not one it can run as asked (reference {correlation_id}). What this means: Morrow read nothing from Canvas and sorted no students. What happens next: I will check what you asked and run it again for last week's or this week's quiz, with at most one cutoff (a percent, a number of points, or a letter grade of F). If your request is unclear, I will ask you.",
+      "auto_action": "Re-run with valid typed arguments; ask the educator when their request is unclear.",
+      "escalate_when": "never; this is a usage message, not an incident",
+      "signature": {
+        "error_class": "QueryArgumentsInvalid"
+      },
+      "signature_notes": "classification: \"QueryArgumentsInvalid\"; fixed_behavior: \"no Canvas reads run on invalid arguments\"; triggers: [\"an unknown quiz window\", \"more than one threshold\", \"a threshold out of range\"]",
+      "placeholders": [
+        "operation",
+        "correlation_id"
+      ]
+    },
+    {
+      "id": "query-timezone-unknown",
+      "title": "The educator's time zone is not known",
+      "surface": "query/chain.py",
+      "severity_hint": "low",
+      "severity_hint_inventory": "engineering",
+      "root_cause": "\"Last week\" and \"this week\" are the educator's weeks (query/chain.py educator_zone): the time zone comes from the educator's timezone setting, then the course's time zone in Canvas, then the educator's Canvas profile. When none of them names a zone, the chain raises TimezoneUnknown before it resolves any quiz; it never guesses a zone.",
+      "is_not": "This is not a Canvas or session problem: Canvas answered, but nothing names the educator's time zone.",
+      "agent_message": "What was attempted: {operation}. What the evidence showed: I do not know your time zone. It is not in your settings, the course, or your Canvas profile (reference {correlation_id}). What this means: I cannot tell which days count as last week, so I read no grades. What happens next: tell me your time zone (for example, America/Denver). I will save it as your timezone setting and ask the question again.",
+      "auto_action": "Ask the educator for their time zone, save it with `bin/morrow settings set timezone <IANA name>`, and run the query again.",
+      "escalate_when": "never; this is a usage message, not an incident",
+      "signature": {
+        "error_class": "TimezoneUnknown"
+      },
+      "signature_notes": "classification: \"TimezoneUnknown\"; fixed_behavior: \"no quiz is resolved and no grades are read without a time zone\"; triggers: [\"no timezone setting, no course time zone, and no Canvas profile time zone\"]",
+      "placeholders": [
+        "operation",
+        "correlation_id"
+      ]
+    },
+    {
+      "id": "query-threshold-undefined",
+      "title": "\"Failed\" is undefined for this assignment (not_graded or no points)",
+      "surface": "query/thresholds.py",
+      "severity_hint": "medium",
+      "severity_hint_inventory": "engineering",
+      "root_cause": "Verified in code (query/thresholds.py): \"failed\" needs a fail threshold. not_graded assignments have no grade at all, and a null/zero points_possible makes a percent threshold uncomputable. The chain refuses to divide by zero or invent a threshold.",
+      "is_not": "This is not missing data: the assignment is configured in a way that makes \"failed\" meaningless.",
+      "agent_message": "What was attempted: {operation}. What the evidence showed: this assignment has no points or grading type that says what failing means (reference {correlation_id}). What this means: Morrow cannot tell who failed, so no students were sorted. What happens next: set a points value and a grading type on the assignment in Canvas, or give me a cutoff such as \"below 40 points\".",
+      "auto_action": "Ask the educator for an explicit threshold or to fix the assignment configuration; do not invent one.",
+      "escalate_when": "never; this is a configuration message, not an incident",
+      "signature": {
+        "error_class": "ThresholdUndefined"
+      },
+      "signature_notes": "classification: \"ThresholdUndefined\"; fixed_behavior: \"refuse rather than divide by zero or invent a threshold\"; triggers: [\"not_graded assignment\", \"points_possible null or 0\"]",
+      "placeholders": [
+        "operation",
+        "correlation_id"
+      ]
+    },
+    {
+      "id": "quiz-reference-unsupported",
+      "title": "Quiz reference the chain cannot resolve yet (named, yesterday's, or bare \"the quiz\")",
+      "surface": "query/quiz_resolve.py",
+      "severity_hint": "medium",
+      "root_cause": "Verified in code (query/quiz_resolve.py): the resolver only implements the \"last_week\" and \"this_week\" quiz windows. Any other quiz reference raises UnsupportedQuizRef instead of guessing a quiz. The typed query (query/chain.py) refuses other windows before calling the resolver, so this is reached only by a direct resolver caller.",
+      "is_not": "This is not a Canvas outage, not a session problem, and not an empty course: the quiz list was never consulted because the reference itself is not resolvable yet.",
+      "agent_message": "What was attempted: {operation}. What the evidence showed: Morrow can answer this question only for last week's quiz, or this week's quiz so far (reference {correlation_id}). What this means: no students were sorted and nothing was written. What happens next: tell me which quiz you mean (its title and due date). If it is last week's or this week's, I will run the question for that week.",
+      "auto_action": "Stop without reading submissions; ask the educator to name the quiz; never pick one silently.",
+      "escalate_when": "If the educator names the quiz and the chain still cannot resolve it, escalate: the resolver may need the named-quiz lane.",
+      "signature": {
+        "error_class": "UnsupportedQuizRef"
+      },
+      "signature_notes": "classification: \"UnsupportedQuizRef\"; fixed_behavior: \"raise instead of silently picking a quiz\"; triggers: [\"named quiz reference\", \"yesterday's quiz\", \"bare 'the quiz'\"]",
+      "placeholders": [
+        "operation",
+        "correlation_id"
+      ]
+    },
+    {
+      "id": "query-live-read-failed",
+      "title": "Failed-students read through the login helper failed (LiveReadError)",
+      "surface": "query/live_read.py",
+      "severity_hint": "medium",
+      "root_cause": "Verified in code (query/live_read.py, query/quiz_resolve.py, query/chain.py): every real API call in the failed-students chain runs as an in-page GET through the login helper's authenticated browser context. LiveReadError means one of those reads failed: the helper is down, its token file is unreadable or malformed, Chromium is not alive, the Canvas session is logged out or the principal check failed, a single read returned an HTTP error or non-JSON body, or a collection read was truncated. The chain is read-only; a failed read never writes.",
+      "is_not": "This is not a Canvas data problem and not a threshold problem: the chain never got far enough to classify any submissions, so an empty or partial class must never be reported.",
+      "agent_message": "What was attempted: {operation}. What the evidence showed: Morrow could not read what it needed from Canvas (reference {correlation_id}). What this means: no students were sorted and nothing was written. A class Morrow could not read is not an empty class, so I will not guess. What happens next: I will check the helper page and your sign-in, then try the question again.",
+      "auto_action": "Park the query; surface the read failure with the evidence; retry only after the helper and session are healthy.",
+      "escalate_when": "If the helper is healthy and the read still fails, or the principal check keeps failing after the educator re-signs in.",
+      "signature": {
+        "error_class": "LiveReadError"
+      },
+      "signature_notes": "classification: \"LiveReadError\"; fixed_behavior: \"fail closed, never report a partial class\"; triggers: [\"helper down\", \"token file unreadable\", \"Chromium not alive\", \"session logged out\", \"principal mismatch\", \"read HTTP error\", \"non-JSON body\", \"truncated collection\"]",
+      "placeholders": [
+        "operation",
+        "correlation_id"
+      ]
+    },
+    {
+      "id": "query-course-id-invalid",
+      "title": "Course is not a Canvas course number (InvalidCourseId)",
+      "surface": "query",
+      "severity_hint": "low",
+      "root_cause": "Verified mechanism: the failed-students chain, the executor, and students find put the course id into Canvas request paths and number student labels per course, so they accept only a plain Canvas course number. Anything else (a SIS form such as sis_course_id:BIO101, a path fragment, a query string, text, an empty value) is refused before any request is built.",
+      "is_not": "This is not a Canvas error and not a permissions problem: no request was sent.",
+      "agent_message": "What was attempted: I tried {operation}. What the evidence showed: the course I was given is not a Canvas course number, so I did not send any request. What this means: nothing was read and nothing in your course changed. What happens next: tell me the course by name, or by the number in its Canvas address (for example 12345 in /courses/12345), and I will try again.",
+      "auto_action": "Refuse before any read. Find the course by name (canvas_list_courses) and use the number in its Canvas address, or ask the educator which course they mean.",
+      "escalate_when": "Never: the course is named by its number and the step runs again.",
+      "signature": {
+        "error_class": "InvalidCourseId"
+      },
+      "signature_notes": "exception: \"InvalidCourseId\" raised before any read by query/chain.py, dispatch/executor.py _require_numbered_course, and learners/find.py.",
+      "placeholders": [
+        "operation"
+      ]
+    },
+    {
+      "id": "setup-tenant-not-configured",
+      "title": "Canvas tenant not configured yet (first-run onboarding state)",
+      "surface": "setup",
+      "severity_hint": "low",
+      "root_cause": "Verified 2026-09-22: with no CANVAS_BASE and no browser lane state, ChromiumSession.load raises SessionMissing('chromium backend needs a Canvas base URL: ...'). This is the normal state of a fresh install before the educator connects Canvas, not a product defect.",
+      "is_not": "This is not session death, not a broken install, and not a Canvas outage. Nothing is misconfigured; the connection simply has not been set up yet.",
+      "agent_message": "What was attempted: I tried {operation}, but Morrow is not connected to your Canvas account yet. What the evidence showed: Morrow does not have your school's Canvas address yet (reference {correlation_id}). What this means: this is the normal first step and nothing is broken. What happens next: connect Canvas by telling me your school's Canvas address (it looks like canvas.school.example.edu, except with your real school name where the word school is; easiest is to copy the address from your browser address bar while you are on your school Canvas site), then sign in on the helper page yourself. Once you are signed in, I will check that it is really you and try this again.",
+      "auto_action": "Ask the educator for their Canvas base URL (only if it cannot be determined safely) and confirm it with them. Write CANVAS_BASE (and CANVAS_BASE_CUSTOM_DOMAIN_CONFIRMED when the host does not end in .instructure.com and the educator confirmed it) to the tree's helper/env, then run bash install.sh, which probes the address and then starts the helper. If the probe refuses the address, tell the educator what it said and ask again. Then guide them to sign in through the helper page themselves, verify the principal, and retry the operation.",
+      "escalate_when": "Escalate if the educator provided a URL and the tenant probe still fails after the placeholder and reachability checks, since that points at a real connectivity problem rather than missing setup.",
+      "signature": {
+        "error_class": "SessionMissing",
+        "error_text": {
+          "contains": "needs a Canvas base URL"
+        }
+      },
+      "signature_notes": "evidence: 2026-09-22 isolated first-run (no CANVAS_BASE, fresh MORROW_HOME): executor 'catalog users_self' raised SessionMissing; evidence map carried error_class=SessionMissing, provider=canvas, error_text='chromium backend needs a Canvas base URL: pass base_url, set CANVAS_BASE, or onboard the browser lane state (~/.morrow/browser_lane.json)'. Before this entry the case fell through to the unknown fallback with a parking message.",
+      "severity_hint_inventory": "setup",
+      "placeholders": [
+        "operation",
+        "correlation_id"
+      ]
+    },
+    {
+      "id": "new-quiz-put-refused",
+      "title": "New Quiz write refused: PUT is never used on New Quiz paths",
+      "surface": "new-quizzes",
+      "severity_hint": "high",
+      "root_cause": "Guard rule, verified in code: guard_new_quiz_request in dispatch/executor.py refuses PUT on /api/quiz/v1 paths and on New Quiz tool names; the refusal happens before any session or network use.",
+      "is_not": "This is not a provider 405 and not a session problem. Retrying the same PUT will refuse the same way.",
+      "agent_message": "What was attempted: {operation}. What the evidence showed: Morrow's New Quizzes safeguard stopped the change before it reached Canvas, because it was sent in a form that can wipe parts of a New Quiz (reference {correlation_id}). What this means: nothing was sent and nothing changed. What happens next: I will prepare the same change in the safe form; in plan mode you approve it before it is sent.",
+      "auto_action": "Resend the identical change as PATCH; never retry PUT on a New Quiz path.",
+      "escalate_when": "Surface whenever the PATCH retry is refused or the write was not the approved one.",
+      "signature": {
+        "error_class": "NewQuizRefused",
+        "error_text": {
+          "contains": "PUT is never used"
+        }
+      },
+      "signature_notes": "evidence: \"dispatch/executor.py guard_new_quiz_request: PUT is never used on New Quiz paths (%s); use PATCH\"; gate: \"NewQuizRefused\"",
+      "severity_hint_inventory": "engineering",
+      "placeholders": [
+        "operation",
+        "correlation_id"
+      ]
+    },
+    {
+      "id": "new-quiz-delete-via-assignment-refused",
+      "title": "New Quiz delete refused: never through the assignment endpoint",
+      "surface": "new-quizzes",
+      "severity_hint": "high",
+      "root_cause": "Guard rule, verified in code: guard_new_quiz_request refuses deletes through /api/v1 assignments paths; new_quiz_delete_request builds the quiz-API route.",
+      "is_not": "This is not a provider refusal and not something an approval can override. The assignment endpoint is never the right delete path for a New Quiz.",
+      "agent_message": "What was attempted: {operation}. What the evidence showed: Morrow's New Quizzes safeguard stopped it, because deleting a New Quiz through its assignment leaves the quiz itself behind where no one can reach it (reference {correlation_id}). What this means: the quiz was not deleted and nothing changed. What happens next: I will delete the quiz the supported way instead, and because it deletes something, I will ask for your yes first.",
+      "auto_action": "Route the delete through the quiz API (DELETE /api/quiz/v1/courses/{course_id}/quizzes/{assignment_id}); never retry the assignment endpoint.",
+      "escalate_when": "Surface whenever a New Quiz delete is requested, with the irreversible-delete disclosure.",
+      "signature": {
+        "error_class": "NewQuizRefused",
+        "error_text": {
+          "contains": "orphans the quiz backend object"
+        }
+      },
+      "signature_notes": "evidence: \"dispatch/executor.py guard_new_quiz_request and new_quiz_delete_request\"; gate: \"NewQuizRefused\"",
+      "severity_hint_inventory": "engineering",
+      "placeholders": [
+        "operation",
+        "correlation_id"
+      ]
+    },
+    {
+      "id": "new-quiz-stimulus-write-refused",
+      "title": "New Quiz stimulus write refused: stimulus is UI-only",
+      "surface": "new-quizzes",
+      "severity_hint": "medium",
+      "root_cause": "Guard rule, verified in code: new_quiz_item_request in dispatch/executor.py refuses stimulus create/update targets; the New Quizzes contract doc records the provider 422.",
+      "is_not": "This is not session death and not a transient 422. Re-signing in does not fix it.",
+      "agent_message": "What was attempted: {operation}. What the evidence showed: Morrow's New Quizzes safeguard stopped it, because Canvas lets a stimulus be created or changed only in the quiz builder, not by a tool like Morrow (reference {correlation_id}). What this means: nothing was sent, and no approval can change that. What happens next: to change the stimulus, open the quiz in the Canvas quiz builder. I can change the other questions for you.",
+      "auto_action": "Do not retry the stimulus API write; offer the UI path or a non-stimulus alternative.",
+      "escalate_when": "Surface whenever stimulus content is requested to change, with the UI-only limit stated plainly.",
+      "signature": {
+        "error_class": "NewQuizRefused",
+        "error_text": {
+          "contains": "stimulus"
+        }
+      },
+      "signature_notes": "evidence: \"dispatch/executor.py new_quiz_item_request stimulus refusal; knowledge/new-quizzes-contract.md\"; gate: \"NewQuizRefused\"",
+      "severity_hint_inventory": "engineering",
+      "placeholders": [
+        "operation",
+        "correlation_id"
+      ]
+    },
+    {
+      "id": "new-quiz-settings-stale-refused",
+      "title": "New Quiz settings write refused: saved settings block stale or unreadable",
+      "surface": "new-quizzes",
+      "severity_hint": "high",
+      "root_cause": "Guard rule, verified in code: new_quiz_settings_request in dispatch/executor.py refuses when the saved block is missing or unreadable; plan_new_quiz_settings performs the read-then-merge.",
+      "is_not": "This is not a provider error. The settings on the quiz are untouched.",
+      "agent_message": "What was attempted: {operation}. What the evidence showed: Morrow's New Quizzes safeguard stopped the settings change, because Morrow did not have a fresh copy of the quiz's current settings, and sending only part of them can wipe the rest (reference {correlation_id}). What this means: your quiz settings are unchanged. What happens next: I will read the current settings first, add your change to them, and show you the whole set before it is sent.",
+      "auto_action": "Read the current block, merge locally with plan_new_quiz_settings, send the complete block; never send a blind partial settings PATCH.",
+      "escalate_when": "Surface whenever a settings write is requested, with the merge plan stated before sending.",
+      "signature": {
+        "error_class": "NewQuizRefused",
+        "error_text": {
+          "contains": "saved quiz_settings block"
+        }
+      },
+      "signature_notes": "evidence: \"dispatch/executor.py new_quiz_settings_request\"; gate: \"NewQuizRefused\"",
+      "severity_hint_inventory": "engineering",
+      "placeholders": [
+        "operation",
+        "correlation_id"
+      ]
+    },
+    {
+      "id": "new-quiz-interaction-rename-refused",
+      "title": "New Quiz item update refused: interaction-id rename would orphan ghost stubs",
+      "surface": "new-quizzes",
+      "severity_hint": "high",
+      "root_cause": "Guard rule, verified in code: check_interaction_ids_preserved in dispatch/executor.py refuses added/removed interaction ids; the ghost-stub incident is recorded in knowledge/new-quizzes-contract.md.",
+      "is_not": "This is not a provider 400. The item on the quiz is untouched.",
+      "agent_message": "What was attempted: {operation}. What the evidence showed: Morrow's New Quizzes safeguard stopped an edit that would have left blank extra answer choices in the question (reference {correlation_id}). What this means: nothing was sent, and the question is unchanged. What happens next: I will not edit it in place. The safe way is to remove the question and add the corrected one, as two changes you review separately.",
+      "auto_action": "Do not retry the in-place PATCH; use the delete-plus-re-add flow with id preservation verified by check_interaction_ids_preserved.",
+      "escalate_when": "Surface whenever an item edit regenerates interaction ids, with the ghost-stub history stated.",
+      "signature": {
+        "error_class": "NewQuizRefused",
+        "error_text": {
+          "contains": "interaction-id rename"
+        }
+      },
+      "signature_notes": "evidence: \"dispatch/executor.py check_interaction_ids_preserved\"; gate: \"NewQuizRefused\"",
+      "severity_hint_inventory": "engineering",
+      "placeholders": [
+        "operation",
+        "correlation_id"
+      ]
+    },
+    {
+      "id": "new-quiz-protected-quiz-refused",
+      "title": "New Quiz write refused: quiz is permanently protected from automation",
+      "surface": "new-quizzes",
+      "severity_hint": "high",
+      "root_cause": "Guard rule, verified in code: PROTECTED_NEW_QUIZ_IDS in dispatch/executor.py; guard_new_quiz_request refuses any write touching them.",
+      "is_not": "This is not a permissions problem on the session. No approval or re-sign-in can admit this write.",
+      "agent_message": "What was attempted: {operation}. What the evidence showed: this New Quiz is one Morrow never changes, because of a past problem with it (reference {correlation_id}). What this means: nothing was sent, and no approval can change that. What happens next: if the quiz needs this change, make it yourself in Canvas.",
+      "auto_action": "Do not retry; route the educator to the Canvas UI for this quiz.",
+      "escalate_when": "Surface whenever this quiz is the target of a write, with the standing protection stated plainly.",
+      "signature": {
+        "error_class": "NewQuizRefused",
+        "error_text": {
+          "contains": "never touched"
+        }
+      },
+      "signature_notes": "evidence: \"dispatch/executor.py PROTECTED_NEW_QUIZ_IDS\"; gate: \"NewQuizRefused\"",
+      "severity_hint_inventory": "engineering",
+      "placeholders": [
+        "operation",
+        "correlation_id"
+      ]
+    },
+    {
+      "id": "new-quiz-guard-refused",
+      "title": "New Quiz safety guard refused a write",
+      "surface": "new-quizzes",
+      "severity_hint": "medium",
+      "root_cause": "A New Quiz safety guard fired in dispatch/executor.py before any provider call. The engineering detail carries the exact rule that fired.",
+      "is_not": "This is not a provider error and not a session problem. Nothing reached Canvas.",
+      "agent_message": "What was attempted: {operation}. What the evidence showed: Morrow's New Quizzes safeguard stopped this change before it reached Canvas (reference {correlation_id}). What this means: nothing was sent and nothing changed. What happens next: I will tell you which rule stopped it and suggest a safe way to make the change you asked for.",
+      "auto_action": "Surface the exact guard rule from the engineering detail; propose the guarded path.",
+      "escalate_when": "Surface whenever the guard rule is not one of the specific cataloged New Quiz rules.",
+      "signature": {
+        "error_class": "NewQuizRefused"
+      },
+      "signature_notes": "evidence: \"dispatch/executor.py NewQuizRefused family\"; gate: \"NewQuizRefused\"; fallback for guard rules without a specific catalog mode",
+      "severity_hint_inventory": "engineering"
+    },
+    {
+      "id": "unknown-nothing-sent",
+      "title": "Unrecognized failure before any change was sent (structured fallback, nothing sent)",
+      "surface": "unknown",
+      "severity_hint": "medium",
+      "root_cause": "Contract: a failure no other mode names, raised before Morrow claimed a write. dispatch/executor.py main marks it nothing_sent when the run took no write claim (claim_op_id), and no change reaches Canvas before that claim; plan-write never claims one. reauth/state_machine.py approve marks its refusals the same way.",
+      "is_not": "This is not a license to guess the cause, and not an uncertain change: nothing was sent, so nothing in Canvas changed.",
+      "agent_message": "What was attempted: {operation}{where}. What the evidence showed: it failed in a way Morrow does not recognize, before Morrow sent any change to Canvas: {known_evidence} (reference {correlation_id}). What this means: Morrow did not send any change, so nothing changed in Canvas. What happens next: trying again is safe, and I can do that if you want. If this keeps happening, you can email info@morrowproject.org with the reference above, the Morrow Bridge for Muse version, and what you asked for. Leave student information out of the email.",
+      "auto_action": "Show the educator the reference and the known facts, and give them the support address (SKILL.md, Getting help). Nothing was sent, so running the command again once is safe; give the operator the technical detail from the error payload.",
+      "escalate_when": "Surface to the educator with the reference and the support address when it happens again.",
+      "signature": {
+        "nothing_sent": {
+          "truthy": true
+        }
+      },
+      "signature_notes": "evidence: final sweep 2026-09-23: a plan-write refusal and a malformed approve-write op id reached the unknown fallback, which says the task might have made a change. Kept last in the catalog: any mode that names the failure wins over this one.",
+      "severity_hint_inventory": "engineering",
+      "placeholders": [
+        "operation",
+        "where",
+        "known_evidence",
+        "correlation_id"
+      ]
+    }
+  ],
+  "generated": "2026-09-22",
+  "version": 2,
+  "note": "Merged failure-mode catalog for the Morrow error translation layer. The 51-mode inventory at audits/error-translation-2026-09-22/catalog.json is canonical; one seeded mode with no inventory equivalent is kept (ib-provider-unserved). Modes for lanes that do not ship in v1 (Moodle, the raw HTTPS lane's access token, the form and browser-task lanes) were retired on 2026-09-23. Signatures are machine-checkable predicates over the evidence map produced by translator._coerce_evidence; the inventory's full human-readable evidence lives in signature_notes. No em dashes anywhere in this file, by standing rule."
+}

@@ -1,0 +1,4 @@
+{
+  "schema": "morrow.readback-volatile-params.v1",
+  "params": ["verifier", "signature", "expires", "expiry", "token", "access_token", "policy", "key-pair-id", "x-amz-algorithm", "x-amz-credential", "x-amz-date", "x-amz-expires", "x-amz-security-token", "x-amz-signedheaders", "x-amz-signature", "sf_download_token", "download_token", "auth_token"]
+}

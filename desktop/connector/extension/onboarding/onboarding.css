@@ -1,0 +1,51 @@
+html { min-width: 320px; }
+body { min-width: 320px; }
+main { margin: 0 auto; padding: var(--space-6); }
+.setup-header { margin-bottom: var(--space-5); }
+.brand-wordmark { margin-bottom: var(--space-5); }
+h1, h2, p { overflow-wrap: anywhere; }
+h1 { margin: var(--space-2) 0 var(--space-3); color: var(--text); font: var(--text-display); }
+h2 { margin: 0; color: var(--text); font: var(--text-heading); }
+p { margin: 0; color: var(--text-secondary); font: var(--text-ui); }
+.data-disclosure { margin-top: var(--space-5); padding: 0 var(--space-4); border: 1px solid var(--border); border-radius: var(--radius-card); background: var(--surface-sunken); }
+.data-disclosure > summary { display: flex; align-items: center; padding: 0; }
+.data-disclosure > summary h2 { display: inline; }
+.data-disclosure p { margin: 0 0 var(--space-4); }
+.data-disclosure a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; }
+#consent-detail { margin-top: var(--space-2); }
+#consent-action { width: auto; margin-top: var(--space-3); }
+.mode-switch { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-2); margin: var(--space-6) 0 var(--space-4); padding: var(--space-1); border: 1px solid var(--border); border-radius: var(--radius-card); background: var(--surface-sunken); }
+.mode-button { min-height: 44px; margin: 0; padding: var(--space-2) var(--space-3); border-color: transparent; background: transparent; color: var(--text-secondary); }
+.mode-button:hover { background: color-mix(in srgb, var(--action) 7%, var(--raised)); color: var(--action); }
+.mode-button[aria-pressed="true"] { background: var(--surface); box-shadow: 0 1px 2px rgb(23 33 60 / .12); color: var(--text); }
+.readiness, .guide-panel, .quick-panel, .keep-control { padding: var(--space-4); border: 1px solid var(--border); border-radius: var(--radius-card); background: var(--surface); box-shadow: var(--shadow); }
+.section-heading { display: flex; align-items: center; gap: var(--space-2); }
+.status-dot { display: block; width: 10px; height: 10px; flex: 0 0 10px; border-radius: var(--radius-pill); background: var(--text-subtle); }
+.status-dot.waiting { background: var(--highlight); }
+.status-dot.ready { background: var(--success); }
+#readiness-detail { margin-top: var(--space-2); }
+.checklist { display: grid; gap: var(--space-2); margin: var(--space-4) 0 0; padding: 0; list-style: none; }
+.checklist li { display: flex; align-items: center; gap: var(--space-3); min-height: 44px; padding: var(--space-2) var(--space-3); border: 1px solid var(--border); border-radius: var(--radius-card); background: var(--surface); color: var(--text-secondary); font: var(--text-caption); }
+.checklist li::before { content: ""; display: grid; width: 20px; height: 20px; flex: 0 0 auto; place-items: center; border: 1px solid var(--control-border); border-radius: var(--radius-pill); color: var(--surface); font: var(--text-ui); font-weight: 700; line-height: 1; }
+.checklist li[data-done="true"] { color: var(--text); }
+.checklist li[data-done="true"]::before { border-color: var(--success); background: var(--success); content: "\2713"; }
+.guide-panel, .quick-panel { margin-top: var(--space-4); }
+.guide-panel p { margin-top: var(--space-2); }
+.guide-panel button, .quick-panel button { margin-top: var(--space-4); }
+.setup-steps { display: grid; gap: var(--space-4); margin: var(--space-4) 0 0; padding: 0; list-style: none; counter-reset: setup-step; }
+.setup-steps li { position: relative; padding-left: var(--space-6); counter-increment: setup-step; }
+.setup-steps li::before { position: absolute; top: 0; left: 0; display: grid; width: 24px; height: 24px; place-items: center; border-radius: var(--radius-pill); background: var(--surface-sunken); color: var(--text-secondary); content: counter(setup-step); font: var(--text-ui); font-weight: 700; line-height: 1; }
+.setup-steps strong { display: block; color: var(--text); font: var(--text-ui); font-weight: 700; }
+.setup-steps p { margin-top: var(--space-1); }
+.keep-control { margin-top: var(--space-4); background: var(--surface-sunken); box-shadow: none; }
+.keep-control p { margin-top: var(--space-2); }
+#error { margin: var(--space-4) 0; padding: var(--space-3); border: 1px solid var(--danger); border-radius: var(--radius-card); background: color-mix(in srgb, var(--danger) 6%, var(--surface)); color: var(--danger); font: var(--text-caption); overflow-wrap: anywhere; }
+@media (min-width: 900px) { .readiness, .guide-panel, .quick-panel, .keep-control { padding: var(--space-5); } }
+@media (max-width: 700px) { #consent-action { width: 100%; } }
+@media (max-width: 359px) { main { padding: var(--space-4); } .data-disclosure { padding: 0 var(--space-3); } .mode-switch { gap: var(--space-1); padding: var(--space-1); } .mode-button { padding-left: var(--space-2); padding-right: var(--space-2); } .readiness, .guide-panel, .quick-panel, .keep-control { padding: var(--space-4); border-radius: var(--radius-card); } }
+/* Once every setup check is done, the page shows the status card and "Manage courses": the stage
+   switch, the overview and the checklist are setup detail a finished account no longer needs. */
+#setup-content:has(#status-dot.ready) .mode-switch,
+#setup-content:has(#status-dot.ready) .quick-panel,
+#setup-content:has(#status-dot.ready) .keep-control,
+#setup-content:has(#status-dot.ready) .checklist { display: none; }

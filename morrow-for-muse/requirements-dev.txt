@@ -1,0 +1,54 @@
+# Dev-only dependencies for Morrow Bridge for Muse (exact pins, hash-locked 2026-09-21).
+#
+# This lock file is development-only and is never shipped. Requests is a
+# runtime dependency for the Moodle lane and is also pinned in
+# requirements-optional.txt.
+#
+#   requests: the Moodle lane (moodle/session.py, moodle/login.py,
+#     moodle/probe.py, moodle/reauth.py). Pinned 2.34.2 (latest on PyPI
+#     2026-09-24); the runtime copy is in requirements-optional.txt.
+#   opencv-python-headless and numpy were removed with the unshipped QR
+#   OAuth proof. Nothing else in this tree imported them.
+#
+# Hash-locked (W4-P2-24/W4-P2-25): --require-hashes means pip verifies
+# every downloaded artifact against one of the hashes below before
+# installing. The FULL transitive closure is pinned, because with
+# --require-hashes pip refuses to install ANY package that lacks a
+# listed hash, including transitive dependencies:
+#   - requests==2.34.2 requires charset-normalizer, idna, urllib3, certifi
+#   - charset-normalizer, idna, urllib3, certifi have no runtime deps
+#     (idna/urllib3 extras are not used).
+#
+# Coverage (2026-09-21): wheels for CPython 3.11 and 3.12 on manylinux
+# x86_64 (the reference dev VM), CPython 3.14 on Apple Silicon, plus
+# sdists for the pure-Python packages (requests, idna, urllib3, certifi)
+# and charset-normalizer as the fallback.
+# Regenerating hashes when a pin is raised: download the new
+# version's artifacts into the scratch lock dir and re-run
+# gen-dev-lock.py, e.g.
+#   pip download --no-deps -d <lockdir> "requests==X.Y.Z"
+#   pip download --no-deps --no-binary :all: -d <lockdir> "requests==X.Y.Z"
+# (repeat for each package in the closure; for binary wheels add
+# --platform/--python-version/--abi as needed). Then re-run the
+# offline-install proof below.
+#
+# Offline-install proof (2026-09-21): a fresh venv installed with
+# --no-index --find-links on the local artifact dir, WITH dependencies
+# (not --no-deps), so the transitive closure is exercised.
+--require-hashes
+requests==2.34.2 \
+    --hash=sha256:2a0d60c172f83ac6ab31e4554906c0f3b3588d37b5cb939b1c061f4907e278e0 \
+    --hash=sha256:f288924cae4e29463698d6d60bc6a4da69c89185ad1e0bcc4104f584e960b9ed
+charset-normalizer==3.5.2 \
+    --hash=sha256:211d5a3eb6af8f513b8d4ca19a8c1b7accab1b5f0d3175f9826b03c1a920dc1f \
+    --hash=sha256:3d31298449090ab8d47b7b1b2a555ff73cac7ed438a08b7ac160980c7ebed649 \
+    --hash=sha256:39de2a259fc954455c57274dc94c79d5842774e1247a016aff30bc0efed0f4ef
+idna==3.20 \
+    --hash=sha256:ab7ae7122974553370f0bdb919e1a960b2cd1bc1ef0276416d896db81c14582c \
+    --hash=sha256:a7db850025b95ded1eae8a46181a1a6c56c92c96f0e2b005d9ff8dc0210cab44
+urllib3==2.8.0 \
+    --hash=sha256:0cf3cae568d36aa9576b28dfb35f11328f1cb974ca7647d9475ebb86c75ac6e3 \
+    --hash=sha256:63bf2ead4c879426ebf22ef2a781eeb4aa3b4ae798a0435506f8687fd5bb9b63
+certifi==2026.7.22 \
+    --hash=sha256:62f22742b58a1a33014a2b6b706588a8d7e2a88ae7bd1a6ebe8c992928483775 \
+    --hash=sha256:741e2c3b351ddf169a738da9f2c048608ff7f2c5cc02f1ebc6b118bb090d5d55

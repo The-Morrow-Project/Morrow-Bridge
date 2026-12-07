@@ -1,0 +1,21 @@
+{
+  "id": "9001",
+  "entry_type": "Item",
+  "entry": {
+    "id": "9001",
+    "title": "Cell transport check",
+    "item_body": "<p>Which process moves oxygen across a membrane?</p><p><img src=\"https://inst-fs-iad-prod.inscloudgate.net/files/abc123?token=live-read-token-A&amp;verifier=AAA&amp;expires=1\" alt=\"Membrane diagram\"></p>",
+    "interaction_type_slug": "choice",
+    "interaction_data": {
+      "choices": [
+        { "id": "c1", "item_body": "Diffusion" },
+        { "id": "c2", "item_body": "Osmosis" }
+      ]
+    },
+    "properties": {},
+    "scoring_data": { "value": "c1" },
+    "scoring_algorithm": "Equivalence",
+    "feedback": {},
+    "answer_feedback": {}
+  }
+}

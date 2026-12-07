@@ -1,0 +1,292 @@
+{
+ "admitted_on_proof": {
+  "canvas_create_new_quiz": "2026-09-22 lane-7 battery: disposable quiz create through the integrated product path (build_request + page-context POST) with readback title match and full cleanup, terminal GET 404; admitted on ALL tenants per the parity law"
+ },
+ "deletes_by_replacing": {
+  "note": "Live-proven writes that delete without the DELETE method: the request replaces a list, and Canvas deletes every item not on it. While the educator's confirm_destructive_writes setting is on, an edit-mode write here asks first, like a DELETE (dispatch/admission.py _is_destructive). A route rule applies to every request on the route; a body_fields rule applies when the query or body sends that field.",
+  "routes": [
+   {
+    "method": "PUT",
+    "path": "/api/v1/courses/{course_id}/blackout_dates",
+    "deletes": "C-58: a blackout date not on the list"
+   },
+   {
+    "method": "POST",
+    "path": "/api/v1/courses/{course_id}/calendar_events/timetable_events",
+    "deletes": "C-74: a timetable event not on the list"
+   },
+   {
+    "method": "PUT",
+    "path": "/api/v1/courses/{course_id}/modules/{context_module_id}/assignment_overrides",
+    "deletes": "C-284: a module date override not on the list"
+   }
+  ],
+  "body_fields": [
+   {
+    "method": "PUT",
+    "path": "/api/v1/courses/{course_id}/assignments/{id}",
+    "field": "assignment_overrides",
+    "deletes": "C-43: an assignment override not on the assignment_overrides list"
+   }
+  ]
+ },
+ "evidence_holds": {
+  "note": "Operations that are not yet live-proven through Morrow Bridge for Muse. Refused on EVERY tenant until a disposable, isolated, fully cleaned-up live battery proves the complete path. When one is proven it is admitted on ALL tenants. There are no tenant allowlists: no tenant is ever gated, restricted, or treated differently from any other.",
+  "reasons": {
+   "canvas_create_new_discussion_topic_courses": "discussion create (C-139) proven only through the retired form lane (2026-09-20), never on the Chromium lane; held until a Chromium-lane battery proves it",
+   "canvas_delete_conclude_course": "destructive whole-course operation, never live-proven through the admission gate; held until a disposable live battery proves the complete path",
+   "canvas_delete_topic_courses": "discussion delete (C-141) proven only through the retired form lane (2026-09-20), never on the Chromium lane; held until a Chromium-lane battery proves it",
+   "canvas_item_bank_attach_bank_entry_to_quiz": "Item Bank credential path rewritten 2026-09-21 (provision/launch_driver.py exists and is integrated into dispatch/executor.py); no live battery has proven the path",
+   "canvas_item_bank_attach_bank_to_quiz": "Item Bank credential path rewritten 2026-09-21 (provision/launch_driver.py exists and is integrated into dispatch/executor.py); no live battery has proven the path",
+   "canvas_item_bank_delete_quiz_bank_entry": "Item Bank credential path rewritten 2026-09-21 (provision/launch_driver.py exists and is integrated into dispatch/executor.py); no live battery has proven the path",
+   "canvas_item_bank_list_quiz_draws": "Item Bank credential path rewritten 2026-09-21 (provision/launch_driver.py exists and is integrated into dispatch/executor.py); no live battery has proven the path",
+   "canvas_update_learning_object_s_date_information_discussion_topics": "discussion date change (C-238): SCOPE.md withholds every discussion write from v1 until discussion create, update, and delete are proven on the Chromium lane",
+   "canvas_update_topic_courses": "discussion update (C-167) proven only through the retired form lane (2026-09-20), never on the Chromium lane; held until a Chromium-lane battery proves it"
+  },
+  "tool_names": [
+   "canvas_create_new_discussion_topic_courses",
+   "canvas_delete_conclude_course",
+   "canvas_delete_topic_courses",
+   "canvas_item_bank_attach_bank_entry_to_quiz",
+   "canvas_item_bank_attach_bank_to_quiz",
+   "canvas_item_bank_delete_quiz_bank_entry",
+   "canvas_item_bank_list_quiz_draws",
+   "canvas_update_learning_object_s_date_information_discussion_topics",
+   "canvas_update_topic_courses"
+  ],
+  "request_fields": {
+   "note": "Changes the website and the consent page call not in this version, sent as a field on a live-proven route. Refused on every tenant and every lane, before approval, with no override (dispatch/admission.py check_evidence_holds). A rule applies to a request on its method and path template whose query, body, or URL query sends the field: 'true' when it is set to anything Canvas does not read as false, 'present' when it is sent at all, 'contains' when its value holds the given word. Publishing a New Quiz through its assignment or module item is refused after a read of the target (dispatch/executor.py _refuse_new_quiz_publish). When one of these is live-proven, lift its rule and the website line together.",
+   "rules": [
+    {
+     "method": "POST",
+     "path": "/api/v1/courses/{course_id}/pages",
+     "field": "front_page",
+     "when": "true",
+     "why": "makes the page the course home page, which is not in this version (the front page route C-333 failed live)"
+    },
+    {
+     "method": "PUT",
+     "path": "/api/v1/courses/{course_id}/pages/{url_or_id}",
+     "field": "front_page",
+     "when": "true",
+     "why": "makes the page the course home page, which is not in this version (the front page route C-333 failed live)"
+    },
+    {
+     "method": "PUT",
+     "path": "/api/v1/courses/{id}",
+     "field": "default_view",
+     "when": "present",
+     "why": "chooses the course home page, which is not in this version"
+    },
+    {
+     "method": "PUT",
+     "path": "/api/v1/courses/{id}",
+     "field": "event",
+     "when": "present",
+     "why": "deletes, concludes, publishes, or unpublishes the whole course, which is not in this version (course delete and conclude, C-108, are on hold, and only a course rename was tested)"
+    },
+    {
+     "method": "PUT",
+     "path": "/api/v1/courses/{id}",
+     "field": "offer",
+     "when": "true",
+     "why": "publishes the whole course to its students, which was never tested"
+    },
+    {
+     "method": "POST",
+     "path": "/api/quiz/v1/courses/{course_id}/quizzes",
+     "field": "published",
+     "when": "true",
+     "why": "publishes a New Quiz, which was never tested"
+    },
+    {
+     "method": "PATCH",
+     "path": "/api/quiz/v1/courses/{course_id}/quizzes/{assignment_id}",
+     "field": "published",
+     "when": "true",
+     "why": "publishes a New Quiz, which was never tested"
+    },
+    {
+     "method": "POST",
+     "path": "/api/v1/courses/{course_id}/assignments",
+     "field": "submission_types",
+     "when": "contains",
+     "value": "discussion_topic",
+     "why": "makes a graded discussion, and discussions are not in this version"
+    },
+    {
+     "method": "PUT",
+     "path": "/api/v1/courses/{course_id}/assignments/{id}",
+     "field": "submission_types",
+     "when": "contains",
+     "value": "discussion_topic",
+     "why": "makes a graded discussion, and discussions are not in this version"
+    },
+    {
+     "method": "POST",
+     "path": "/api/v1/courses/{course_id}/quizzes/{quiz_id}/groups",
+     "field": "assessment_question_bank_id",
+     "when": "present",
+     "why": "draws the group's questions from a classic question bank, and classic question banks are not in this version"
+    },
+    {
+     "method": "PUT",
+     "path": "/api/v1/courses/{course_id}/quizzes/{quiz_id}/groups/{id}",
+     "field": "assessment_question_bank_id",
+     "when": "present",
+     "why": "draws the group's questions from a classic question bank, and classic question banks are not in this version"
+    }
+   ]
+  }
+ },
+ "learner_data": {
+  "note": "Operations touching learner PII. They are admitted only on a lane with a projection point and the encrypted learner vault (the Chromium lane with the optional 'cryptography' package), where every receipt is de-identified before the agent or the journal sees it; everywhere else they are refused (LearnerDataGated). users/self is the educator's own profile and is not learner data. Substrings were extended in the wave-3 hardening to cover every learner-bearing path the lane-8 gap scan found (students, search_users, recent_students, bulk_user_tags, gradeable_students, moderated_students, provisional_grades, custom_gradebook_columns, rubric_assessments, peer_reviews, bulk_user_progress, outcome_results, anonymous submissions, collaborations, conferences, audits, what-if grades, test-student reads, content-share users, submission summaries).",
+  "url_exceptions": [
+   "/users/self"
+  ],
+  "url_segment_suffixes": [
+   "_users",
+   "_students",
+   "_submissions",
+   "_collaborators",
+   "_participants",
+   "_memberships",
+   "_enrollments",
+   "_grades",
+   "_overrides"
+  ],
+  "url_segments": [
+   "users",
+   "students",
+   "enrollments",
+   "submission",
+   "submissions",
+   "anonymous_submissions",
+   "quiz_submissions",
+   "gradebook_history",
+   "custom_gradebook_columns",
+   "grades",
+   "analytics",
+   "activity_stream",
+   "potential_collaborators",
+   "collaborators",
+   "collaborations",
+   "conferences",
+   "conversations",
+   "memberships",
+   "entries",
+   "entry_list",
+   "replies",
+   "view",
+   "participants",
+   "page_views",
+   "observees",
+   "observers",
+   "rubric_assessments",
+   "peer_reviews",
+   "outcome_results",
+   "outcome_rollups",
+   "provisional_grades",
+   "overrides",
+   "assignment_overrides",
+   "effective_due_dates",
+   "date_details",
+   "smartsearch",
+   "outcome_alignments",
+   "revisions",
+   "audit",
+   "audit_events",
+   "communication_channels",
+   "logins",
+   "avatars"
+  ],
+  "url_segments_note": "Structural rule: a URL path segment (placeholders such as {id} ignored) equal to an entry in url_segments, or ending with an entry in url_segment_suffixes, names a resource whose response carries people: user objects, student ids, or per-student data. It catches endpoints no substring anticipated (potential_collaborators, activity_stream, effective_due_dates, assignment overrides, date_details override lists, page revisions). url_substrings stay as a second net. Course content (pages, quizzes, assignments, modules) is deliberately not matched: projecting it would rewrite names inside content an educator may save back.",
+  "url_substrings": [
+   "/users",
+   "/enrollments",
+   "/submissions",
+   "/submission",
+   "/anonymous_submissions",
+   "/gradebook",
+   "/grades",
+   "/analytics",
+   "/ai_conversations",
+   "/ai_experiences",
+   "/students",
+   "/recent_students",
+   "/gradeable_students",
+   "/moderated_students",
+   "/student_view_student",
+   "/search_users",
+   "/bulk_user_tags",
+   "/bulk_user_progress",
+   "/provisional_grades",
+   "/custom_gradebook",
+   "/rubric_assessments",
+   "/peer_reviews",
+   "/outcome_results",
+   "/collaborations",
+   "/conferences",
+   "/content_share_users",
+   "/what_if_grades",
+   "/audit"
+  ]
+ },
+ "never_dispatch": {
+  "note": "These operations are never dispatchable through the installed product, for any caller, even with educator approval. They are the standing exclusions (proof directive 2026-09-20) and the catalog's excluded set: announcements, messages to people, support tickets, and operations that affect more than one course. canvas_create_external_feed_courses is here because an announcement external feed posts every item of the feed as an announcement. canvas_create_external_tool_courses is here because it takes the tool's LTI 1.1 consumer_key and shared_secret, and the approval display, plan files, and receipts would keep them; it comes back when credential inputs are handled without persisting them (THE-87).",
+  "tool_names": [
+   "canvas_begin_migration_to_push_to_associated_courses",
+   "canvas_set_or_remove_restrictions_on_blueprint_course_object",
+   "canvas_update_associated_courses",
+   "canvas_enable_disable_or_clear_explicit_csp_setting_courses",
+   "canvas_remove_feature_flag_courses",
+   "canvas_set_feature_flag_courses",
+   "canvas_disable_assignments_currently_enabled_for_grade_export_to_sis",
+   "canvas_send_message_to_unsubmitted_or_submitted_users_for_quiz",
+   "canvas_create_external_feed_courses",
+   "canvas_create_external_tool_courses"
+  ],
+  "url_substrings": [
+   "/conversations",
+   "/blueprint_templates",
+   "/features/flags",
+   "/api/sis/",
+   "/submission_users/message"
+  ],
+  "write_url_substrings": [
+   "/csp_settings"
+  ],
+  "write_url_substrings_note": "These URL patterns refuse changes only: any request that is not a GET or HEAD, and every request of an operation that is not a read. Changing CSP settings affects account security (C-93 is also named in tool_names); reading a course's CSP settings changes nothing, and C-94 is a live-proven read.",
+  "request_flags": {
+   "is_announcement": "posts an announcement and notifies every student in the course; Morrow Bridge for Muse never posts announcements, even when asked",
+   "notify_of_update": "sends every student in the course a notice about the change; Morrow Bridge for Muse never sends messages to people, even when asked",
+   "as_user_id": "makes Canvas act as another person (masquerading); Morrow Bridge for Muse never acts as anyone other than you, even when asked"
+  },
+  "request_flags_note": "A request whose query, body, or URL query sets one of these keys to anything Canvas does not read as false is refused on every route and every lane, before approval, with no override. The catalog's excluded set names the announcement variants of discussion create; the flag rule covers every route that accepts it, the topic update included. notify_of_update rides on assignment, page, and classic quiz create and edit; as_user_id (masquerading) rides on any route, a read included. The consent page lists all three under what Morrow will not do in this version, even if you ask.",
+  "credential_keys": {
+   "keys": ["password", "old_password", "consumer_key", "shared_secret", "client_secret", "access_token", "private_key", "access_code"],
+   "reason": "carries a password or a tool's key or secret that you type, and Morrow Bridge for Muse would keep a copy in its plan and approval files; it is refused until typed credentials are kept out of them (THE-87). Make this change in Canvas itself",
+   "note": "A request whose query, body, or URL query sets one of these keys is refused on every route and every lane, before the plan is rendered or saved, whatever the value looks like: a secret can read as false or 0. Keys match case-insensitively and inside form keys such as login[password]. Temporary until typed credentials stay out of Morrow Bridge for Muse plans, approvals, and receipts (THE-87)."
+  }
+ },
+ "source": "proof-battery/OPERATION_CATALOG.md plus the standing proof-directive exclusions. Parity law 2026-09-21: no tenant allowlists anywhere; nothing is gated by tenant.",
+ "tenant_restricted_removed": {
+  "note": "Retired 2026-09-21 per parity law: NOTHING is tenant-restricted. All tenants are allowed for everything the gate admits. The former tenant_restricted set was: canvas_delete_conclude_course, canvas_create_new_quiz, and four Item Bank operations. CORRECTION 2026-09-21: the earlier note claiming canvas_create_new_quiz was live-proven on 2026-09-21 via New Quiz 4045374 was false; no such battery ran (4045374 exists only as a selftest fixture). The verified New Quiz write proof remains the 2026-09-20 Mac-rig battery (quiz 4045369), which does not prove the integrated product path. canvas_create_new_quiz is therefore on evidence hold, refused on every tenant until a disposable live battery proves the integrated path, then admitted on all tenants."
+ },
+ "unsupported": {
+  "catalog_rows_without_tool_names": [
+   "NQS-7 quiz whole-archive (PATCH status=archived)",
+   "mod_forum_add_discussion AJAX variant",
+   "mod_forum_get_forum_discussions AJAX variant",
+   "mod_forum_get_forums_by_courses AJAX variant",
+   "core_course_get_contents AJAX variant",
+   "mod_forum_delete_discussion AJAX variant"
+  ],
+  "note": "Catalog-unsupported operations: no working provider route exists. Refused rather than dispatched to fail. Catalog rows without a tool name (quiz whole-archive, Moodle AJAX variants) are documented here; they cannot appear as entry names.",
+  "tool_names": [
+   "canvas_item_bank_get_item"
+  ]
+ },
+ "updated": "2026-09-23",
+ "version": "1.4.0"
+}

@@ -1,0 +1,557 @@
+{
+  "schema": "morrow.bridge-release-ledger.v1",
+  "releases": [
+    {
+      "version": "1.0.6",
+      "releaseManifestSha256": "a15cd72b5ffba220b5bc9bc9ce194897846ee1ac38bc9ce88bd1888e9c6e7d6a"
+    },
+    {
+      "version": "1.0.7",
+      "releaseManifestSha256": "7af28deed94c57c0ffefab52996fea9733d868b2096e406b94c31f05d9bb3f9c"
+    },
+    {
+      "version": "1.0.8",
+      "releaseManifestSha256": "b0b40aaba11910aab64c1b9d5f9f37bc97deefb548262b2339cf14379a6ab464"
+    },
+    {
+      "version": "1.0.9",
+      "releaseManifestSha256": "c47ec0aa7bc7955b50ccfe8c59279f7d3dd92730f6dc97abea563bf35b8dc6ba"
+    },
+    {
+      "version": "1.0.10",
+      "releaseManifestSha256": "7031ccc8ec0793db32deaf78d5abac5acfc4aac76709c6a71f0efd906e5d5d61"
+    },
+    {
+      "version": "1.0.11",
+      "releaseManifestSha256": "c2f00a3b7fb4202103e003ead11ebb7fa4a63937ca6c2d3aa55f7f138a099686"
+    },
+    {
+      "version": "1.0.12",
+      "releaseManifestSha256": "b6cdbde73dabd7d3e45708b66e42737357a0207b6c554a82c4e9f69f0ff44146"
+    },
+    {
+      "version": "1.0.13",
+      "releaseManifestSha256": "eceb3d5c3af8635601da95eb180e03775cd327c75be3efde0eef1544cbd32724"
+    },
+    {
+      "version": "1.0.14",
+      "releaseManifestSha256": "f8b8456d97d9c1c619e8c5e1ca161ba652679f9e51a1ff9c1c4e6e0e6f9cc5c1"
+    },
+    {
+      "version": "1.0.15",
+      "releaseManifestSha256": "284ab82c463ec2736861efed2fa6016438c4d7cf5ef884c607af2e718f27f8ef"
+    },
+    {
+      "version": "1.0.16",
+      "releaseManifestSha256": "57a104d1d5bc9c1dbab5c7eb3ca28ab696f0c87a28333e9269493796d78b8df3"
+    },
+    {
+      "version": "1.0.17",
+      "releaseManifestSha256": "46f88abd367936a9090d6ad016218dba69117f47088bc6dc675ff2fc4e577c78"
+    },
+    {
+      "version": "1.0.18",
+      "releaseManifestSha256": "b12a160e4a9804c5e1a0f44b5a42d4bafbdbc1dd85c23876fc024e8160335c0a"
+    },
+    {
+      "version": "1.0.19",
+      "releaseManifestSha256": "1367e93cc944ca7bafb9b4fb29c66bc780e9581a952b2daecf9d50e163807181"
+    },
+    {
+      "version": "1.0.20",
+      "releaseManifestSha256": "a7dc7ca8cf34b90328ee671c33b23dcc65200f5f7870d336f5d69990aa834361"
+    },
+    {
+      "version": "1.0.21",
+      "releaseManifestSha256": "103cebb7a7f7547b14655a2a0582ea080ca66cd886ad6bbb6bfff61a38002788"
+    },
+    {
+      "version": "1.0.22",
+      "releaseManifestSha256": "66e3f2b9c690dda3474f2f7caa32d35c35c5c7c3a497b0c741133bf3f8582c10"
+    },
+    {
+      "version": "1.0.23",
+      "releaseManifestSha256": "243cc9de2fdc85aed2949e3af5c764dad58c61c2e589e495ef8594aa61d5b073"
+    },
+    {
+      "version": "1.0.24",
+      "releaseManifestSha256": "0266d14319811127ddee0df98cf8a170ed56df9f189b0664edf53f22be2ee23c"
+    },
+    {
+      "version": "1.0.25",
+      "releaseManifestSha256": "9a1b1adf9c2eba5409ae729756f7079b6a4b9ad3dda21b5f700103ef55d5cec8"
+    },
+    {
+      "version": "1.0.26",
+      "releaseManifestSha256": "1f4e227ac481186482e03adbaa99ed1555a7fa997b68dda44f97bc732e255ebf"
+    },
+    {
+      "version": "1.0.27",
+      "releaseManifestSha256": "0e65392d002397e1862a476cdc1bafe7e1da09e3890c8365267baa3975d8a7f9"
+    },
+    {
+      "version": "1.0.28",
+      "releaseManifestSha256": "40e2048e0343b02dfd3e893407a148a127725bce054b20c4e399855cbd79bc5a"
+    },
+    {
+      "version": "1.0.29",
+      "releaseManifestSha256": "d65b30164b5647ea493c108c68647a8103242fcb5b7698d056ae45550161eaaf"
+    },
+    {
+      "version": "1.0.30",
+      "releaseManifestSha256": "9fc20a2d95bd3ffbaf86b4ee15e2fe9eccfe81200cf178107e73abee1021a010"
+    },
+    {
+      "version": "1.0.31",
+      "releaseManifestSha256": "1b26a53575c5c612fa3507573305594f13608de2cf3219dcbb20d003462e84d6"
+    },
+    {
+      "version": "1.0.32",
+      "releaseManifestSha256": "f397eb36a895ee61efc6273dd0298052faf2d2f16d0d1ff8f57d151a2a39e967"
+    },
+    {
+      "version": "1.0.33",
+      "releaseManifestSha256": "f46f528fc0ecc654974be1fc0e26ba07344891241c2a9aad2a27eba319b785b9"
+    },
+    {
+      "version": "1.0.34",
+      "releaseManifestSha256": "e66e5d353134d2356440cfdf9f649f39f3a00459ddcbd611a49e09d536186f84"
+    },
+    {
+      "version": "1.0.35",
+      "releaseManifestSha256": "0a50071097b1ead919228165a63a26f8bb745086d62f2dbd5102a24574d00dd1"
+    },
+    {
+      "version": "1.0.36",
+      "releaseManifestSha256": "0584b2a804d3eeaa9a5f18fb3c3aa73d9c05442b7467b771380b528d81c895c6"
+    },
+    {
+      "version": "1.0.37",
+      "releaseManifestSha256": "c11be6861323a783e16650b1387da680deefd61f843f730c5a3bd2b445d530a9"
+    },
+    {
+      "version": "1.0.38",
+      "releaseManifestSha256": "62e9be44f0f2d6d9e3a26cc978e9a964623e4658f4a773dc1d6dc539952d82f6"
+    },
+    {
+      "version": "1.0.39",
+      "releaseManifestSha256": "a95e267b78b0b490a66947e13434ef55f7c59bb76ba5dfa75aa2baa886a1cd19"
+    },
+    {
+      "version": "1.0.40",
+      "releaseManifestSha256": "8432569de1d1f4a01a9f8491e008f4e52e3503e33458ff66bcd4baa154a655bd"
+    },
+    {
+      "version": "1.0.41",
+      "releaseManifestSha256": "0c893776dd3e0d78dc5fd453e2a46f1a21148a71b0c8237ffeed2a8dccee114c"
+    },
+    {
+      "version": "1.0.42",
+      "releaseManifestSha256": "198fcf396c918d1ee1f6498a46ad02227d54a0379307e6c1137a3ba02f03c40a"
+    },
+    {
+      "version": "1.0.43",
+      "releaseManifestSha256": "6546fb169ebf123e6fd0303b17e94645fc696325ea6e423ee112afd6e8664a04"
+    },
+    {
+      "version": "1.0.44",
+      "releaseManifestSha256": "b80c9252b16e2f449a6190e66a5e516e0afabdd87745658d79edd83c447741f7"
+    },
+    {
+      "version": "1.0.45",
+      "releaseManifestSha256": "a293cb2099e092a03fc7ffec73eaf53286f2f2e7867d68dcff4d84078b9ba6a1"
+    },
+    {
+      "version": "1.0.46",
+      "releaseManifestSha256": "d3cd35fd40d879f5324cbe95de9432eb4a3cb5f53f780761eb5c2c21cc453dc6"
+    },
+    {
+      "version": "1.0.47",
+      "releaseManifestSha256": "7270cf01cceee7ce1c54af925b1f3a7f7feea7b16b557355c35dc41c6b3a6a0d"
+    },
+    {
+      "version": "1.0.48",
+      "releaseManifestSha256": "82e3778d2b97d334a2031e6eb395bbc2def61c637c64b5041af7a50093d36cd9"
+    },
+    {
+      "version": "1.0.49",
+      "releaseManifestSha256": "32ca054221df73e974ee3f0a54bc58fe0c11b90be4f2566b4ea636c4f70dee6c"
+    },
+    {
+      "version": "1.0.50",
+      "releaseManifestSha256": "877b33ee73a68f1e57a59f776f724fa0bf53026c5d0a809775c1a159c5184ac8"
+    },
+    {
+      "version": "1.0.51",
+      "releaseManifestSha256": "b0b74b86f5995631ed7561149bd2199f8789dc8d628b45b106ebef1d349615e2"
+    },
+    {
+      "version": "1.0.52",
+      "releaseManifestSha256": "6c559ccc5425472fe42ac92e232666f02c70c280f6108d9a860ed999fe131683"
+    },
+    {
+      "version": "1.0.53",
+      "releaseManifestSha256": "630c79bf118f4974709e0033adc45f46807ce6c9c36c5580a73442a9860df0c8"
+    },
+    {
+      "version": "1.0.54",
+      "releaseManifestSha256": "ca97f9125e853219d7b1ece56651e2ae75f494fd66bdc320b03dc396f4ed5b45"
+    },
+    {
+      "version": "1.0.55",
+      "releaseManifestSha256": "29f209bbc74ed8ea2a52f43bb95330d01256821027f25ee35c5c8e4ce0d89dde"
+    },
+    {
+      "version": "1.0.56",
+      "releaseManifestSha256": "31a2cf436d7b1282e1f24e7f5e82ec379c385118c3a5c12ba627aa5797b181dd"
+    },
+    {
+      "version": "1.0.57",
+      "releaseManifestSha256": "4e0915afaa0d27ba055517bc9e264412a248d08a74ba406a5fde0bb2c67b107a"
+    },
+    {
+      "version": "1.0.58",
+      "releaseManifestSha256": "e58838ad75a4caaf58ba75389db71b291473acc171570574141438f9312abe84"
+    },
+    {
+      "version": "1.0.59",
+      "releaseManifestSha256": "952bcbffd5322b658da5bbf4e708a04dffe9f23d222a47d0d5a9ab4c7c76113f"
+    },
+    {
+      "version": "1.0.60",
+      "releaseManifestSha256": "b22700486d3f6905109a7255078fb1d10468481c299a301f30329a90fc136b3d"
+    },
+    {
+      "version": "1.0.61",
+      "releaseManifestSha256": "f6b4e1c1320fbf610ca817b185a1f63876a6038aa3693d61bbdf4c3c603830c0"
+    },
+    {
+      "version": "1.0.62",
+      "releaseManifestSha256": "84c682e0143fdd65603832cbc491d5afcbe90ec7c3101409b71d231f0c402e51"
+    },
+    {
+      "version": "1.0.63",
+      "releaseManifestSha256": "3e39893e814758c13eee0fd4cdfff203143d8a1dd4bc1718498584fe7e27e08b"
+    },
+    {
+      "version": "1.0.64",
+      "releaseManifestSha256": "1c0d769516b7a9578b8d772a2d411083d54b701bc0159963016c706c16dcf5d7"
+    },
+    {
+      "version": "1.0.65",
+      "releaseManifestSha256": "a784be311e1525732f1b0fc99a3a92aea039a3a1655c4b923657de3617e7a6d6"
+    },
+    {
+      "version": "1.0.66",
+      "releaseManifestSha256": "ad507657b619ce4b31eec65144e78324e0262507a068ef68a46273aa1d713b08"
+    },
+    {
+      "version": "1.0.67",
+      "releaseManifestSha256": "fbd035c2718035e1840117f4509d7047476e940cad01b2e7a363f34f197da3e2"
+    },
+    {
+      "version": "1.0.68",
+      "releaseManifestSha256": "32e773ec2b0ed6dc28571d0285cb026ed71c9f5872395c5003ecafb48edcbabd"
+    },
+    {
+      "version": "1.0.69",
+      "releaseManifestSha256": "5845fa3197353eadb5ead2dd8c63346da411083b8538df186c7f7cc64f6c8a8e"
+    },
+    {
+      "version": "1.0.70",
+      "releaseManifestSha256": "d9132b288588b71a4503cb70e4e272c6786b37dec1f5827827fd6e8c1bfbc524"
+    },
+    {
+      "version": "1.0.71",
+      "releaseManifestSha256": "e63bdba826b052aa9fccd2388bfb9c6d309b84174d4412d69c8b2184734953c5"
+    },
+    {
+      "version": "1.0.72",
+      "releaseManifestSha256": "e6ebe1b25ae4a5aa34cda8ff6611cf14d9717b794edeecf1d61d54be3a5246cd"
+    },
+    {
+      "version": "1.0.73",
+      "releaseManifestSha256": "29807f8181aa6a4fdf295ae3ebc3846e6130d6fc4e0f7baf890408fc544f7c7c"
+    },
+    {
+      "version": "1.0.74",
+      "releaseManifestSha256": "9c4a4973cee197d71bdf93fb950f952c0fe3a2ef236411ccf92b87d7a664bdc3"
+    },
+    {
+      "version": "1.0.75",
+      "releaseManifestSha256": "f382b2f010f0892f95a3792c3aa5d7c26dd8d4e90355ec1888aa1b26463b5b7a"
+    },
+    {
+      "version": "1.0.76",
+      "releaseManifestSha256": "c4d3c7cae9fabf28fd9e7a0289ce15e3e9bdcb2402f7e6033d06e404236bb9da"
+    },
+    {
+      "version": "1.0.77",
+      "releaseManifestSha256": "4d9eddb5efecd43fb2d187e2f23e86fa93fa4657f8f8c6be2b494d0fca80cb10"
+    },
+    {
+      "version": "1.0.78",
+      "releaseManifestSha256": "0c683b4caeaf90e1811103bd41776a984d25a0e38aef5965b0f17083a60546de"
+    },
+    {
+      "version": "1.0.79",
+      "releaseManifestSha256": "44cf9f1556ab54fd55bacb122ec9df757f28da2759a9fe50559a6d90e7de661a"
+    },
+    {
+      "version": "1.0.80",
+      "releaseManifestSha256": "9541a7a9210e05ad2454ce34d3a38a987e456c224725b52adf1b08b99bcac05c"
+    },
+    {
+      "version": "1.0.81",
+      "releaseManifestSha256": "ae7f0e6c8812b074bbf773712bd037459fc1ad0be46f2d907c54b0b1691120a0"
+    },
+    {
+      "version": "1.0.82",
+      "releaseManifestSha256": "79e485b3e2a15dc30342c4c8f03af6c175b50d9ff1c2ae0d760b091e6be4dd62"
+    },
+    {
+      "version": "1.0.83",
+      "releaseManifestSha256": "cc3a116e85650438bf89e038f26f91e7ff0db3e4e6e946678913d84205e4fc88"
+    },
+    {
+      "version": "1.0.84",
+      "releaseManifestSha256": "8aff60af61e2832f253198d7cc88a8eeec1e5371bbb582130d9c60b5b9509ac2"
+    },
+    {
+      "version": "1.0.85",
+      "releaseManifestSha256": "5326f97056bafdc98667c6664f28e994b9240afd7873d9d6af693a0bcb1f9147"
+    },
+    {
+      "version": "1.0.86",
+      "releaseManifestSha256": "d42ff45e1b6145716c6553e1c5beb2686606936d8cc3245327572c1cef771261"
+    },
+    {
+      "version": "1.0.87",
+      "releaseManifestSha256": "35700f948898d175aec58b821656904439d20359b1e799f935af598792e4c68c"
+    },
+    {
+      "version": "1.0.88",
+      "releaseManifestSha256": "600e74bcf02ec9aba78aa37e42b47d321543d36bb0f2a4dddfd7f3d8a600ec0a"
+    },
+    {
+      "version": "1.0.89",
+      "releaseManifestSha256": "c877bde544e4db9c77b8d80d277c85c73e756659b87ba051b8bb8c6d7ce9f801"
+    },
+    {
+      "version": "1.0.90",
+      "releaseManifestSha256": "e728aef625795cd8f8a28d5090d9c9201176d3388796788b0ddca9d2608aef21"
+    },
+    {
+      "version": "1.0.91",
+      "releaseManifestSha256": "bd13dfbb6ab1d539b38bd131c33c29a76fc26c329cd74b414c7e63baa5f9a72e"
+    },
+    {
+      "version": "1.0.92",
+      "releaseManifestSha256": "974a0f24ddff746960ebba8ed957efc1ae490685518705792a19b54d853ad1fe"
+    },
+    {
+      "version": "1.0.93",
+      "releaseManifestSha256": "d4712c404bd23f2745dcd64a6a9340006e8d0087d7c0d19073d67a2fbe1bda66"
+    },
+    {
+      "version": "1.0.94",
+      "releaseManifestSha256": "814bba4f4e32ea00a8676a464bc28bed80fd8144d8e204035b0bddf0b9f5a50d"
+    },
+    {
+      "version": "1.0.95",
+      "releaseManifestSha256": "9fa76e6b6e56dca0dbe30372071ad4c00df55c69761f1f4d35c3a10d8871800e"
+    },
+    {
+      "version": "1.0.96",
+      "releaseManifestSha256": "a15f502cf5f8aee273ec18da8c6ec7d255098a677b6f5c61c1c3a1abd8d2f0d8"
+    },
+    {
+      "version": "1.0.97",
+      "releaseManifestSha256": "adab6884cd4987ae9c86deadf8caac88d2d019097114caff2c04e2de6006b9bc"
+    },
+    {
+      "version": "1.0.98",
+      "releaseManifestSha256": "1473aa128bf780f1b91ba40dd5e367f37dc9492368f167f7d1baa1bfdca61bd4"
+    },
+    {
+      "version": "1.0.99",
+      "releaseManifestSha256": "8330cfe25ac471b2162200b1af6bf152e100a1541c8b1021fa0938de4a464b09"
+    },
+    {
+      "version": "1.0.100",
+      "releaseManifestSha256": "6724ea201bd103e983a1ba98aaac448076841f452303d77f14d76a0164ead2ba"
+    },
+    {
+      "version": "1.0.101",
+      "releaseManifestSha256": "a5a01f422becccb59e6b1382b3858bbdbf30dd228902130fc2d8644d5837061d"
+    },
+    {
+      "version": "1.0.102",
+      "releaseManifestSha256": "2e0b5138529070e25aa12530f193f3c51f44b9f2890b60268050984ac89d899d"
+    },
+    {
+      "version": "1.0.103",
+      "releaseManifestSha256": "5f438977226e6d1fccfba783afb151ad6830d0b8cb7d92593a861cb621690d21"
+    },
+    {
+      "version": "1.0.104",
+      "releaseManifestSha256": "9f905dec69cb784040f0b8667ab650d9948b4bdef45de2c268bc79fd1fb2094a"
+    },
+    {
+      "version": "1.0.105",
+      "releaseManifestSha256": "0cd3dfa81815703eb5bfa1590ab043aa84cc16e061bb1fe68749c3201665decf"
+    },
+    {
+      "version": "1.0.106",
+      "releaseManifestSha256": "c8001e9a2e4400b0019ac5d809f469915ed537ee0eb93aeed4b90dae9020d8e1"
+    },
+    {
+      "version": "1.0.107",
+      "releaseManifestSha256": "eae3b4646acc9702701011092792b90f6a6bb8ba90d995349079075a4a6170ea"
+    },
+    {
+      "version": "1.0.108",
+      "releaseManifestSha256": "0b0f88346f2a5e83421f1b97d4ff127f798e209e87e5d11715b55862a7afa02f"
+    },
+    {
+      "version": "1.0.109",
+      "releaseManifestSha256": "6bacc7e2a81cff4e85d324d9e260b019c298ab27d88572dad31e0c8b6d335914"
+    },
+    {
+      "version": "1.0.110",
+      "releaseManifestSha256": "3a29cc2592b87848327dab658e590f107afe690ddb9dbcb6944f4e9d0eafade1"
+    },
+    {
+      "version": "1.0.111",
+      "releaseManifestSha256": "04dddaaa238aa3b13b833445c34f2ee7ff552da9438cb6cf8945bd49724163eb"
+    },
+    {
+      "version": "1.0.112",
+      "releaseManifestSha256": "65922571dd03865b73b41126efd149ec07d5dbccafa60269e52a6aacf290ad5a"
+    },
+    {
+      "version": "1.0.113",
+      "releaseManifestSha256": "154bf78354ea680e6c5f0ccf7fd89b334aace4c4d0cf44ddcb3ef3f8139135d1"
+    },
+    {
+      "version": "1.0.114",
+      "releaseManifestSha256": "efc93c00895aae6f70450b431e4a42285b8693a29995f2b8b9829585688cf14c"
+    },
+    {
+      "version": "1.0.115",
+      "releaseManifestSha256": "671582e16c9afe16717b0ef78107af4a8c089086394b63d51ca7afaaf33535fb"
+    },
+    {
+      "version": "1.0.116",
+      "releaseManifestSha256": "7535aa08b8a401604c248385f343e9ccf2c0ff8f93fdd112b7248f67fdc54b84"
+    },
+    {
+      "version": "1.0.117",
+      "releaseManifestSha256": "15b5d4793cd2ed304c877773156a1f414a363257702a6a142d45c0932f3bfe33"
+    },
+    {
+      "version": "1.0.118",
+      "releaseManifestSha256": "ff6703e9737775816175e9e92fa1a9e9e1dd30abccd4e1a0f2974e7b34ea193d"
+    },
+    {
+      "version": "1.0.119",
+      "releaseManifestSha256": "626ebbd1cca64f4763b5366059c85552de40c48ca3fb2e30c940930803f68178"
+    },
+    {
+      "version": "1.0.120",
+      "releaseManifestSha256": "bb8d493dc52776fbe1ecfdf9739ce84721135cfe080b950708f14882e6aa1f15"
+    },
+    {
+      "version": "1.0.121",
+      "releaseManifestSha256": "ea5ddcb7283c42d1533be631c3a875f65ddcd1cf5668ac2d3dc1af28690043ae"
+    },
+    {
+      "version": "1.0.122",
+      "releaseManifestSha256": "82dcaddd7a8b991992b0dd39c751ff1815923d19acccacbce1e1a864618ca1c6"
+    },
+    {
+      "version": "1.0.123",
+      "releaseManifestSha256": "d3d8c5fd7994ab6ccc12a50f953d713962818a03223a6ee29304c6924cfb7192"
+    },
+    {
+      "version": "1.0.124",
+      "releaseManifestSha256": "e3fa093a5a48bdc69071ff7482c528df2633c7803aeb0e16b83ca9cc7a477db4"
+    },
+    {
+      "version": "1.0.125",
+      "releaseManifestSha256": "b86822eefdfee37c53ebe7bbf6193b2dcdc9d086f7bdc4feb463af500ee8e07b"
+    },
+    {
+      "version": "1.0.126",
+      "releaseManifestSha256": "16c5d17859d5bc4c8888e9604846f4109fcfd1ff658cf61d83311ea1d4fff2aa"
+    },
+    {
+      "version": "1.0.127",
+      "releaseManifestSha256": "7aa1c16e70fa8ea4e8d6bd297321dba0f2613003e3f21f1288f575b7d4c42f18"
+    },
+    {
+      "version": "1.0.128",
+      "releaseManifestSha256": "030a45f2890d702e92c934de07214f498df4b9c39441aebe1feca2d630144940"
+    },
+    {
+      "version": "1.0.129",
+      "releaseManifestSha256": "1441eaab18bc9ca9142b1973f21b2a95fb2685f8ed7133392feefd92800049dc"
+    },
+    {
+      "version": "1.0.130",
+      "releaseManifestSha256": "ecf82b44a525ec151b046a66dfc136877c391e2e94a353ed19476d79158a9736"
+    },
+    {
+      "version": "1.0.131",
+      "releaseManifestSha256": "15a3ba8ab5e16cce3efe2e785200e38853db682f4f73dc691c91076e91e0f179"
+    },
+    {
+      "version": "1.0.132",
+      "releaseManifestSha256": "ac98fbbe018ccf1e635bfba4185e3e07171ed6459c81aa90c185f23dcfb0737d"
+    },
+    {
+      "version": "1.0.133",
+      "releaseManifestSha256": "95458c11904e143d0d86a75b8d30eef79ef6016cb4b243d148d40f8c6b96bef3"
+    },
+    {
+      "version": "1.0.134",
+      "releaseManifestSha256": "11041b6360b28a111811caaf912c32617e47b05c226b3f0cdbc4202013f138f0"
+    },
+    {
+      "version": "1.0.135",
+      "releaseManifestSha256": "2dd138044f3892ae2814484224d095035eea6642a5d9a1228a391f990f606c74"
+    },
+    {
+      "version": "1.0.136",
+      "releaseManifestSha256": "fdd5ceadb66b8d29060836d0dd98a36a62151e4b31f054bfbeb069d55f3f1f87"
+    },
+    {
+      "version": "1.0.137",
+      "releaseManifestSha256": "b2b0e2ecbe2a1faf9476212f72fcb9b34643107032262cc28ea58145510e656a"
+    },
+    {
+      "version": "1.0.138",
+      "releaseManifestSha256": "3cd3444045b4d784519638a31db9d52d9ea2888d9b64bc66ddca6898aba3c352"
+    },
+    {
+      "version": "1.0.139",
+      "releaseManifestSha256": "d11ded14fe6e58d0857779a1c15746d06627453005cec7d962ea125b6c86ddbf"
+    },
+    {
+      "version": "1.0.140",
+      "releaseManifestSha256": "f4955868d802c3cfaea575bf217a40f56bfb640523999ac94bbde9b89204726c"
+    },
+    {
+      "version": "1.0.141",
+      "releaseManifestSha256": "273a43fbda1fd0b69e1dbbae42f795b732b15cbffc3ebe7af5212fe3cbb64e6f"
+    },
+    {
+      "version": "1.0.142",
+      "releaseManifestSha256": "cf84a869df65b6641b4dbd46f59e7726ed8a5b26546d58f2f446ad56ff87252b"
+    },
+    {
+      "version": "1.0.143",
+      "releaseManifestSha256": "3713ba1441a05aafb506adf2e3472903b9b5e891a6f6172aa96990bc7e21fc8f"
+    }
+  ]
+}

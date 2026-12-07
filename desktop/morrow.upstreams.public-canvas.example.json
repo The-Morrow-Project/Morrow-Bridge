@@ -1,0 +1,72 @@
+{
+  "schema": "morrow.upstreams.v1",
+  "profile": "public-canvas",
+  "sourcePolicy": {
+    "requireAttestation": true
+  },
+  "publicationPolicy": {
+    "path": "${MORROW_PUBLICATION_POLICY_PATH}",
+    "requiredForPublicProfile": true
+  },
+  "upstreams": [
+    {
+      "id": "canvas-session",
+      "label": "Morrow Bridge",
+      "kind": "mcp-stdio",
+      "command": "${MORROW_NODE_COMMAND:-node}",
+      "args": ["${MORROW_REPOSITORY_ROOT}/packages/canvas-connector-mcp/dist/index.js"],
+      "cwd": "${MORROW_REPOSITORY_ROOT}",
+      "env": {
+        "MORROW_CANVAS_CATALOG_PATH": "${MORROW_REPOSITORY_ROOT}/artifacts/canvas-api/canvas-api-catalog.json"
+      },
+      "repository": "The-Morrow-Project/Morrow-Bridge",
+      "revision": "${MORROW_RELEASE_REVISION}",
+      "sourceDisposition": "direct_owned",
+      "attestation": {
+        "kind": "local-git",
+        "root": "${MORROW_REPOSITORY_ROOT}",
+        "expectedRevision": "${MORROW_RELEASE_REVISION}",
+        "requireTrackedClean": true,
+        "expectedToolCount": 1132,
+        "launch": {
+          "entrypoint": "packages/canvas-connector-mcp/dist/index.js",
+          "entrypointArgumentIndex": 0,
+          "expectedEntrypointSha256": "${MORROW_CANVAS_ENTRYPOINT_SHA256}",
+          "runtime": { "kind": "current-node" }
+        }
+      },
+      "priority": 200,
+      "required": true,
+      "enabled": true,
+      "outputPrivacy": {},
+      "outputPrivacyDefault": {
+        "allowedFields": [],
+        "fieldPolicy": "scrub-sensitive",
+        "dataClass": "learner",
+        "maxRecords": 10000,
+        "maxBytes": 2000000,
+        "freeText": "allow",
+        "learnerTokens": true,
+        "artifactInspection": "deny",
+        "aiClientAdmission": "allow"
+      }
+    }
+  ],
+  "filters": {
+    "excludePrefixes": ["mindtap_", "connect_"],
+    "excludeNames": []
+  },
+  "operationJournal": {
+    "path": "${MORROW_OPERATION_DB_PATH:-.morrow/morrow.sqlite3}"
+  },
+  "batchScheduler": {
+    "maxConcurrentReadWindows": 2
+  },
+  "privacy": {
+    "canvasOrigin": "browser-session",
+    "account": "local-browser-account",
+    "principal": "local-browser-principal",
+    "learnerVaultPath": ".morrow/learner-vault.json"
+  },
+  "maxCatalogTools": 2000
+}

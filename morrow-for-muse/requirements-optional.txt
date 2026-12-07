@@ -1,0 +1,99 @@
+# Optional dependencies for Morrow Bridge for Muse (exact pins, tested 2026-09-24).
+#
+# Canvas course-content work by student name and the Moodle browser
+# privacy boundary need cryptography. Install this file before using
+# either feature. install.sh and every selftest pass without these
+# packages.
+#
+#   requests: retained for source-only historical Moodle HTTPS tests.
+#     The installed Moodle browser lane does not use this package.
+#     Latest stable release on PyPI when packaged: 2.34.2.
+#
+#   cryptography: the encrypted learner vault (privacy/core.py). Without
+#   it, Morrow refuses everything that touches student data (finding a
+#   student by name, the failed-students question, rosters, grades,
+#   submissions) with a message telling the educator to install this
+#   file. Student names in course content are hidden without labels,
+#   and a change that would save one back is refused. Everything else
+#   works.
+#
+# Hash-pinned (W4-P2-19): --require-hashes means pip verifies every
+# downloaded artifact against one of the hashes below before
+# installing. A compromised mirror or MITM cannot substitute a
+# tampered wheel for the package that guards the encrypted learner
+# vault. The pin floor is >= 50.0.1 (W4-P2-20): older releases carry
+# CVE-2026-69247, CVE-2026-69248, and CVE-2026-69249.
+#
+# Full closure, not just the direct pin: with --require-hashes pip
+# refuses to install ANY package that lacks a listed hash, including
+# transitive dependencies. So the closure is pinned too:
+#   - cryptography==50.0.2 (requires cffi on CPython)
+#   - cffi==2.1.1 (requires pycparser on CPython)
+#   - pycparser==3.0 (pure Python, no deps)
+#
+# Coverage per package:
+#   - cryptography: the sdist plus the 50.0.2 wheels for the same
+#     platforms as 50.0.1 (manylinux2014 x86_64/aarch64, musllinux
+#     x86_64/aarch64, macosx_11_0 arm64, win_amd64; cp311-abi3 covers
+#     Python 3.11+), and the manylinux_2_34 x86_64/aarch64 wheels
+#     current glibc hosts select.
+#   - cffi: wheels for cp311/cp312/cp313/cp314 on manylinux2014
+#     x86_64, macosx_11_0 arm64, win_amd64 (plus cp312
+#     manylinux2014 aarch64), plus the sdist as the fallback for
+#     every other platform (musl, Intel macOS, win32, other
+#     interpreters: cffi builds from C, no Rust needed).
+#   - pycparser: the universal py3 wheel plus the sdist.
+# Regenerating hashes when the pin is raised: download the new
+# version's artifacts and run `pip hash` on each, e.g.
+#   pip download --no-deps --only-binary :all: \
+#       --platform manylinux2014_x86_64 -d /path/to/dl "cryptography==X.Y.Z"
+#   pip hash /path/to/dl/*
+# (repeat --platform for each platform above; the sdist needs no
+# build: `pip hash` reads the file directly). Replace the version and
+# every --hash line below, then re-run the carve smoke so the dist is
+# validated against the new pin (W4-P2-21).
+--require-hashes
+requests==2.34.2 \
+    --hash=sha256:2a0d60c172f83ac6ab31e4554906c0f3b3588d37b5cb939b1c061f4907e278e0 \
+    --hash=sha256:f288924cae4e29463698d6d60bc6a4da69c89185ad1e0bcc4104f584e960b9ed
+charset-normalizer==3.5.2 \
+    --hash=sha256:211d5a3eb6af8f513b8d4ca19a8c1b7accab1b5f0d3175f9826b03c1a920dc1f \
+    --hash=sha256:3d31298449090ab8d47b7b1b2a555ff73cac7ed438a08b7ac160980c7ebed649 \
+    --hash=sha256:39de2a259fc954455c57274dc94c79d5842774e1247a016aff30bc0efed0f4ef
+idna==3.20 \
+    --hash=sha256:ab7ae7122974553370f0bdb919e1a960b2cd1bc1ef0276416d896db81c14582c \
+    --hash=sha256:a7db850025b95ded1eae8a46181a1a6c56c92c96f0e2b005d9ff8dc0210cab44
+urllib3==2.8.0 \
+    --hash=sha256:0cf3cae568d36aa9576b28dfb35f11328f1cb974ca7647d9475ebb86c75ac6e3 \
+    --hash=sha256:63bf2ead4c879426ebf22ef2a781eeb4aa3b4ae798a0435506f8687fd5bb9b63
+certifi==2026.7.22 \
+    --hash=sha256:62f22742b58a1a33014a2b6b706588a8d7e2a88ae7bd1a6ebe8c992928483775 \
+    --hash=sha256:741e2c3b351ddf169a738da9f2c048608ff7f2c5cc02f1ebc6b118bb090d5d55
+cryptography==50.0.2 \
+    --hash=sha256:7b46165bb56eb4704e2eaaf86f3c940d19154535d9b0ca7d6d590b04060e00d5 \
+    --hash=sha256:fa8f5efb344d6908a1ce62f4a24e2e5780f825d6f53f5f50ec5ffacac72936cb \
+    --hash=sha256:79def8d059362e7831389ed3be0ecdf58a89386e1271e35dd9f5af84e81bffd0 \
+    --hash=sha256:630ebfea3bf689d075f82316324ff7433dc447fe6bc1bfc76524b74b4a9567d2 \
+    --hash=sha256:25784ce8b9621c90c643efb9e1e2162ab3b0224cae446ad5e70e7fcb1ce18b51 \
+    --hash=sha256:85d0d9a31b9098e98534226d5686b47264b95e62ce459dc2e62fdfc809f9fe93 \
+    --hash=sha256:7afa5a6602a9f29af1f3a2965f831bae7c9d5d597b7cbb716d41ab3b7d89879c \
+    --hash=sha256:9dab55f57c74c3cad24c323bacbbd04be4705ba6eb0d92e920b1fc4837ed5079 \
+    --hash=sha256:87e9ce85beb6b328ba370cc6e6aea483c92617b4c95b1d33a49297eb662bfb04
+cffi==2.1.1 \
+    --hash=sha256:dd31f52ea1086513bb9df30f8fcee9b8918323ae067a3d5b78bc826a000712be \
+    --hash=sha256:398aff33cee2767e3e781d2554c54bd0dff386bb437581e0d8011fde1a942ec1 \
+    --hash=sha256:34e261f78cb6ceaaa36f42f2613f4380d94d9c759a9c73c769ee6e0247364632 \
+    --hash=sha256:42f6930c31dc7f50732c9ae793c2786c7b6b044195967bbdde40bb9be81c4cc0 \
+    --hash=sha256:f81b3b8f3d4e343550fa4baa0e479bba9f2d29ce9c2e9b51d1ce1718d7442fcf \
+    --hash=sha256:68e62fe11f30d5ca8289242866f0a5291402d8529ca2178ab8afc5c9694ae890 \
+    --hash=sha256:c1453022f490d2459a11819d83ad1d586e9ff65a12ac3e705ffebd46d3685dcf \
+    --hash=sha256:f53e442b08449d42821fa4a4fba000095af9f62742a500f978a9f557ec44339a \
+    --hash=sha256:19ee6127ee34de7d83ce3d371ebc5ed91addbdcc39f9ab15ce4eb35a4e534971 \
+    --hash=sha256:a931079504ecc49efed7744c476a5c343a92fabf66dec2db95edb1b2fdc770e2 \
+    --hash=sha256:1aa5645c30469b09530c4ebca77ebf8f17618293c58f8549cb1a543a50236e7d \
+    --hash=sha256:661c298b4821edebead0c91edd2b00374d67ad7c5a1f7a91d4442633b79d6a72 \
+    --hash=sha256:b0431303acaea1089ad4b3e9ce4e6518193def1118d4073ca848635ee4ea2e96 \
+    --hash=sha256:3222ba5d678f80a030e6afbcc33dc1ae5cb45facabb61cee2c7016b8432fde48
+pycparser==3.0 \
+    --hash=sha256:b727414169a36b7d524c1c3e31839a521725078d7b2ff038656844266160a992 \
+    --hash=sha256:600f49d217304a5902ac3c37e1281c9fe94e4d0489de643a9504c5cdfdfc6b29

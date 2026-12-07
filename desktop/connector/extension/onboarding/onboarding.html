@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <script src="../brand/focus-modality.js"></script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Morrow setup</title>
+  <link rel="stylesheet" href="../brand/theme.css">
+  <link rel="stylesheet" href="onboarding.css">
+</head>
+<body>
+  <main>
+    <header class="setup-header">
+      <span class="brand-wordmark"><img class="brand-mark" src="../brand/morrow-knot.svg" alt=""><span>morrow</span></span>
+      <h1>Morrow setup</h1>
+      <p>Follow one next action at a time. You can close this guide and return at any time.</p>
+    </header>
+
+    <details id="data-disclosure" class="data-disclosure disclosure" open>
+      <summary><h2 id="data-disclosure-title">What Morrow Bridge can read</h2></summary>
+      <p>Morrow Bridge reads the Canvas or Moodle pages needed for your requests. That can include names, email addresses, and messages. It sends them through the Morrow app on this computer to the assistant you choose, and your Chrome password and cookies stay in Chrome. <a href="https://meetmorrow.app/privacy" target="_blank" rel="noopener noreferrer">Privacy details</a></p>
+    </details>
+    <p id="consent-detail" hidden>Morrow Bridge will not connect to Morrow or read course data before you agree.</p>
+    <button id="consent-action" type="button">Agree and continue</button>
+
+    <p id="error" role="alert" hidden></p>
+
+    <div id="setup-content" hidden>
+      <section class="keep-control" aria-labelledby="course-access-title">
+        <label id="course-access-title" for="course-access-mode">Course access</label>
+        <select id="course-access-mode" class="field"><option value="selected">Selected courses</option><option value="account">Account access</option></select>
+        <p id="course-access-help">Morrow can use only the courses you allow. Choose them once in Courses & access.</p>
+      </section>
+      <div class="mode-switch" role="group" aria-label="Setup guide mode">
+        <button id="guide-mode" class="mode-button" type="button" aria-pressed="true">Guide me</button>
+        <button id="quick-mode" class="mode-button" type="button" aria-pressed="false">Setup overview</button>
+      </div>
+
+      <section class="readiness" aria-labelledby="readiness-title">
+        <div class="section-heading"><span class="status-dot" id="status-dot" aria-hidden="true"></span><h2 id="readiness-title">Checking setup</h2></div>
+        <p id="readiness-detail" aria-live="polite">Morrow is checking this connection.</p>
+        <ul class="checklist" aria-label="Setup checks">
+          <li id="assistant-check">Morrow app connection is not checked</li>
+          <li id="connection-check">Chrome connection is not checked</li>
+          <li id="runtime-check">Morrow version is not checked</li>
+          <li id="course-check">Course connection is not checked</li>
+          <li id="read-check">First read is not checked</li>
+        </ul>
+      </section>
+
+      <section id="guide-panel" class="guide-panel" aria-labelledby="next-title">
+        <h2 id="next-title">Open Morrow</h2>
+        <p id="next-detail">Open Morrow, choose your assistant, then return to Morrow Bridge.</p>
+        <button id="reconnect-morrow" class="secondary" type="button" hidden>Reconnect Morrow</button>
+        <button id="take-over-morrow" class="secondary" type="button" hidden>Use Morrow in this profile</button>
+        <button id="open-settings" class="secondary" type="button" hidden>Open Courses & access</button>
+        <button id="reload-bridge" class="secondary" type="button" hidden>Reload Morrow Bridge</button>
+      </section>
+
+      <section id="quick-panel" class="quick-panel" hidden aria-labelledby="quick-title">
+        <h2 id="quick-title">Three setup steps</h2>
+        <ol class="setup-steps">
+          <li>
+            <strong>Open Morrow</strong>
+            <p>Open the Morrow app and choose your assistant. Chrome works with one Morrow at a time.</p>
+          </li>
+          <li>
+            <strong>Add Morrow Bridge in Chrome</strong>
+            <p>Review the course data disclosure, then select <b>Agree and continue</b> and <b>Connect the Morrow app</b>.</p>
+          </li>
+          <li>
+            <strong>Connect your course</strong>
+            <p>Sign in to Canvas or Moodle in Chrome and open a course. Select <b>Connect Canvas</b> or <b>Connect Moodle</b>, then allow access to the site Chrome shows. You connect each account once.</p>
+          </li>
+        </ol>
+        <button id="quick-open-settings" class="secondary" type="button">Open Courses & access</button>
+      </section>
+
+      <section class="keep-control" aria-labelledby="keep-control-title">
+        <h2 id="keep-control-title">Connected courses use Edit</h2>
+        <p>A course you connect under Selected courses starts in Edit. Morrow makes the changes your own Canvas or Moodle account can make in that course, and it checks each saved result. It still asks before a change that removes content or reaches beyond the course. To review every change in a course first, choose Ask first for it in Courses & access. Courses that Account access adds start in Ask first.</p>
+      </section>
+    </div>
+  </main>
+  <script type="module" src="onboarding.js"></script>
+</body>
+</html>

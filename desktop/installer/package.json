@@ -1,0 +1,28 @@
+{
+  "name": "morrow-installer",
+  "version": "1.0.17",
+  "packageManager": "pnpm@12.6.0",
+  "private": true,
+  "author": {
+    "name": "Braden Riggins"
+  },
+  "description": "Morrow graphical setup for macOS and Windows",
+  "main": "main.cjs",
+  "scripts": {
+    "test": "node test/require-dependencies.cjs && node test/run-bounded-tests.cjs --suite",
+    "test:bounded:files": "node test/run-bounded-tests.cjs --per-file",
+    "test:bounded:suite": "node test/run-bounded-tests.cjs --suite",
+    "test:layout": "node test/renderer-layout.browser.mjs",
+    "package:dir": "electron-builder --config electron-builder.config.cjs --dir --publish never",
+    "package:mac": "electron-builder --config electron-builder.config.cjs --mac --arm64 --publish never",
+    "package:win": "electron-builder --config electron-builder.config.cjs --win nsis --x64 --publish never"
+  },
+  "devDependencies": {
+    "electron": "44.12.1",
+    "electron-builder": "26.15.3"
+  },
+  "dependencies": {
+    "@anthropic-ai/mcpb": "2.1.2",
+    "electron-updater": "6.8.9"
+  }
+}

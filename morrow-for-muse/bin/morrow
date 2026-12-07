@@ -1,0 +1,638 @@
+#!/usr/bin/env python3
+"""Morrow Bridge for Muse: one front door for the operator CLIs.
+
+QOL-2 (2026-09-22): the tree has several entry points (dispatch/executor.py,
+catalog/a11y/runner.py, query/chain.py) and operators should not have to
+remember which file does what. This wrapper routes to them with friendlier
+help and consistent exit codes. It changes no behavior: every subcommand
+execs the existing entry point with the operator's arguments untouched.
+
+Subcommands:
+  dispatch  run dispatch/executor.py (manifest entries, catalog ops, journal)
+  audit     run the a11y audit mode (catalog/a11y/runner.py audit ...)
+  plan      run the a11y planner mode (catalog/a11y/runner.py plan ...)
+  query     the failed-students question: not available in this
+            version, so it refuses before any read (query/chain.py)
+  doctor    read-only health check: helper status, tree sanity
+  page-link mint one single-use helper sign-in link for the educator
+  version   read-only: print the tree version and command inventory
+  failure   read-only: look up one failure-catalog entry by id or fragment
+  mode      show or set Plan/Edit mode (settings/commands.py mode ...)
+  settings  show, get, or set a setting (settings/commands.py settings ...)
+  students  find: resolve the name the educator typed to the student's
+            course label (learners/find.py; read-only)
+  disconnect  end the Canvas connection: stop the helper, remove keepalive,
+            delete the sign-in (scripts/uninstall.sh --disconnect)
+  start     keep the helper supervised: with no cron on this machine,
+            start the keepalive background loop (helper/supervisor.py)
+
+After a reboot on a machine without cron, the first morrow command
+restarts the keepalive loop (only when install.sh chose the loop).
+
+Stdlib only.
+"""
+
+from __future__ import annotations
+
+import json
+import os
+import subprocess
+import sys
+import urllib.request
+
+DEPLOY_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+if DEPLOY_DIR not in sys.path:
+    sys.path.insert(0, DEPLOY_DIR)
+
+_COMMANDS = {
+    "moodle": ("moodle/cli.py",
+               "pair the account, find courses, and run governed Moodle operations"),
+    "dispatch": ("dispatch/executor.py",
+                 "execute manifest entries and catalog operations"),
+    "audit": ("catalog/a11y/runner.py",
+              "accessibility audit of one course target (read-only)"),
+    "plan": ("catalog/a11y/runner.py",
+             "accessibility repair planning (validates, never writes)"),
+    "query": ("query/chain.py",
+              "the failed-students question: not available in this "
+              "version (Morrow refuses it)"),
+}
+
+# audit/plan need their runner subcommand prepended.
+_PREPEND = {"audit": ["audit"], "plan": ["plan"]}
+
+# S4: one /status attempt must outlast a healthy-but-slow helper.
+# server.py's status() runs CDP calls with timeout=15s each, and
+# helper/keepalive.sh documents ~15s+ as legitimate with a 20s
+# per-attempt probe budget. Doctor gets one attempt, so 25s: any
+# helper keepalive accepts, doctor accepts.
+_DOCTOR_STATUS_TIMEOUT = 25
+
+
+def _helper_status_url():
+    """(url, tls_context) for this tree's helper /status.
+
+    LOGIN_HELPER_PORT from the environment, then helper/env
+    (MORROW_HELPER_STATUS_URL overrides). S4: https with the
+    cert-pinned context when LOGIN_HELPER_TLS_CERT/KEY put the helper
+    in TLS mode (transport.local_chromium._helper_tls_context, the
+    same condition helper/server.py and keepalive.sh use); doctor
+    probed plain http unconditionally before and read every
+    TLS-enabled helper as UNREACHABLE. No auth material is read
+    or sent: the token stays out of it (/status is open).
+    """
+    from config import tree_config
+    override = os.environ.get("MORROW_HELPER_STATUS_URL")
+    if override:
+        return override, None
+    try:
+        from transport import local_chromium as lc
+        scheme, ctx = lc._helper_tls_context()
+    except Exception:
+        scheme, ctx = "http", None
+    return "%s://127.0.0.1:%d/status" % (scheme,
+                                         tree_config.helper_port()), ctx
+
+
+def _page_link():
+    """Mint a single-use sign-in page link and print it.
+
+    Reads the launch token from the tree's 0600 token file through the
+    sanctioned transport path (never argv, logs, or output) and mints
+    one page code with POST /page-code. Prints exactly one one-time
+    URL for the educator; the code burns on its first load (10 min
+    TTL). Exit 1 when the helper is unreachable or the mint fails.
+    """
+    from config import tree_config
+    from transport import local_chromium as lc
+    port = tree_config.helper_port()
+    try:
+        scheme = lc._helper_tls_context()[0]
+    except Exception:
+        scheme = "http"
+    try:
+        code, raw = lc._helper_request("POST", "/page-code", port=port,
+                                       timeout=10)
+    except Exception as exc:
+        print("morrow page-link: helper unreachable (%s: %s)"
+              % (type(exc).__name__, exc), file=sys.stderr)
+        return 1
+    try:
+        payload = json.loads(raw.decode("utf-8"))
+        page_code = payload.get("page_code", "")
+    except Exception:
+        page_code = ""
+    if code != 200 or not page_code:
+        print("morrow page-link: mint failed (HTTP %s)" % code,
+              file=sys.stderr)
+        return 1
+    print("%s://127.0.0.1:%d/?code=%s" % (scheme, port, page_code))
+    return 0
+
+
+def _print_help():
+    lines = ["usage: bin/morrow <command> [args...]",
+             "",
+             "Morrow Bridge for Muse operator front door.",
+             "",
+             "commands:"]
+    for name in sorted(_COMMANDS):
+        script, blurb = _COMMANDS[name]
+        lines.append("  %-10s %s" % (name, blurb))
+    lines.append("  %-10s %s" % ("doctor", "read-only health check"))
+    lines.append("  %-10s %s" % ("page-link", "mint a single-use helper "
+                                  "sign-in link for the educator"))
+    lines.append("  %-10s %s" % ("version", "read-only: version and command inventory"))
+    lines.append("  %-10s %s" % ("failure", "read-only: failure-catalog lookup"))
+    lines.append("  %-10s %s" % ("mode", "show or set Plan/Edit mode "
+                                  "(status | set plan|edit)"))
+    lines.append("  %-10s %s" % ("settings", "show, get, or set a setting "
+                                  "(show | get KEY | set KEY VALUE)"))
+    lines.append("  %-10s %s" % ("students", "find --course C \"<name>\": "
+                                  "the educator's student as a course "
+                                  "label (read-only)"))
+    lines.append("  %-10s %s" % ("start", "keep the helper supervised "
+                                  "(keepalive loop when there is no cron)"))
+    lines.append("  %-10s %s" % ("disconnect", "end the Canvas connection "
+                                  "(stop helper, remove keepalive, delete "
+                                  "the sign-in); --yes to skip the prompt"))
+    lines.append("")
+    lines.append("Each command passes its arguments through to the underlying")
+    lines.append("entry point; run `bin/morrow <command> --help` for details.")
+    print("\n".join(lines))
+
+
+def _run_passthrough(name, argv):
+    script, _blurb = _COMMANDS[name]
+    script_path = os.path.join(DEPLOY_DIR, script)
+    cmd = [sys.executable, script_path] + _PREPEND.get(name, []) + argv
+    try:
+        proc = subprocess.run(cmd)
+    except OSError as exc:
+        print("morrow: cannot launch %s: %s" % (script, exc),
+              file=sys.stderr)
+        return 127
+    return proc.returncode
+
+
+def _version():
+    """Read-only version report. Reads VERSION and the command table only."""
+    version = "unknown"
+    path = os.path.join(DEPLOY_DIR, "VERSION")
+    try:
+        with open(path, "r", encoding="utf-8") as fh:
+            version = fh.read().strip() or "unknown"
+    except OSError:
+        pass
+    commands = sorted(list(_COMMANDS) + ["doctor", "version", "failure",
+                                         "mode", "settings", "students",
+                                         "disconnect", "start",
+                                         "page-link"])
+    lines = [
+        "morrow %s" % version,
+        "tree: %s" % DEPLOY_DIR,
+        "python: %s" % sys.version.split()[0],
+        "commands: %s" % " ".join(commands),
+    ]
+    print("\n".join(lines))
+    return 0
+
+
+def _failure(argv):
+    """Read-only failure-catalog lookup. Never writes; never touches the
+    network, sessions, or secrets. Exit 0 on an exact/unique hit, 1 when
+    nothing (or more than one thing) matches, 2 on usage errors."""
+    from failures.catalog import load_catalog
+
+    if not argv or argv[0] in ("-h", "--help", "help"):
+        print("usage: bin/morrow failure <id-or-text-fragment> | "
+              "bin/morrow failure --list")
+        print("")
+        print("Look up one failure-catalog entry. Read-only: the catalog")
+        print("file is loaded and validated, nothing is written.")
+        return 2 if not argv else 0
+    try:
+        cat = load_catalog()
+    except Exception as exc:
+        print("morrow failure: cannot load catalog (%s: %s)"
+              % (type(exc).__name__, exc), file=sys.stderr)
+        return 1
+
+    if argv[0] == "--list":
+        for entry in cat.entries:
+            print(entry["id"])
+        return 0
+
+    needle = " ".join(argv).strip().lower()
+    exact = cat.get(" ".join(argv).strip())
+    if exact is not None:
+        print(_render_failure(exact))
+        return 0
+    hits = [e for e in cat.entries
+            if needle in e["id"].lower() or needle in e.get("title", "").lower()]
+    if len(hits) == 1:
+        print(_render_failure(hits[0]))
+        return 0
+    if not hits:
+        print("morrow failure: no catalog entry matches %r" % needle,
+              file=sys.stderr)
+        print("hint: run `bin/morrow failure --list` for every entry id.",
+              file=sys.stderr)
+        return 1
+    print("morrow failure: %r matches %d entries:" % (needle, len(hits)),
+          file=sys.stderr)
+    for e in hits[:20]:
+        print("  %s: %s" % (e["id"], e.get("title", "")), file=sys.stderr)
+    if len(hits) > 20:
+        print("  ... and %d more" % (len(hits) - 20), file=sys.stderr)
+    return 1
+
+
+def _render_failure(entry):
+    """Human rendering of one catalog entry. Pure function, no side effects."""
+    lines = [
+        "id: %s" % entry["id"],
+        "title: %s" % entry.get("title", ""),
+        "surface: %s   severity: %s"
+        % (entry.get("surface", "?"), entry.get("severity_hint", "?")),
+    ]
+    placeholders = entry.get("placeholders") or []
+    if placeholders:
+        lines.append("placeholders: %s" % ", ".join(placeholders))
+    lines.append("")
+    lines.append("What to tell the educator:")
+    lines.append(entry.get("agent_message", "(no message recorded)"))
+    lines.append("")
+    lines.append("What to do:")
+    lines.append(entry.get("auto_action", "(no action recorded)"))
+    escalate = entry.get("escalate_when")
+    if escalate:
+        lines.append("")
+        lines.append("Escalate when:")
+        lines.append(escalate)
+    return "\n".join(lines)
+
+
+def _registry_remembers(tree_root):
+    """The id the tree-id registry recorded for this root, or None.
+
+    A light read of dispatch/executor.py's registry (no executor
+    import): doctor uses it to tell a deleted .morrow-tree-id (every
+    command fail-closes) from a legacy tree that never minted one.
+    """
+    try:
+        from config import paths as _paths
+        registry = os.path.join(_paths.morrow_home(), "trees",
+                                ".tree-id-registry.json")
+        with open(registry, encoding="utf-8") as fh:
+            doc = json.load(fh)
+        if isinstance(doc, dict):
+            found = doc.get(os.path.realpath(tree_root))
+            return found if isinstance(found, str) else None
+    except (OSError, ValueError):
+        pass
+    return None
+
+
+def _doctor(json_mode=False):
+    """Read-only health check. No auth material is read or sent; the
+    helper /status endpoint is the same read-only check operators use
+    with curl. Exit 0 only when every check passes."""
+    ok = True
+    lines = []
+    facts = {"helper": {}, "tree": {}, "entries": {}}
+
+    # 1. Helper reachability and session state (read-only).
+    status_url, status_ctx = _helper_status_url()
+    try:
+        with urllib.request.urlopen(status_url,
+                                    timeout=_DOCTOR_STATUS_TIMEOUT,
+                                    context=status_ctx) as resp:
+            payload = json.loads(resp.read().decode("utf-8"))
+    except Exception as exc:
+        lines.append("helper: UNREACHABLE (%s: %s)"
+                     % (type(exc).__name__, exc))
+        facts["helper"] = {"reachable": False,
+                            "error": "%s: %s" % (type(exc).__name__, exc)}
+        ok = False
+        payload = None
+    if payload is not None:
+        logged_in = bool(payload.get("logged_in"))
+        alive = bool(payload.get("chromium_alive"))
+        lines.append("helper: reachable (%s)" % status_url)
+        lines.append("helper: logged_in=%s chromium_alive=%s"
+                     % (logged_in, alive))
+        facts["helper"] = {"reachable": True, "logged_in": logged_in,
+                            "chromium_alive": alive}
+        horizon = payload.get("session_expiry_horizon_days")
+        if type(horizon) is not int or horizon < 0:
+            horizon = None
+        expiry_warning = payload.get("session_expiry_warning") is True
+        expiry_unknown = payload.get("session_expiry_unknown") is True
+        facts["helper"].update(session_expiry_horizon_days=horizon,
+                                session_expiry_warning=expiry_warning,
+                                session_expiry_unknown=expiry_unknown)
+        if expiry_unknown:
+            lines.append("helper: WARNING: session expiry is unknown; "
+                         "check the private sign-in helper")
+        elif expiry_warning:
+            if horizon is None:
+                lines.append("helper: WARNING: session expiry warning; "
+                             "check the private sign-in helper")
+            else:
+                lines.append("helper: WARNING: the session expires in %d "
+                             "day(s); sign in again soon" % horizon)
+        # The moodle identity check reads local tree files; its failures
+        # are local, never helper reachability, so they get their own
+        # label instead of sharing the UNREACHABLE branch above.
+        try:
+            from config import tree_config
+            if tree_config.lms_provider() == "moodle":
+                expected = tree_config.normalize_lms_base(tree_config.lms_base(), "moodle").rstrip("/")
+                profile = payload.get("profile_dir")
+                wanted_profile = tree_config.setting("LOGIN_HELPER_PROFILE_DIR",
+                    os.path.join(DEPLOY_DIR, "helper", "profile"))
+                with open(os.path.join(DEPLOY_DIR, "VERSION"), encoding="utf-8") as version_file:
+                    version = version_file.read().strip()
+                identity_ok = (payload.get("lms_provider") == "moodle"
+                               and payload.get("lms_base") == expected
+                               and payload.get("helper_version") == version
+                               and isinstance(profile, str)
+                               and os.path.realpath(os.path.expanduser(profile)) == os.path.realpath(wanted_profile))
+                verified = identity_ok and payload.get("session_verified") is True
+                facts["helper"].update(lms_provider="moodle", lms_base=expected,
+                    identity_verified=identity_ok, session_verified=verified,
+                    session_state=payload.get("session_state"))
+                if not verified:
+                    ok = False
+        except Exception as exc:
+            lines.append("helper: local identity check failed (%s: %s)"
+                         % (type(exc).__name__, exc))
+            facts["helper"]["identity_error"] = "%s: %s" % (type(exc).__name__, exc)
+            ok = False
+        # 1c. Version drift, on every provider: the helper must be this
+        # tree's build. (The moodle identity check above already
+        # compares; canvas never did.) A helper that predates the
+        # version report is flagged but not failed.
+        try:
+            with open(os.path.join(DEPLOY_DIR, "VERSION"),
+                      encoding="utf-8") as version_file:
+                tree_version = version_file.read().strip()
+            helper_version = payload.get("helper_version")
+            facts["helper"]["helper_version"] = helper_version
+            facts["helper"]["tree_version"] = tree_version
+            if helper_version is None:
+                lines.append("helper: version unknown (this helper "
+                             "predates the version report)")
+            elif helper_version != tree_version:
+                lines.append("helper: VERSION DRIFT (helper %s, tree %s; "
+                             "rerun install.sh)" % (helper_version,
+                                                    tree_version))
+                ok = False
+        except Exception as exc:
+            lines.append("helper: version check failed (%s: %s)"
+                         % (type(exc).__name__, exc))
+            facts["helper"]["version_error"] = "%s: %s" % (type(exc).__name__,
+                                                           exc)
+            ok = False
+        if not (logged_in and alive):
+            ok = False
+
+    # 1b. Account pin: reads run unpinned, but writes refuse until the
+    # account is pinned (FIRST_RUN step 3). A live session without a
+    # pin is not a failure, but saying only "healthy" hides it.
+    try:
+        from transport import state as _lane_state
+        record = _lane_state.load()
+        principal = (record or {}).get("canvas", {}).get("principal") or {}
+        if principal.get("id") is not None:
+            lines.append("pin: pinned (%s)" % principal.get("name", "?"))
+            facts["pin"] = {"pinned": True,
+                            "name": principal.get("name", "?")}
+        else:
+            lines.append("pin: MISSING (reads run; writes refuse until "
+                         "the account is pinned: FIRST_RUN step 3)")
+            facts["pin"] = {"pinned": False}
+    except Exception as exc:
+        lines.append("pin: UNREADABLE (%s: %s)"
+                     % (type(exc).__name__, exc))
+        facts["pin"] = {"pinned": False, "error": str(exc)}
+
+    # 2. Tree sanity: the files every command needs must exist and parse.
+    for rel in ("VERSION", "failures/catalog.json"):
+        path = os.path.join(DEPLOY_DIR, rel)
+        try:
+            with open(path, "r", encoding="utf-8") as fh:
+                content = fh.read()
+            if rel.endswith(".json"):
+                json.loads(content)
+            lines.append("tree: %s ok" % rel)
+            facts["tree"][rel] = "ok"
+        except Exception as exc:
+            lines.append("tree: %s BROKEN (%s)" % (rel, exc))
+            facts["tree"][rel] = "BROKEN: %s" % exc
+            ok = False
+
+    # 3. Entry points present and executable.
+    for name, (script, _blurb) in sorted(_COMMANDS.items()):
+        path = os.path.join(DEPLOY_DIR, script)
+        if os.path.isfile(path):
+            lines.append("entry: %s ok" % name)
+            facts["entries"][name] = "ok"
+        else:
+            lines.append("entry: %s MISSING (%s)" % (name, script))
+            facts["entries"][name] = "MISSING"
+            ok = False
+
+    # 4. Tree identity: the stable id every journal path derives from.
+    try:
+        from config import paths as _paths
+        uid = _paths.read_tree_uuid(DEPLOY_DIR)
+        if uid:
+            lines.append("tree-id: minted (%s)" % uid)
+            facts["tree-id"] = {"minted": True, "id": uid}
+        else:
+            remembered = _registry_remembers(DEPLOY_DIR)
+            if remembered:
+                lines.append("tree-id: DELETED (this tree minted %s: "
+                             "restore .morrow-tree-id from backup; "
+                             "commands refuse to run)" % remembered)
+                facts["tree-id"] = {"minted": False, "deleted": True,
+                                    "remembered": remembered}
+                ok = False
+            else:
+                lines.append("tree-id: legacy slug (no .morrow-tree-id; "
+                             "run install.sh to mint a stable id)")
+                facts["tree-id"] = {"minted": False, "legacy": True}
+    except Exception as exc:
+        lines.append("tree-id: UNREADABLE (%s: %s)"
+                     % (type(exc).__name__, exc))
+        facts["tree-id"] = {"error": "%s: %s" % (type(exc).__name__, exc)}
+        ok = False
+
+    # 5. Supervision: what keeps the helper alive. Reported, never
+    # failed: an unsupervised helper still serves; its absence is
+    # degraded, not broken.
+    try:
+        from helper import supervisor as _sup
+        method = _sup.detect()
+        if method == "cron":
+            installed = _sup.cron_entry_installed(DEPLOY_DIR)
+            facts["supervision"] = {"method": "cron",
+                                    "installed": installed}
+            if installed:
+                lines.append("supervision: cron entry installed")
+            else:
+                lines.append("supervision: WARNING: cron runs but no "
+                             "crontab entry keeps this tree's helper up "
+                             "(run install.sh)")
+        else:
+            state = _sup.status(DEPLOY_DIR)
+            facts["supervision"] = {
+                "method": "loop",
+                "installed": bool(state.get("installed")),
+                "running": bool(state.get("running")),
+                "pid": state.get("pid")}
+            if not state.get("installed"):
+                lines.append("supervision: WARNING: no keepalive loop "
+                             "installed for this tree (run install.sh or "
+                             "bin/morrow start)")
+            elif not state.get("running"):
+                lines.append("supervision: WARNING: keepalive loop "
+                             "installed but not running "
+                             "(run bin/morrow start)")
+            else:
+                lines.append("supervision: loop running (pid %s)"
+                             % state.get("pid"))
+    except Exception as exc:
+        lines.append("supervision: UNREADABLE (%s: %s)"
+                     % (type(exc).__name__, exc))
+        facts["supervision"] = {"error": "%s: %s" % (type(exc).__name__,
+                                                     exc)}
+
+    if json_mode:
+        # Opt-in machine-readable form. Same facts, same exit contract.
+        facts["ok"] = ok
+        print(json.dumps(facts, indent=2, sort_keys=True))
+    else:
+        print("\n".join(lines))
+    return 0 if ok else 1
+
+
+def _start():
+    """Keep this tree's helper supervised. With cron, install.sh's
+    per-tree cron entry does it; without cron, start the keepalive
+    background loop (a no-op when it already runs). After bin/morrow
+    disconnect it starts nothing: only install.sh reconnects."""
+    from config import disconnect
+    from helper import supervisor as _sup
+    if disconnect.is_disconnected():
+        print(json.dumps({
+            "started": False, "disconnected": True,
+            "message": "the educator disconnected Morrow from Canvas "
+                       "(bin/morrow disconnect), so nothing was started. "
+                       "Reconnect only when they ask: confirm it, then run "
+                       "bash install.sh from %s, and they sign in on the "
+                       "helper page" % DEPLOY_DIR}))
+        return 1
+    method = _sup.detect()
+    if method == "cron":
+        if not _sup.cron_entry_installed(DEPLOY_DIR):
+            print(json.dumps({
+                "method": "cron", "started": False, "installed": False,
+                "message": "this machine has cron, but the crontab has no "
+                           "keepalive entry for this tree, so nothing keeps "
+                           "the helper up. Run bash install.sh from %s to "
+                           "add it" % DEPLOY_DIR}))
+            return 1
+        print(json.dumps({"method": "cron", "started": False,
+                          "installed": True,
+                          "message": "cron runs this tree's keepalive "
+                                     "every 5 minutes (its crontab entry "
+                                     "is in place)"}))
+        return 0
+    out = _sup.ensure(DEPLOY_DIR)
+    out["message"] = ("the keepalive background loop %s (pid %s); it runs "
+                      "helper/keepalive.sh every 5 minutes"
+                      % ("started" if out.get("started") else
+                         "is already running", out.get("pid")))
+    print(json.dumps(out))
+    return 0
+
+
+def _resume_supervision():
+    """After a reboot without cron, the first morrow command restarts
+    the keepalive loop, but only when install.sh chose the loop for
+    this tree. Never blocks or fails a command."""
+    try:
+        from helper import supervisor as _sup
+        _sup.ensure_if_installed(DEPLOY_DIR)
+    except Exception:
+        pass
+
+
+def main(argv=None):
+    argv = list(sys.argv[1:] if argv is None else argv)
+    if not argv or argv[0] in ("-h", "--help", "help"):
+        _print_help()
+        return 0
+    name = argv[0]
+    rest = argv[1:]
+    if name == "start":
+        if rest:
+            print("usage: bin/morrow start", file=sys.stderr)
+            return 2
+        return _start()
+    # doctor is a read-only diagnostic: it must not start supervision as
+    # a side effect (disconnect is exempt for its own opposite reason).
+    if name not in ("disconnect", "doctor"):
+        _resume_supervision()
+    if name == "doctor":
+        if rest and rest != ["--json"]:
+            print("usage: bin/morrow doctor [--json]", file=sys.stderr)
+            return 2
+        return _doctor(json_mode=(rest == ["--json"]))
+    if name == "page-link":
+        if rest:
+            print("usage: bin/morrow page-link", file=sys.stderr)
+            return 2
+        return _page_link()
+    if name == "version":
+        if rest:
+            print("usage: bin/morrow version", file=sys.stderr)
+            return 2
+        return _version()
+    if name == "failure":
+        return _failure(rest)
+    if name in ("mode", "settings"):
+        from settings import commands as _settings_commands
+        return _settings_commands.main([name] + rest)
+    if name == "students":
+        if not rest or rest[0] != "find":
+            print("usage: bin/morrow students find --course C "
+                  "[--choose LABEL] \"<name as the educator typed it>\"",
+                  file=sys.stderr)
+            return 2
+        from learners import find as _find
+        return _find.main(rest[1:])
+    if name == "disconnect":
+        if rest not in ([], ["--yes"]):
+            print("usage: bin/morrow disconnect [--yes]", file=sys.stderr)
+            return 2
+        script = os.path.join(DEPLOY_DIR, "scripts", "uninstall.sh")
+        try:
+            return subprocess.run(["bash", script, "--disconnect"]
+                                  + rest).returncode
+        except OSError as exc:
+            print("morrow: cannot launch %s: %s" % (script, exc),
+                  file=sys.stderr)
+            return 127
+    if name not in _COMMANDS:
+        print("morrow: unknown command %r" % name, file=sys.stderr)
+        _print_help()
+        return 2
+    return _run_passthrough(name, rest)
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

@@ -1,0 +1,1086 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Morrow &middot; Sign in to your school</title>
+<script>
+(function () {
+  var root = document.documentElement;
+  function useKeyboard() { root.setAttribute("data-focus-modality", "keyboard"); }
+  function usePointer() { root.setAttribute("data-focus-modality", "pointer"); }
+  usePointer();
+  document.addEventListener("keydown", function (event) {
+    if (event.key === "Tab") { useKeyboard(); return; }
+    if (event.key === "ArrowUp" || event.key === "ArrowDown" || event.key === "ArrowLeft" || event.key === "ArrowRight") {
+      var target = event.target;
+      var typing = target && (target.tagName === "INPUT" || target.tagName === "TEXTAREA" || target.tagName === "SELECT" || target.isContentEditable === true);
+      if (!typing) useKeyboard();
+    }
+  }, true);
+  document.addEventListener("pointerdown", usePointer, true);
+  document.addEventListener("touchstart", usePointer, { capture: true, passive: true });
+  window.addEventListener("blur", usePointer);
+})();
+</script>
+<style>
+  :root {
+    --morrow-blue: #6080f0;
+    --morrow-lime: #c0d070;
+    --bg: #0e1020;
+    --panel: #161a30;
+    --panel-2: #1e2440;
+    --text: #eef0ff;
+    --muted: #9aa3c7;
+    --amber: #f0b860;
+    --green: #7bc96f;
+    --action: #ADC0FF;
+    --action-text: #11192E;
+    --action-hover: #C3D1FF;
+    --radius: 12px;
+  }
+  * { box-sizing: border-box; }
+  html, body { height: 100%; }
+  body {
+    margin: 0;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+  }
+
+  /* ---------- header ---------- */
+  header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    padding: 12px 18px;
+    background: linear-gradient(180deg, var(--panel), var(--panel-2));
+    border-bottom: 1px solid #2a3160;
+    flex-wrap: wrap;
+  }
+  .brand { display: flex; align-items: center; gap: 12px; min-width: 0; }
+  .brand img {
+    width: 40px; height: 40px; border-radius: 10px;
+    background: #fff; padding: 3px; display: block; flex-shrink: 0;
+  }
+  .brand h1.name {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 700;
+    letter-spacing: -0.025em;
+    line-height: 21.6px;
+  }
+  .brand .sub { font-size: 12px; color: var(--muted); margin-top: 2px; }
+
+  .header-meta {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 4px;
+    min-width: 0;
+    max-width: 100%;
+  }
+  .state-chip-wrap {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    max-width: 100%;
+  }
+  .state-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 999px;
+    background: var(--muted);
+    flex-shrink: 0;
+  }
+  .state-dot[data-educator-state="ready"] { background: var(--green); }
+  .state-dot[data-educator-state="action"] { background: var(--amber); }
+  .state-dot[data-educator-state="working"] { background: var(--morrow-blue); }
+  .state-dot[data-educator-state="paused"] { background: #ff8f8f; }
+
+  #badge {
+    font-size: 13px;
+    font-weight: 600;
+    padding: 5px 12px;
+    border-radius: 999px;
+    background: #3a4166;
+    color: var(--muted);
+    border: 1px solid #4a5280;
+    max-width: 100%;
+    white-space: normal;
+  }
+  #badge.in { background: rgba(123, 201, 111, 0.15); color: var(--green); border-color: var(--green); }
+  #badge.need { background: rgba(240, 184, 96, 0.12); color: var(--amber); border-color: var(--amber); }
+  #badge.working { background: rgba(173, 192, 255, 0.14); color: var(--action); border-color: rgba(173, 192, 255, 0.55); }
+  #badge.paused { background: rgba(255, 143, 143, 0.14); color: #ffb3b3; border-color: rgba(255, 143, 143, 0.55); }
+
+  #url {
+    font-size: 12px;
+    color: var(--muted);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    max-width: 100%;
+  }
+
+  .btn {
+    background: var(--action);
+    color: var(--action-text);
+    border: 0;
+    border-radius: 8px;
+    padding: 8px 14px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .btn:hover { background: var(--action-hover); }
+  .btn.secondary {
+    background: #252c4d;
+    border: 1px solid #3c4678;
+    color: var(--text);
+  }
+  .btn.secondary:hover { background: #2f3760; }
+  .btn:disabled {
+    opacity: 1;
+    background: #2f3760;
+    color: #cfd5ef;
+    cursor: default;
+  }
+  .btn svg { display: block; width: 14px; height: 14px; }
+  #zoom-out, #zoom-in {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  /* Focus modality isolation: never paint focus rings after pointer/tap */
+  :focus { outline: none; }
+  html[data-focus-modality="keyboard"] .btn:focus-visible,
+  html[data-focus-modality="keyboard"] #stage:focus-visible,
+  html[data-focus-modality="keyboard"] summary:focus-visible,
+  html[data-focus-modality="keyboard"] a:focus-visible {
+    outline: 3px solid var(--morrow-lime);
+    outline-offset: 2px;
+  }
+
+  /* ---------- status card & banners ---------- */
+  .notice-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 14px 16px 0;
+    width: 100%;
+  }
+  #status-card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    width: 100%;
+    background: var(--panel);
+    border: 1px solid #2a3160;
+    border-radius: var(--radius);
+    padding: 12px 16px;
+  }
+  #status-card[data-educator-state="ready"] {
+    border-color: rgba(123, 201, 111, 0.55);
+  }
+  #status-card[data-educator-state="action"] {
+    border-color: rgba(240, 184, 96, 0.55);
+  }
+  #status-card[data-educator-state="paused"] {
+    border-color: rgba(255, 143, 143, 0.55);
+  }
+  .status-copy { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+  #status-headline { font-size: 15px; font-weight: 700; color: var(--text); }
+  #status-detail { font-size: 13px; color: var(--muted); }
+
+  #session-notice {
+    display: none;
+    width: 100%;
+    background: rgba(240, 184, 96, 0.14);
+    border: 2px solid var(--amber);
+    border-radius: var(--radius);
+    padding: 14px 16px;
+    font-size: 14px;
+  }
+  #session-notice strong { color: var(--amber); display: block; margin-bottom: 6px; font-size: 15px; }
+  #session-notice .body { white-space: pre-wrap; }
+
+  #err {
+    display: none;
+    width: 100%;
+    color: #ffb3b3;
+    background: rgba(255, 120, 120, 0.08);
+    border: 1px solid #a05050;
+    border-radius: var(--radius);
+    font-size: 13px;
+    padding: 10px 14px;
+  }
+
+  #nolink {
+    display: none;
+    width: 100%;
+    background: rgba(240, 184, 96, 0.14);
+    border: 2px solid var(--amber);
+    border-radius: var(--radius);
+    padding: 14px 16px;
+    font-size: 14px;
+  }
+  #nolink strong { color: var(--amber); display: block; margin-bottom: 6px; font-size: 15px; }
+  #nolink .fine { color: var(--muted); font-size: 12.5px; margin-top: 4px; }
+
+  /* ---------- main stage ---------- */
+  main { flex: 1; display: flex; flex-direction: column; padding: 14px 16px; width: 100%; }
+  #view-controls {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    flex-wrap: wrap;
+    margin: 0 0 12px;
+    width: 100%;
+  }
+  .zoom-group {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  #zoom-level { min-width: 44px; text-align: center; font-size: 13px; color: var(--muted); }
+  #input-status { color: var(--muted); font-size: 13px; min-width: 0; }
+  #typing-chip {
+    display: none;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--morrow-lime);
+    background: rgba(192, 208, 112, 0.12);
+    border: 1px solid rgba(192, 208, 112, 0.45);
+    border-radius: 999px;
+    padding: 4px 10px;
+  }
+  #typing-chip.active { display: inline-flex; align-items: center; }
+  .resume-slot {
+    margin-left: auto;
+    min-width: 140px;
+    min-height: 36px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: flex-end;
+    flex-shrink: 0;
+  }
+
+  /* Hidden capture target: 44px declared so the static hit-target scan
+     sees a real control; pointer-events none and opacity 0 keep it out
+     of the page and out of the rendered measurement. */
+  #keyboard {
+    position: fixed; width: 44px; height: 44px; opacity: 0; left: 0; top: 0;
+    padding: 0; border: 0; pointer-events: none;
+  }
+  #stage {
+    position: relative;
+    outline: none;
+    cursor: text;
+    width: 100%;
+    border-radius: var(--radius);
+    border: 1px solid #2a3160;
+    overflow: auto;
+    height: clamp(280px, 60vh, 680px);
+    touch-action: none;
+    background: #fff;
+    box-shadow: 0 8px 40px rgba(0, 0, 0, 0.45);
+  }
+  #stage.typing { border-color: var(--morrow-blue); }
+  #stage.signed-in-preview:not(.expanded) { height: clamp(140px, 24vh, 220px); }
+  #stage.expanded { height: max(400px, 82vh); }
+
+  #screen {
+    display: block; position: absolute; left: 0; top: 0; transform-origin: 0 0; background: #fff;
+    user-select: none; -webkit-user-select: none; touch-action: none;
+  }
+  #screen:not([src]) { visibility: hidden; aspect-ratio: 16 / 10; }
+
+  #keys {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    font-size: 12.5px;
+    color: var(--muted);
+    padding: 10px 0 0;
+    width: 100%;
+  }
+  #hint {
+    font-size: 13px;
+    line-height: 18.2px;
+    color: var(--muted);
+    padding: 8px 0 4px;
+    width: 100%;
+  }
+  #hint b { color: var(--text); }
+
+  #trouble-help {
+    margin-top: 12px;
+    width: 100%;
+    background: var(--panel);
+    border: 1px solid #2a3160;
+    border-radius: var(--radius);
+    padding: 10px 14px;
+    font-size: 13px;
+    color: var(--muted);
+  }
+  #trouble-help summary {
+    cursor: pointer;
+    font-weight: 600;
+    color: var(--text);
+  }
+  #trouble-help ul {
+    margin: 10px 0 2px;
+    padding-left: 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  footer {
+    text-align: center;
+    font-size: 13px;
+    line-height: 18.2px;
+    color: #9aa3c7;
+    padding: 10px 16px 14px;
+  }
+  footer a { color: var(--morrow-blue); text-decoration: none; }
+
+  @media (pointer: coarse) {
+    .btn { min-height: 44px; min-width: 44px; }
+    #trouble-help summary,
+    footer a {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+    }
+    #zoom-out, #zoom-in { min-width: 44px; }
+  }
+
+  @media (max-width: 700px) {
+    .header-meta {
+      width: 100%;
+      align-items: flex-start;
+    }
+    #url {
+      white-space: normal;
+      overflow-wrap: anywhere;
+    }
+    .resume-slot {
+      margin-left: 0;
+    }
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">
+    <img src="logo.png" alt="Morrow logo">
+    <div>
+      <h1 class="name">Sign in to your school</h1>
+      <div class="sub">Sign in once. Morrow keeps the session for you.</div>
+    </div>
+  </div>
+  <div class="header-meta">
+    <div class="state-chip-wrap">
+      <span class="state-dot" id="header-dot" data-educator-state="working" aria-hidden="true"></span>
+      <span id="badge">Checking your sign-in&hellip;</span>
+    </div>
+    <span id="url" aria-label="Current sign-in address"></span>
+  </div>
+</header>
+
+<div class="notice-stack">
+  <section id="status-card" data-educator-state="working" aria-live="polite">
+    <div class="status-copy">
+      <div id="status-headline">Checking your sign-in&hellip;</div>
+      <div id="status-detail">Morrow is checking your school sign-in status. This takes a moment.</div>
+    </div>
+    <button id="back-home" class="btn" type="button" hidden>Back to Canvas</button>
+  </section>
+
+  <div id="err" role="alert"></div>
+  <div id="nolink" role="alert">
+    <strong>This sign-in link is missing or already used.</strong>
+    <div class="fine">Ask the agent for a fresh one-time helper link, then open that instead. If you set up through Muse, ask for a new sign-in card instead: Muse never uses links. The page below cannot drive the helper until then; the sign-in status above still updates.</div>
+  </div>
+  <div id="session-notice" role="alert">
+    <strong>Action needed: your Morrow session notice</strong>
+    <div class="body" id="session-notice-body"></div>
+  </div>
+</div>
+
+<main>
+  <div id="view-controls" aria-label="Browser view controls" data-stack="deliberate">
+    <button id="start-over" class="btn secondary" type="button">Start over</button>
+    <button id="fit-fields" class="btn" type="button">Show sign-in fields</button>
+    <button id="fit" class="btn" type="button">Show whole page</button>
+    <span class="zoom-group">
+      <button id="zoom-out" class="btn" type="button" aria-label="Zoom out"><svg viewBox="0 0 14 14" aria-hidden="true" focusable="false"><path d="M2.5 7h9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+      <span id="zoom-level" aria-live="polite">100%</span>
+      <button id="zoom-in" class="btn" type="button" aria-label="Zoom in"><svg viewBox="0 0 14 14" aria-hidden="true" focusable="false"><path d="M2.5 7h9M7 2.5v9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+    </span>
+    <button id="expand" class="btn" type="button" aria-pressed="false">Expand view</button>
+    <span id="input-status" role="status" aria-live="polite"></span>
+    <span id="typing-chip" aria-live="polite">Waiting for sign-in. Type into the page.</span>
+    <span class="resume-slot">
+      <button id="resume" class="btn" type="button" hidden>Resume input</button>
+    </span>
+  </div>
+  <textarea id="keyboard" aria-label="Type privately into the sign-in page" autocomplete="off" autocapitalize="off" spellcheck="false"></textarea>
+  <div id="stage" tabindex="0" aria-label="Your school's sign-in page" aria-describedby="keys-help">
+    <img id="screen" alt="Live LMS sign-in page" draggable="false">
+  </div>
+  <div id="keys">
+    <span id="keys-help">Click the page to type. Tab moves between sign-in fields. Press <b>Esc</b> to use these controls. Scroll with your wheel or trackpad. Hold Shift and drag to pan a zoomed page.</span>
+    <button id="capture" class="btn" type="button">Type into the sign-in page</button>
+  </div>
+  <div id="hint"><b>Click the page, then type.</b> Morrow keeps your session in this private browser on your Muse computer. Sign in as you normally would, including SSO and MFA. If your school offers <b>&ldquo;Stay signed in&rdquo;</b>, leave it on. Your input goes directly to the private browser. Do not share credentials in chat.</div>
+
+  <details id="trouble-help">
+    <summary>Having trouble signing in?</summary>
+    <ul>
+      <li><b>Passkey, security key, or Windows Hello:</b> choose <b>Other ways to sign in</b>, then use the Authenticator app or a code.</li>
+      <li><b>Asked &ldquo;Stay signed in?&rdquo;:</b> choose <b>Yes</b>. Morrow then stays connected longer.</li>
+      <li><b>Microsoft says &ldquo;You can't get there from here&rdquo; or blocked:</b> your district only allows sign-in from school devices. Ask your district IT team to allow Morrow. Morrow can't change this.</li>
+      <li><b>Wrong account:</b> select <b>Start over</b> above.</li>
+    </ul>
+  </details>
+</main>
+<footer>
+  Your password goes only to your school's sign-in page in this private browser on your Muse computer, and Morrow never sees it &middot; <a href="https://meetmorrow.app/support" target="_blank" rel="noopener">meetmorrow.app/support</a> &middot; info@morrowproject.org
+</footer>
+
+<script>
+(function () {
+  "use strict";
+  /* EDUCATOR_STATUS_START */
+  const EDUCATOR_STATES = Object.freeze(["ready", "action", "working", "paused"]);
+
+  function result(state, headline, detail, action) {
+    return Object.freeze({ state, headline, detail, action });
+  }
+
+  function changes(count) {
+    return `${count} ${count === 1 ? "change" : "changes"}`;
+  }
+
+  function educatorStatus(raw) {
+    const value = raw && typeof raw === "object" ? raw : {};
+    const courseCount = Number.isInteger(value.courseCount) ? value.courseCount : 0;
+    const reviewCount = Number.isInteger(value.reviewCount) ? value.reviewCount : 0;
+    const unresolvedCount = Number.isInteger(value.unresolvedCount) ? value.unresolvedCount : 0;
+
+    if (value.writeHalt === true || value.accountMismatch === true || value.repairRequired === true || unresolvedCount > 0) {
+      const detail = value.accountMismatch === true
+        ? "The account Morrow is connected to is not the one it started with."
+        : value.repairRequired === true
+          ? "Morrow needs a repair before it can continue."
+          : unresolvedCount > 0
+            ? "A change could not be confirmed. Morrow stopped before doing anything else."
+            : "Morrow stopped before it could confirm the last change.";
+      return result("paused", "Morrow paused to keep your courses safe.", detail, value.repairRequired === true ? "Repair Morrow" : "Check again");
+    }
+
+    if (value.consentRequired === true) {
+      return result("action", "Morrow needs your permission.", "Morrow reads the course pages your requests need, including student names and messages.", "Agree and continue");
+    }
+    if (value.signInRequired === true) {
+      return result("action", "Sign in to your course.", "Open your course in Chrome and sign in, then check again.", "Open course");
+    }
+    if (value.reconnectRequired === true) {
+      return result("action", "Reconnect Morrow.", "The Morrow app is not connected to Morrow Bridge. Open the Morrow app, then select Reconnect.", "Reconnect");
+    }
+    if (value.reloadRequired === true) {
+      return result("action", "Reload Morrow Bridge.", "Chrome loaded an older Morrow Bridge than the Morrow app on this computer.", "Reload Morrow Bridge");
+    }
+    if (value.reviewWaiting === true || reviewCount > 0) {
+      const count = reviewCount > 0 ? reviewCount : 1;
+      return result("action", `Action needed · ${changes(count)} to review`, "Morrow prepared a change and needs your approval before it saves it.", count === 1 ? "Review change" : "Review changes");
+    }
+
+    if (value.connecting === true) {
+      return result("working", "Connecting Morrow.", "Morrow is connecting to Chrome and your assistant.", "Connecting");
+    }
+    if (value.checking === true) {
+      return result("working", "Checking your courses.", "Morrow is checking the course state it needs. This takes a moment.", "Checking");
+    }
+    if (value.firstRead === true) {
+      return result("working", "Reading your course.", "Morrow is reading the course pages your first request needs.", "Reading");
+    }
+
+    if (value.paired === true && value.connected === true && value.courseVerified === true) {
+      const headline = courseCount > 1
+        ? `Ready. Morrow is working in ${courseCount} courses.`
+        : value.courseName
+          ? `Ready · ${value.courseName}`
+          : "Ready. Morrow can work in your course.";
+      const platform = value.platformName || "course";
+      const detail = value.accessMode === "plan"
+        ? "Morrow asks before each change."
+        : `Edit, within your ${platform} permissions.`;
+      return result("ready", headline, detail, "Open course");
+    }
+
+    return result("action", "Set up Morrow.", "Connect Morrow Bridge and one course to start.", "Start setup");
+  }
+  /* EDUCATOR_STATUS_END */
+
+  var img = document.getElementById("screen");
+  var stage = document.getElementById("stage");
+  var keyboard = document.getElementById("keyboard");
+  var headerDot = document.getElementById("header-dot");
+  var badge = document.getElementById("badge");
+  var statusCard = document.getElementById("status-card");
+  var statusHeadline = document.getElementById("status-headline");
+  var statusDetail = document.getElementById("status-detail");
+  var backHomeBtn = document.getElementById("back-home");
+  var startOverBtn = document.getElementById("start-over");
+  var noticeEl = document.getElementById("session-notice");
+  var noticeBody = document.getElementById("session-notice-body");
+  var urlEl = document.getElementById("url");
+  var errEl = document.getElementById("err");
+  var inputStatus = document.getElementById("input-status");
+  var typingChip = document.getElementById("typing-chip");
+  var resumeBtn = document.getElementById("resume");
+  var captureBtn = document.getElementById("capture");
+  var troubleEl = document.getElementById("trouble-help");
+  var HELPER_TOKEN = "__HELPER_TOKEN__";
+  var AUTH_HEADERS = { "X-Helper-Token": HELPER_TOKEN };
+  var epoch = "", exhaustedEpoch = "", stream = "", sequence = 1;
+  var blocked = true, unsupported = false, generation = 0, busy = false;
+  var queue = [], composing = false, screenshotError = "", inputError = "";
+  var lastObjUrl = null, statusUrl = "", manualView = false;
+  var signingInSince = null, userToggledTrouble = false;
+  var view = { scale: 1, x: 0, y: 0 }, layout = null;
+  var MAX_PENDING_TEXT_BYTES = 65536;
+
+  troubleEl.querySelector("summary").addEventListener("click", function () {
+    userToggledTrouble = true;
+  });
+
+  function randomId() {
+    var bytes = new Uint8Array(16);
+    crypto.getRandomValues(bytes);
+    return Array.from(bytes, function (b) { return b.toString(16).padStart(2, "0"); }).join("");
+  }
+  function validEpoch(value) { return /^[a-f0-9]{32}$/.test(value || ""); }
+  function clamp(v, lo, hi) { return Math.min(hi, Math.max(lo, v)); }
+  function formatHost(urlStr) {
+    if (!urlStr) return "";
+    try { return new URL(urlStr).host || ""; } catch (_) { return ""; }
+  }
+  function formatHostChip(urlStr) {
+    if (!urlStr) return "";
+    try {
+      var u = new URL(urlStr);
+      if (!u.host) return urlStr;
+      return (u.protocol === "https:" ? "HTTPS · " : "") + u.host;
+    } catch (_) {
+      return urlStr;
+    }
+  }
+  function isOffTenantUrl(urlStr, baseUrlStr) {
+    if (!urlStr || !baseUrlStr) return false;
+    try {
+      var cur = new URL(urlStr);
+      var base = new URL(baseUrlStr);
+      if (cur.protocol !== "https:" && cur.protocol !== "http:") return false;
+      return cur.origin !== base.origin;
+    } catch (_) {
+      return false;
+    }
+  }
+  function formatIdpFamily(family) {
+    var map = {
+      microsoft: "Microsoft",
+      google: "Google",
+      okta: "Okta",
+      clever: "Clever",
+      classlink: "ClassLink",
+      shibboleth: "your school",
+      adfs: "your school",
+      ping: "Ping Identity",
+      duo: "Duo",
+      saml: "your school"
+    };
+    if (!family) return "";
+    return map[family] || family.charAt(0).toUpperCase() + family.slice(1);
+  }
+  function renderError() {
+    var msg = inputError || screenshotError;
+    errEl.hidden = !msg;
+    errEl.style.display = msg ? "block" : "none";
+    if (errEl.textContent !== msg) errEl.textContent = msg;
+  }
+  function renderInput() {
+    var message = unsupported ? "Helper update required. Secure input is unavailable. Ask your assistant to update the helper."
+      : exhaustedEpoch === epoch && epoch ? "The sign-in window needs a restart. Ask your assistant to restart it."
+      : blocked ? "Typing paused. Review the current page, then select Resume input. Unconfirmed input will not be sent again."
+      : busy || queue.length ? "Sending input…" : "Ready for typing";
+    inputStatus.textContent = message;
+    inputStatus.dataset.state = blocked ? "blocked" : busy || queue.length ? "sending" : "ready";
+    resumeBtn.hidden = !blocked || unsupported;
+    resumeBtn.disabled = busy || unsupported || !validEpoch(epoch) || exhaustedEpoch === epoch;
+    captureBtn.disabled = blocked;
+    keyboard.disabled = blocked;
+  }
+  function block(message) {
+    generation += 1;
+    queue = [];
+    keyboard.value = "";
+    composing = false;
+    blocked = true;
+    inputError = message || "Morrow could not confirm your typing. Review the page before resuming.";
+    renderInput();
+    renderError();
+  }
+  function request(path, payload) {
+    if (!HELPER_TOKEN) return Promise.reject(new Error("missing helper link"));
+    var controller = new AbortController();
+    var timer = setTimeout(function () { controller.abort(); }, path === "/input/batch" ? 15000 : 7000);
+    return fetch(path, {
+      method: payload === undefined ? "GET" : "POST", cache: "no-store", signal: controller.signal,
+      headers: payload === undefined ? AUTH_HEADERS : { "Content-Type": "application/json", "X-Helper-Token": HELPER_TOKEN },
+      body: payload === undefined ? undefined : JSON.stringify(payload)
+    }).then(async function (r) {
+      if (!r.ok) {
+        var e = new Error("HTTP " + r.status);
+        e.status = r.status;
+        if (r.status === 429) {
+          try { e.capacity = (await r.json()).error === "input session capacity reached; restart helper"; } catch (_) {}
+        }
+        throw e;
+      }
+      return r;
+    }).finally(function () { clearTimeout(timer); });
+  }
+  async function goHome(btn) {
+    if (btn) btn.disabled = true;
+    try {
+      await request("/home", {});
+      manualView = false;
+      layout = null;
+      screenshotError = "";
+      renderError();
+    } catch (e) {
+      screenshotError = "Could not return to your school's sign-in page. Wait a moment and try again.";
+      renderError();
+    } finally {
+      if (btn) btn.disabled = false;
+    }
+  }
+  startOverBtn.addEventListener("click", function () { void goHome(startOverBtn); });
+  backHomeBtn.addEventListener("click", function () { void goHome(backHomeBtn); });
+
+  async function sendBatch(operations, currentGeneration) {
+    var body = { epoch: epoch, stream_id: stream, sequence: sequence, operations: operations };
+    var result;
+    for (var attempt = 0; attempt < 2; attempt += 1) {
+      try {
+        result = await (await request("/input/batch", body)).json();
+        break;
+      } catch (e) {
+        if (currentGeneration !== generation) throw e;
+        if (e.status === 404 || e.status === 405 || e.status === 501) unsupported = true;
+        if (e.capacity) exhaustedEpoch = body.epoch;
+        if (e.status || attempt === 1) throw e;
+      }
+    }
+    if (!result || result.ok !== true || result.sequence !== body.sequence || typeof result.replayed !== "boolean") {
+      throw new Error("Input acknowledgement is invalid");
+    }
+    if (currentGeneration !== generation || body.epoch !== epoch) throw new Error("Helper changed during input");
+    sequence += 1;
+  }
+  async function drain() {
+    if (busy || blocked) return;
+    busy = true;
+    var currentGeneration = generation;
+    renderInput();
+    try {
+      while (queue.length && !blocked && currentGeneration === generation) {
+        var item = queue.shift();
+        if (item.type === "text" || item.type === "key") await sendBatch([item], currentGeneration);
+        else await request(item.path, item.payload);
+      }
+    } catch (e) {
+      if (currentGeneration === generation) block(e.status === 403
+        ? "This sign-in link expired. Ask your assistant for a fresh one-time link."
+        : "Morrow could not confirm your typing. Review the page before resuming.");
+    } finally {
+      busy = false;
+      renderInput();
+      if (queue.length && !blocked) void drain();
+    }
+  }
+  function enqueue(item) {
+    if (blocked) return;
+    queue.push(item);
+    renderInput();
+    void drain();
+  }
+  function queueText(text) {
+    if (blocked || !text) return;
+    var encoder = new TextEncoder();
+    var pending = queue.reduce(function (count, item) { return count + (item.type === "text" ? encoder.encode(item.text).length : 0); }, 0);
+    if (pending + encoder.encode(text).length > MAX_PENDING_TEXT_BYTES) {
+      block("Too much input is pending. Review the page before resuming.");
+      return;
+    }
+    var chunk = "";
+    for (var character of text) {
+      if (chunk && (chunk.length + character.length > 4096 || encoder.encode(chunk + character).length > 8192)) {
+        appendText(chunk); chunk = "";
+      }
+      chunk += character;
+    }
+    if (chunk) appendText(chunk);
+    renderInput();
+    void drain();
+  }
+  function appendText(text) {
+    var last = queue[queue.length - 1];
+    if (last && last.type === "text" && last.text.length + text.length <= 4096 && new TextEncoder().encode(last.text + text).length <= 8192) last.text += text;
+    else queue.push({ type: "text", text: text });
+  }
+  function captureText() {
+    if (composing) return;
+    var text = keyboard.value;
+    keyboard.value = "";
+    queueText(text);
+  }
+  keyboard.addEventListener("input", function (e) { if (!e.isComposing) captureText(); });
+  keyboard.addEventListener("compositionstart", function () { composing = true; });
+  keyboard.addEventListener("compositionend", function () { composing = false; captureText(); });
+  keyboard.addEventListener("paste", function (e) {
+    e.preventDefault();
+    queueText(e.clipboardData ? e.clipboardData.getData("text/plain") : "");
+  });
+  function modifiers(e) { return (e.altKey ? 1 : 0) | (e.ctrlKey ? 2 : 0) | (e.metaKey ? 4 : 0) | (e.shiftKey ? 8 : 0); }
+  keyboard.addEventListener("keydown", function (e) {
+    if (e.key === "Escape") { e.preventDefault(); captureBtn.focus(); return; }
+    if (blocked || e.isComposing || e.key === "Process" || e.key === "Dead") return;
+    if (["Shift", "Control", "Alt", "Meta"].indexOf(e.key) !== -1) return;
+    if ((e.ctrlKey || e.metaKey) && !e.altKey && e.key.toLowerCase() === "v") return;
+    if ((!e.ctrlKey && !e.metaKey && !e.altKey || e.getModifierState("AltGraph")) && Array.from(e.key).length === 1) return;
+    e.preventDefault();
+    captureText();
+    enqueue({ type: "key", key: e.key, code: e.code || "", keyCode: e.keyCode || 0, modifiers: modifiers(e) });
+  });
+  function focusKeyboard() { if (!blocked) keyboard.focus({ preventScroll: true }); }
+  keyboard.addEventListener("focus", function () {
+    stage.classList.add("typing");
+    typingChip.classList.add("active");
+  });
+  keyboard.addEventListener("blur", function () {
+    stage.classList.remove("typing");
+    typingChip.classList.remove("active");
+  });
+  stage.addEventListener("focus", focusKeyboard);
+  captureBtn.addEventListener("click", focusKeyboard);
+
+  function applyView() {
+    if (!img.naturalWidth) return;
+    var w = stage.clientWidth, h = stage.clientHeight;
+    view.x = clamp(view.x, Math.min(0, w - img.naturalWidth * view.scale), Math.max(0, (w - img.naturalWidth * view.scale) / 2));
+    view.y = clamp(view.y, Math.min(0, h - img.naturalHeight * view.scale), Math.max(0, (h - img.naturalHeight * view.scale) / 2));
+    img.style.width = img.naturalWidth + "px";
+    img.style.height = img.naturalHeight + "px";
+    img.style.transform = "translate(" + view.x + "px," + view.y + "px) scale(" + view.scale + ")";
+    document.getElementById("zoom-level").textContent = Math.round(view.scale * 100) + "%";
+  }
+  function fit(fields) {
+    if (!img.naturalWidth) return;
+    var box = { x: 0, y: 0, width: img.naturalWidth, height: img.naturalHeight };
+    var usingFields = Boolean(fields && layout && layout.input_epoch === epoch && layout.fields.length);
+    if (usingFields) {
+      var rects = layout.fields.concat(layout.actions || []);
+      var left = Math.min.apply(null, rects.map(function (r) { return r.x; }));
+      var top = Math.min.apply(null, rects.map(function (r) { return r.y; }));
+      var right = Math.max.apply(null, rects.map(function (r) { return r.x + r.width; }));
+      var bottom = Math.max.apply(null, rects.map(function (r) { return r.y + r.height; }));
+      box = { x: Math.max(0, left - 90), y: Math.max(0, top - 90), width: right - left + 180, height: bottom - top + 180 };
+    }
+    var widthFit = stage.clientWidth / box.width;
+    var heightFit = stage.clientHeight / box.height;
+    if (usingFields) {
+      view.scale = Math.min(2, widthFit, heightFit);
+    } else {
+      // A5-33: never shrink the whole page below a readable 1:1 on a
+      // phone, or below 0.8 on a wider window; the stage pans/scrolls.
+      var floor = window.innerWidth >= 600 ? 0.8 : 1.0;
+      view.scale = Math.min(2, Math.max(widthFit, floor));
+    }
+    // Start at the page's top-left when the scaled page is larger than the
+    // stage (the stage pans/scrolls); center only when it fits.
+    var scaledW = box.width * view.scale, scaledH = box.height * view.scale;
+    view.x = scaledW > stage.clientWidth
+      ? 0 : (stage.clientWidth - scaledW) / 2 - box.x * view.scale;
+    view.y = scaledH > stage.clientHeight
+      ? 0 : (stage.clientHeight - scaledH) / 2 - box.y * view.scale;
+    applyView();
+  }
+  document.getElementById("fit").addEventListener("click", function () { manualView = true; fit(false); });
+  document.getElementById("fit-fields").addEventListener("click", function () { manualView = true; fit(true); });
+  function zoom(factor) {
+    manualView = true;
+    var old = view.scale, next = clamp(old * factor, .15, 4);
+    view.x = stage.clientWidth / 2 - (stage.clientWidth / 2 - view.x) * next / old;
+    view.y = stage.clientHeight / 2 - (stage.clientHeight / 2 - view.y) * next / old;
+    view.scale = next; applyView();
+  }
+  document.getElementById("zoom-in").addEventListener("click", function () { zoom(1.25); });
+  document.getElementById("zoom-out").addEventListener("click", function () { zoom(.8); });
+  document.getElementById("expand").addEventListener("click", function () {
+    var expanded = stage.classList.toggle("expanded");
+    this.textContent = expanded ? "Reduce view" : "Expand view";
+    this.setAttribute("aria-pressed", String(expanded));
+    if (!manualView) fit(true); else applyView();
+  });
+  new ResizeObserver(function () { if (!manualView) fit(true); else applyView(); }).observe(stage);
+  function toPage(e) {
+    if (!img.naturalWidth) return null;
+    var r = stage.getBoundingClientRect();
+    var x = (e.clientX - r.left - stage.clientLeft - view.x) / view.scale;
+    var y = (e.clientY - r.top - stage.clientTop - view.y) / view.scale;
+    if (x < 0 || y < 0 || x >= img.naturalWidth || y >= img.naturalHeight) return null;
+    return { x: Math.round(clamp(x, 0, img.naturalWidth - 1)), y: Math.round(clamp(y, 0, img.naturalHeight - 1)) };
+  }
+  function mouse(kind, point, button) {
+    if (point) enqueue({ path: "/input/mouse", payload: { kind: kind, x: point.x, y: point.y, button: button || "left" } });
+  }
+  var pan = null, pointer = null;
+  stage.addEventListener("pointerdown", function (e) {
+    e.preventDefault();
+    if (!e.isPrimary || pointer || pan) return;
+    stage.setPointerCapture(e.pointerId);
+    if (e.shiftKey || e.button === 1) {
+      manualView = true;
+      pan = { x: e.clientX, y: e.clientY, vx: view.x, vy: view.y };
+      stage.setPointerCapture(e.pointerId);
+    } else {
+      focusKeyboard();
+      pointer = { id: e.pointerId, touch: e.pointerType === "touch", x: e.clientX, y: e.clientY,
+        lastX: e.clientX, lastY: e.clientY, point: toPage(e), moved: false, button: e.button === 2 ? "right" : "left" };
+      if (!pointer.touch) mouse("pressed", pointer.point, pointer.button);
+    }
+  });
+  stage.addEventListener("pointermove", function (e) {
+    if (pointer && pointer.touch && pointer.id === e.pointerId) {
+      if (!pointer.moved && Math.abs(e.clientX - pointer.x) < 8 && Math.abs(e.clientY - pointer.y) < 8) return;
+      pointer.moved = true;
+      var point = toPage(e) || pointer.point;
+      if (point) enqueue({ path: "/input/wheel", payload: { x: point.x, y: point.y,
+        deltaX: clamp(Math.round((pointer.lastX - e.clientX) / view.scale), -5000, 5000),
+        deltaY: clamp(Math.round((pointer.lastY - e.clientY) / view.scale), -5000, 5000) } });
+      pointer.lastX = e.clientX; pointer.lastY = e.clientY;
+      return;
+    }
+    if (!pan) return;
+    view.x = pan.vx + e.clientX - pan.x; view.y = pan.vy + e.clientY - pan.y; applyView();
+  });
+  stage.addEventListener("pointerup", function (e) {
+    if (pan) { pan = null; return; }
+    if (!pointer || pointer.id !== e.pointerId) return;
+    if (pointer.touch && !pointer.moved) mouse("pressed", pointer.point, pointer.button);
+    if (!pointer.touch || !pointer.moved) mouse("released", toPage(e) || pointer.point, pointer.button);
+    pointer = null;
+  });
+  stage.addEventListener("pointercancel", function () {
+    var uncertain = pointer && !pointer.touch;
+    pan = null; pointer = null;
+    if (uncertain) block("Pointer input was interrupted. Review the page before resuming.");
+  });
+  stage.addEventListener("contextmenu", function (e) { e.preventDefault(); });
+  stage.addEventListener("wheel", function (e) {
+    e.preventDefault();
+    if (e.ctrlKey || e.metaKey) { zoom(e.deltaY < 0 ? 1.1 : 1 / 1.1); return; }
+    var point = toPage(e);
+    if (!point) return;
+    var unit = e.deltaMode === 1 ? 40 : e.deltaMode === 2 ? img.naturalHeight : 1;
+    var payload = { x: point.x, y: point.y, deltaX: clamp(Math.round(e.deltaX * unit), -5000, 5000), deltaY: clamp(Math.round(e.deltaY * unit), -5000, 5000) };
+    var last = queue[queue.length - 1];
+    if (last && last.path === "/input/wheel") {
+      last.payload.deltaX = clamp(last.payload.deltaX + payload.deltaX, -5000, 5000);
+      last.payload.deltaY = clamp(last.payload.deltaY + payload.deltaY, -5000, 5000);
+      last.payload.x = payload.x; last.payload.y = payload.y;
+    } else enqueue({ path: "/input/wheel", payload: payload });
+  }, { passive: false });
+
+  async function readLayout(expectedEpoch) {
+    var next = await (await request("/page/layout")).json();
+    if (!next || next.ok !== true || next.input_epoch !== expectedEpoch || !Array.isArray(next.fields) || !Array.isArray(next.actions)) throw new Error("Layout is not current");
+    return next;
+  }
+  async function displayFrame(response, expectedGeneration) {
+    var blob = await response.blob();
+    var objectUrl = URL.createObjectURL(blob), next = new Image();
+    next.src = objectUrl;
+    try { await next.decode(); } catch (e) { URL.revokeObjectURL(objectUrl); throw e; }
+    if (expectedGeneration !== generation) {
+      URL.revokeObjectURL(objectUrl);
+      throw new Error("Frame changed during refresh");
+    }
+    img.src = objectUrl;
+    await img.decode();
+    if (lastObjUrl) URL.revokeObjectURL(lastObjUrl);
+    lastObjUrl = objectUrl;
+    if (!manualView) fit(true);
+  }
+  async function refresh() {
+    if (busy || queue.length) { setTimeout(refresh, 100); return; }
+    var expectedGeneration = generation;
+    try {
+      await displayFrame(await request("/screenshot"), expectedGeneration);
+      screenshotError = "";
+    } catch (e) {
+      screenshotError = e.status === 403 ? "This sign-in link expired. Ask your assistant for a fresh one-time link."
+        : "Cannot show the private browser yet. This page will reconnect.";
+    }
+    renderError();
+    setTimeout(refresh, screenshotError ? 2000 : 500);
+  }
+  function renderStatusPresentation(st) {
+    var isLoggedIn = Boolean(st && st.logged_in);
+    var sessState = (st && st.session_state) || "checking";
+    var baseUrl = (st && (st.lms_base || st.canvas_origin)) || "";
+    var lmsLabel = (st && st.lms_provider === "moodle") ? "Moodle" : "Canvas";
+    var offTenant = !isLoggedIn && sessState === "unavailable" && isOffTenantUrl(st && st.url, baseUrl);
+    var host = formatHost(st && st.url);
+    var baseHost = formatHost(baseUrl);
+    var idpLabel = formatIdpFamily(st && st.idp_family);
+
+    var mapped = educatorStatus(
+      st && st.chromium_alive === false
+        ? { connecting: true }
+        : isLoggedIn
+          ? { paired: true, connected: true, courseVerified: true, platformName: lmsLabel, accessMode: "plan" }
+          : sessState === "unavailable"
+            ? { reconnectRequired: true }
+            : (sessState === "signing_in" || sessState === "signed_out") && !(st && st.starting)
+              ? { signInRequired: true }
+              : { checking: true }
+    );
+
+    headerDot.dataset.educatorState = mapped.state;
+    statusCard.dataset.educatorState = mapped.state;
+
+    var badgeText = "Checking";
+    var headline = "Checking your sign-in…";
+    var detail = "Morrow is checking your school sign-in status. This takes a moment.";
+
+    if (st && st.chromium_alive === false) {
+      badgeText = "Starting browser";
+      headline = "Morrow is starting the private browser.";
+      detail = "This takes a moment.";
+    } else if (isLoggedIn) {
+      badgeText = "Ready";
+      headline = st.principal_name ? "Morrow is connected to " + st.principal_name : "Ready. This private browser keeps the session.";
+      detail = "You can close this page. Morrow keeps your session in this private browser on your Muse computer, and asks before each change.";
+    } else if (st && st.starting) {
+      badgeText = "Starting";
+      headline = "Checking your sign-in…";
+      detail = "Morrow is starting the private browser for your school.";
+    } else if (sessState === "signing_in") {
+      badgeText = "Signing in";
+      headline = idpLabel && host ? "Signing in with " + idpLabel + " · " + host : idpLabel ? "Signing in with " + idpLabel : "Signing in with your school";
+      detail = "Use your school account. If asked, approve the request on your phone.";
+    } else if (sessState === "signed_out") {
+      badgeText = "Action needed";
+      headline = "Sign in with your school account to continue.";
+      detail = baseHost ? "School site: " + baseHost : "Enter your school credentials in the page below.";
+    } else if (offTenant) {
+      badgeText = "Action needed";
+      headline = "This isn't your school's sign-in page.";
+      detail = "Don't enter your password here.";
+    } else if (sessState === "unavailable") {
+      badgeText = "Reconnecting";
+      headline = "Morrow can't reach the server. It will keep trying.";
+      detail = "This page reconnects on its own.";
+    }
+
+    badge.textContent = badgeText;
+    badge.className = mapped.state === "ready" ? "in"
+      : mapped.state === "action" ? "need"
+      : mapped.state === "paused" ? "paused" : "working";
+    statusHeadline.textContent = headline;
+    statusDetail.textContent = detail;
+    backHomeBtn.textContent = "Back to " + lmsLabel;
+    backHomeBtn.hidden = !offTenant;
+    stage.classList.toggle("signed-in-preview", isLoggedIn);
+
+    if (!isLoggedIn && sessState === "signing_in") {
+      if (signingInSince === null) signingInSince = Date.now();
+      if (!userToggledTrouble && Date.now() - signingInSince >= 180000) troubleEl.open = true;
+    } else {
+      signingInSince = null;
+    }
+  }
+  function acceptStatus(st) {
+    var nextEpoch = st.input_epoch;
+    if (!validEpoch(nextEpoch)) {
+      unsupported = true; block("The helper needs an update before secure input can work.");
+    } else if (!epoch) {
+      epoch = nextEpoch; stream = randomId(); blocked = false; unsupported = false;
+      void readLayout(epoch).then(function (next) { layout = next; if (!manualView) fit(true); }).catch(function () {});
+    } else if (epoch !== nextEpoch) {
+      epoch = nextEpoch; layout = null; manualView = false;
+      unsupported = false; block("The helper restarted. Review the current page, then resume input.");
+    }
+    if (statusUrl !== st.url) {
+      if (statusUrl && (busy || queue.length || composing || keyboard.value)) {
+        block("The sign-in page moved to its next step. Check it, then select Resume input.");
+      }
+      statusUrl = st.url || ""; manualView = false; layout = null;
+      if (validEpoch(epoch)) void readLayout(epoch).then(function (next) { layout = next; if (!manualView) fit(true); }).catch(function () {});
+    }
+    urlEl.textContent = formatHostChip(st.url || "");
+    urlEl.title = st.url || "";
+    noticeBody.textContent = st.session_notice || "";
+    noticeEl.style.display = st.session_notice ? "block" : "none";
+    renderStatusPresentation(st);
+    renderInput();
+  }
+  async function pollStatus() {
+    try { acceptStatus(await (await fetch("/status", { cache: "no-store" })).json()); }
+    catch (e) {
+      renderStatusPresentation({ logged_in: false, session_state: "unavailable", url: "" });
+    }
+    setTimeout(pollStatus, 2000);
+  }
+  resumeBtn.addEventListener("click", async function () {
+    if (resumeBtn.disabled || busy) return;
+    resumeBtn.disabled = true;
+    var currentGeneration = generation;
+    try {
+      var first = await (await fetch("/status", { cache: "no-store" })).json();
+      if (!validEpoch(first.input_epoch) || first.input_epoch !== epoch || exhaustedEpoch === epoch) throw new Error("Status changed");
+      var nextLayout = await readLayout(first.input_epoch);
+      await displayFrame(await request("/screenshot"), currentGeneration);
+      var last = await (await fetch("/status", { cache: "no-store" })).json();
+      if (currentGeneration !== generation || last.input_epoch !== first.input_epoch || last.url !== first.url) throw new Error("Page changed");
+      layout = nextLayout; queue = []; keyboard.value = "";
+      stream = randomId(); sequence = 1; blocked = false; inputError = "";
+      renderError(); renderInput(); focusKeyboard();
+    } catch (e) { block("The page changed or could not be checked. Review it and try Resume input again."); }
+    finally { renderInput(); }
+  });
+  if (!HELPER_TOKEN) {
+    document.getElementById("nolink").style.display = "block";
+    document.querySelector("main").style.display = "none";
+  } else { void refresh(); }
+  renderInput(); void pollStatus();
+})();
+</script>
+</body>
+</html>

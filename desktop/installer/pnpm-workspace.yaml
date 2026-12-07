@@ -1,0 +1,37 @@
+packages:
+  - .
+engineStrict: true
+saveExact: true
+strictPeerDependencies: true
+minimumReleaseAge: 0
+overrides:
+  tmp@<0.2.6: 0.2.7
+  brace-expansion@<1.1.21: 1.1.21
+  brace-expansion@>=2.0.0 <2.1.7: 2.1.7
+  brace-expansion@>=4.0.0 <5.0.12: 5.0.12
+  fast-uri@>=3.0.0 <3.1.9: 3.1.9
+  zod@<4.6.6: 4.6.7
+  undici@>=6.0.0 <6.29.1: 6.29.2
+  undici@>=7.0.0 <7.30.1: 7.30.5
+  node-forge@<1.4.3: 1.4.4
+  minimatch@>=7.0.0 <11.0.8: 11.0.10
+  cross-spawn@>=7.0.0 <7.1.1: 7.1.2
+  tar@<8.0.2: 8.1.3
+  glob@<=14.0.5: 14.0.7
+  # get 3 uses only bootstrap(); global-agent 4 removes the vulnerable sprintf-js chain.
+  '@electron/get@3.1.0>global-agent': 4.1.3
+allowBuilds:
+  electron: true
+  electron-winstaller: false
+auditConfig:
+  ignoreGhsas:
+    # GHSA-ch52-4w7c-c8xp / CVE-2026-93748: unpatched shared HTTP-cache disclosure.
+    # Pinned build-only path: electron-builder26.15.3 -> app-builder-lib ->
+    # @electron/get3.1.0 -> got11.8.6 -> cacheable-request7.0.4 -> http-cache-semantics4.2.0.
+    # Morrow sets no HTTP response cache; actual builder and positive-control proof
+    # confirms CachePolicy is never constructed in the release download path.
+    # The application production closure excludes the chain. Bundled Node/npm has
+    # a dormant copy, but Morrow never invokes npm/npx/corepack.
+    # Rechecked by dependency-cache-audit.test.cjs; review on every builder bump.
+    # Remove when a patched package or supported stable builder/get5 toolchain ships.
+    - GHSA-ch52-4w7c-c8xp

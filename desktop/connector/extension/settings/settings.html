@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <script src="../brand/focus-modality.js"></script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Morrow Bridge: Courses & access</title>
+  <link rel="stylesheet" href="../brand/theme.css">
+  <link rel="stylesheet" href="settings.css">
+</head>
+<body>
+  <main class="shell">
+    <header class="page-header">
+      <span class="brand-wordmark"><img class="brand-mark" src="../brand/morrow-knot.svg" alt=""><span>morrow</span></span>
+      <div>
+        <h1>Courses & access</h1>
+        <p class="lede">Courses you connect start in Edit, within what your account can do. Choose Ask first for any course to review changes before they happen.</p>
+        <button id="private-chat-open" class="secondary" type="button">Ask privately</button>
+      </div>
+    </header>
+
+    <div id="edit-access-banner" class="edit-access-banner" hidden>
+      <p id="edit-access-banner-text"></p>
+      <button id="ask-first-all-courses" type="button">Ask first in all courses</button>
+    </div>
+    <p id="notice" class="notice" hidden></p>
+    <p id="error" class="error" role="alert" hidden></p>
+    <p id="announcement" class="sr-only" role="status" aria-live="polite"></p>
+
+    <section class="panel connections-panel" aria-labelledby="courses-title">
+      <div class="section-heading courses-heading">
+        <div>
+          <h2 id="courses-title">Your courses</h2>
+          <p id="connection-status" class="field-help">Checking connected courses…</p>
+        </div>
+        <button id="refresh" class="secondary" type="button">Refresh connected courses</button>
+      </div>
+      <div class="course-tools">
+        <label class="search-field" id="course-search-field" for="course-filter">
+          <span>Search courses or sites</span>
+          <input id="course-filter" type="search" autocomplete="off">
+        </label>
+        <label class="platform-field" for="course-platform-filter" hidden>
+          <span>Platform</span>
+          <select id="course-platform-filter"><option value="all">All platforms</option></select>
+        </label>
+        <label class="term-field" for="course-term-filter" hidden>
+          <span>Term</span>
+          <select id="course-term-filter"><option value="all">All terms</option></select>
+        </label>
+        <button id="course-select-mode" class="secondary" type="button" aria-pressed="false">Select</button>
+      </div>
+      <div id="course-scope" class="course-scope-tabs" role="group" aria-label="Show" data-stack="deliberate" hidden></div>
+      <div id="course-list" class="course-list" aria-busy="true">
+        <p class="state-message">Loading connected courses…</p>
+      </div>
+      <div id="course-show-more-row" class="course-show-more-row" hidden>
+        <button id="course-show-more" class="secondary" type="button">Show more</button>
+      </div>
+      <div id="discovery-more-row" class="course-show-more-row" hidden>
+        <button id="discovery-more" class="secondary" type="button">Load more available courses</button>
+      </div>
+      <div id="course-bulk-bar" class="course-bulk-bar" hidden role="region" aria-label="Course access actions">
+        <p id="course-bulk-count"></p>
+        <div class="action-buttons" data-stack="deliberate">
+          <button id="course-bulk-plan" class="secondary" type="button">Set to Ask first</button>
+          <button id="course-bulk-routine" type="button">Set to Edit</button>
+          <details class="bulk-overflow" id="course-bulk-overflow">
+            <summary class="secondary" aria-label="More course access actions">More actions</summary>
+            <div class="bulk-overflow-menu">
+              <button id="course-bulk-disconnect" class="secondary danger-action" type="button">Not connected</button>
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section id="mode-panel" class="panel mode-panel" aria-labelledby="mode-title" hidden>
+      <div class="section-heading">
+        <div>
+          <h2 id="mode-title">Course access</h2>
+        </div>
+        <p id="selection-summary" class="selection-summary">Loading connected courses…</p>
+      </div>
+      <div class="mode-choice" role="radiogroup" aria-label="Course access mode">
+        <label class="mode-option">
+          <input id="mode-plan" name="mode" type="radio" value="plan">
+          <span><strong>Ask first</strong><small>Morrow prepares each change for your review.</small></span>
+        </label>
+        <label class="mode-option">
+          <input id="mode-edit" name="mode" type="radio" value="edit">
+          <span><strong>Edit</strong><small>Choose the exact actions Morrow may apply in the selected courses.</small></span>
+        </label>
+      </div>
+      <p id="edit-stage-hint" class="stage-hint">Select courses, then choose Edit to review the available actions.</p>
+      <fieldset id="category-fieldset" class="categories" disabled hidden>
+        <legend>Edit actions</legend>
+        <p class="field-help">Morrow can apply only the actions you check. Everything else waits for your review.</p>
+        <div id="routine-switch" class="routine-switch" hidden>
+          <label class="mode-option routine-toggle" for="routine-edits">
+            <input id="routine-edits" type="checkbox">
+            <span><strong>Routine edits</strong><small>Morrow edits text and titles, changes module item links and how they open, reorders, indents and moves modules, items and files, creates folders, and adds alternative text without another approval. It always asks before it creates anything other than a folder, publishes, removes, posts, or changes a date, points or a course setting.</small></span>
+          </label>
+          <div id="routine-bundle-list" class="routine-bundle-list"></div>
+        </div>
+        <div class="edit-controls">
+          <div id="action-filter-field">
+            <label class="search-field" for="action-filter">
+              <span>Search actions, groups, or details</span>
+              <input id="action-filter" type="search" autocomplete="off">
+            </label>
+          </div>
+          <div id="action-checked-only-field">
+            <label class="checked-only-field" for="action-checked-only">
+              <input id="action-checked-only" type="checkbox">
+              <span>Only actions Morrow can check</span>
+            </label>
+          </div>
+        </div>
+        <div id="category-list" class="category-list"></div>
+      </fieldset>
+      <div id="permission-actions" class="permission-actions" hidden>
+        <div>
+          <p class="actions-title">Confirm course access</p>
+          <p id="action-help" class="field-help">Select one or more courses, then choose Edit or Ask first.</p>
+        </div>
+        <div class="action-buttons" data-stack="deliberate">
+          <button id="return-plan" class="secondary danger-action" type="button" disabled>Return selected courses to Ask first</button>
+          <button id="save-edit" type="button" disabled>Save Edit access</button>
+        </div>
+      </div>
+      <div id="save-confirmation" class="save-confirmation" role="group" aria-labelledby="save-confirmation-title save-confirmation-detail" hidden>
+        <div>
+          <p id="save-confirmation-title" class="actions-title">Confirm this selection</p>
+          <p id="save-confirmation-detail" class="field-help"></p>
+        </div>
+        <div class="action-buttons" data-stack="deliberate">
+          <button id="cancel-save" class="secondary" type="button">Keep reviewing</button>
+          <button id="confirm-save" type="button">Save Edit access anyway</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel advanced-panel" aria-labelledby="advanced-title">
+      <details class="advanced" id="advanced-access">
+        <summary><h2 id="advanced-title">Advanced permissions and file access</h2></summary>
+        <div class="advanced-body">
+          <div class="permissions-group">
+            <h3 id="course-scope-title">Course access scope</h3>
+            <label class="scope-field" for="course-access-scope">
+              <span>Which courses Morrow may act in</span>
+              <select id="course-access-scope">
+                <option value="selected">Selected courses</option>
+                <option value="account">Account access</option>
+              </select>
+            </label>
+            <p class="field-help">Selected courses limits Morrow to the courses you connect here. Account access covers every course your account can reach.</p>
+          </div>
+
+          <div class="permissions-group">
+            <h3>Open the learning platform</h3>
+            <label class="checked-only-field" for="open-platform-when-needed">
+              <input id="open-platform-when-needed" type="checkbox">
+              <span>Open Canvas or Moodle when Morrow needs it.</span>
+            </label>
+            <p class="field-help">Morrow Bridge opens it in a background tab with the sign-in Chrome already has.</p>
+          </div>
+
+          <div class="permissions-group">
+            <h3 id="file-storage-title">Course file access</h3>
+            <p class="field-help">Needed only to review course files, transfer reviewed material, or upload the image for a Hot Spot question you approved.</p>
+            <div class="file-storage-card">
+              <div>
+                <p id="file-storage-status" class="file-storage-status">Checking Chrome permission…</p>
+              </div>
+              <div class="file-storage-actions" data-stack="deliberate">
+                <button id="enable-file-storage" type="button">Enable course file access</button>
+                <button id="revoke-file-storage" class="secondary danger-action" type="button" hidden>Remove HTTPS file access</button>
+              </div>
+            </div>
+            <details class="more-info">
+              <summary>What this permission allows</summary>
+              <p class="field-help">Chrome grants this permission across HTTPS sites because Canvas can store course files on different domains. During one reviewed upload, Morrow observes only that Canvas-issued upload response until it gets a Canvas confirmation. It does not block or change requests. Morrow reads or transfers only files it confirms belong to selected Canvas courses. The same permission covers the image bytes for a Hot Spot question you approved, sent once to the upload address Canvas's own response names for that upload.</p>
+            </details>
+          </div>
+
+          <div class="permissions-group">
+            <h3 id="paired-accounts-title">Paired accounts</h3>
+            <p class="field-help">The school accounts Morrow Bridge is connected to in this browser.</p>
+            <ul id="paired-accounts-list" class="paired-accounts-list"></ul>
+          </div>
+
+          <div class="permissions-group danger-area" id="danger-area">
+            <h3 id="danger-title">Disconnect</h3>
+            <p class="field-help">Removing Morrow from this browser removes its saved courses and permissions. Nothing is read or sent afterwards until you pair again.</p>
+            <div class="file-storage-card">
+              <div>
+                <p id="consent-status" class="file-storage-status">Checking consent…</p>
+              </div>
+              <div class="file-storage-actions" data-stack="deliberate">
+                <button id="disconnect-morrow" class="secondary danger-action" type="button">Disconnect Morrow</button>
+                <button id="withdraw-consent" class="secondary danger-action" type="button" hidden>Withdraw consent</button>
+              </div>
+            </div>
+            <details class="more-info">
+              <summary>What withdrawing does</summary>
+              <p class="field-help">Withdrawing disconnects Morrow, removes its saved courses and permissions, and returns every surface to the consent question. Nothing is read or sent afterwards until you agree again.</p>
+            </details>
+          </div>
+
+          <div class="permissions-group">
+            <details class="more-info access-rules">
+              <summary><h3 id="limits-title">How Edit and Ask first work</h3></summary>
+              <ul class="access-rules-list">
+                <li>A course you connect starts in Edit with all course edits: every change the course offers in Edit, within what your own account can do. Changes that remove content, reach beyond the course, or cannot be checked still ask first. Courses that Account access adds start in Ask first.</li>
+                <li>Ask first keeps each change ready for your review.</li>
+                <li>Edit applies only to the selected courses and checked actions.</li>
+                <li>Return a course to Ask first to remove saved Edit access immediately.</li>
+                <li>Edit access stays on until you return the course to Ask first. This includes Edit access you allow in a Morrow conversation.</li>
+                <li>Some actions cannot be checked after they are saved. Morrow marks them here and reports the saved result as unconfirmed.</li>
+                <li>If a course needs sign-in again, select Open Canvas or Open Moodle on its row, and sign in if asked.</li>
+              </ul>
+            </details>
+          </div>
+        </div>
+      </details>
+    </section>
+  </main>
+  <div id="private-chat-scrim" class="private-chat-scrim" aria-hidden="true" hidden></div>
+  <aside id="private-chat-drawer" class="private-chat-drawer" role="dialog" aria-modal="true" aria-labelledby="private-chat-title" hidden>
+    <header class="private-chat-header">
+      <h2 id="private-chat-title">Private Chat</h2>
+      <button id="private-chat-close" class="secondary" type="button" aria-label="Close Private Chat and clear this conversation">Close</button>
+    </header>
+    <p class="field-help">Type your question. Morrow replaces each student name with a course label before your assistant sees it.</p>
+    <div class="private-chat-fields">
+      <label for="private-chat-course">Course
+        <select id="private-chat-course" disabled><option value="">Choose one connected course</option></select>
+      </label>
+    </div>
+    <div id="private-chat-history" class="private-chat-history" role="log" aria-live="polite">
+      <p class="state-message">No question yet.</p>
+    </div>
+    <label class="private-chat-label" for="private-chat-message">Question
+      <textarea id="private-chat-message" rows="5" autocomplete="off" placeholder="Type the request here"></textarea>
+    </label>
+    <details id="private-chat-extra" class="private-chat-extra">
+      <summary>Make sure Morrow hides a name</summary>
+      <label class="private-chat-label" for="private-chat-hide-names">Student names or IDs used in the question
+        <textarea id="private-chat-hide-names" rows="2" autocomplete="off" spellcheck="false" placeholder="One full name, email, or school ID per line"></textarea>
+        <small>List every student detail used, or leave this empty when the question names no student. Morrow refuses an unknown or ambiguous entry.</small>
+      </label>
+    </details>
+    <div id="private-chat-matches" class="private-chat-matches" aria-live="polite"></div>
+    <p id="private-chat-status" class="private-chat-status">Open a course in Canvas or Moodle, then type your question.</p>
+    <div class="private-chat-actions">
+      <button id="private-chat-send" type="button" disabled>Send to assistant</button>
+      <button id="private-chat-copy" class="secondary" type="button" hidden>Copy question</button>
+    </div>
+    <p class="private-chat-limit">Morrow protects only what you type here. Your assistant may keep the protected question under its own policy.</p>
+  </aside>
+  <div id="toast" class="toast" hidden>
+    <span id="toast-text"></span>
+    <button id="toast-undo" class="secondary" type="button" hidden>Undo</button>
+  </div>
+  <script type="module" src="settings.js"></script>
+</body>
+</html>

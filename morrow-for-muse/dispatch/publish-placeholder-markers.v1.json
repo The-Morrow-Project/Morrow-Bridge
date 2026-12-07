@@ -1,0 +1,33 @@
+{
+  "version": 1,
+  "markers": [
+    {
+      "class": "number_hash",
+      "pattern": "\\d\\s*\\.\\s*#(?!\\s*\\d)"
+    },
+    {
+      "class": "number_x",
+      "pattern": "\\b\\d+\\.[xX](?![\\w-])"
+    },
+    {
+      "class": "todo_marker",
+      "pattern": "\\b(?:TODO|FIXME|XXX|TBD)\\b",
+      "flags": "i"
+    },
+    {
+      "class": "bracketed_span",
+      "pattern": "\\[[^\\[\\]]*(?:TODO|FIXME|XXX|TBD|INSERT|PLACEHOLDER|LOREM|CHANGEME|FILL)[^\\[\\]]*\\]",
+      "flags": "i"
+    },
+    {
+      "class": "lorem",
+      "pattern": "\\blorem\\b",
+      "flags": "i"
+    },
+    {
+      "class": "untitled",
+      "pattern": "\\buntitled\\b",
+      "flags": "i"
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "name": "@morrow-lms/gateway",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "bin": {
+    "morrow-mcp": "./dist/index.js"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "clean": "rm -rf dist",
+    "start": "node dist/index.js",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/client": "2.3.0",
+    "@modelcontextprotocol/server": "2.3.0",
+    "@morrow/batch-engine": "workspace:*",
+    "@morrow/blackboard-learn-api": "workspace:*",
+    "@morrow/bridge-loopback": "workspace:*",
+    "@morrow/canvas-api-catalog": "workspace:*",
+    "@morrow/contracts": "workspace:*",
+    "@morrow/gateway-core": "workspace:*",
+    "@morrow/operation-journal": "workspace:*",
+    "@morrow/upstream-mcp": "workspace:*",
+    "htmlparser2": "12.0.0",
+    "sanitize-html": "2.18.0",
+    "zod": "^4.6.5"
+  },
+  "devDependencies": {
+    "@morrow/bridge-protocol": "workspace:*",
+    "@types/sanitize-html": "2.16.2",
+    "@types/ws": "^8.18.1",
+    "ws": "^8.18.3"
+  }
+}

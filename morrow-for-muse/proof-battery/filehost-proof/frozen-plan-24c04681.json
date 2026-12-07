@@ -1,0 +1,9 @@
+{
+  "before_state_digest": "sha256:d3f4c7935b286010dc74092c0f9e9d1135a863115e589c10bbbb304db211eca9",
+  "entry_name": "proof_create_assignment",
+  "frozen_readback": "live product proof run, course 1001",
+  "op_id": "24c04681-e8ef-47d7-a866-2af956417437",
+  "params": {
+    "course_id": "1001"
+  }
+}

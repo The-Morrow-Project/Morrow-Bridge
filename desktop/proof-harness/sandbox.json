@@ -1,0 +1,16 @@
+{
+  "schema": "morrow.proof-sandbox.v1",
+  "checkedAt": "2026-09-21T08:21:40.930Z",
+  "sourceBindingId": "canvas:5381de17df52cb77eb87:g98:c1001",
+  "bindingCourseId": "1001",
+  "bindingRuntimeVerified": true,
+  "course": {
+    "id": "1001",
+    "name": "BIOL 100: Example Biology",
+    "accountId": "1",
+    "workflowState": "available"
+  },
+  "ownMark": "MORROWPROOF",
+  "marksSeenInAssignments": {},
+  "ok": true
+}

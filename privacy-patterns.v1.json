@@ -1,0 +1,546 @@
+{
+  "schema": "morrow.privacy-patterns.v1",
+  "version": 1,
+  "_comment": "Shared privacy patterns for Morrow. Edit this file, then regenerate the bundled gateway-core module and the Muse copy.",
+  "description": "One source of the structured identifier patterns, institutional phone vocabulary, and plain-scrub field list shared by the desktop and Muse privacy paths. Sources use the regex syntax JavaScript and Python share; flags are JavaScript flag letters (i = ignore case, u = Unicode). A capture group named in the description is positional so both languages can read it.",
+  "patterns": {
+    "email": {
+      "source": "(?<![A-Za-z0-9_.+-])[A-Za-z0-9_.+-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,}",
+      "flags": "giu"
+    },
+    "ssn": {
+      "source": "(?<![A-Za-z0-9_-])(\\d{3})-(\\d{2})-(\\d{4})(?![A-Za-z0-9_-])",
+      "flags": "gu"
+    },
+    "date_of_birth": {
+      "source": "(?<![A-Za-z0-9_])(?:date\\s+of\\s+birth|birth\\s*date|birthdate|birthday|born(?:\\s+on)?|d\\.?o\\.?b\\.?)\\s*(?:[:\\-\u2013]|\\bis\\b|\\bwas\\b)?\\s*((?:0?[1-9]|1[0-2])[\\/\\-.](?:0?[1-9]|[12]\\d|3[01])[\\/\\-.](?:19|20)\\d{2}|(?:19|20)\\d{2}-(?:0[1-9]|1[0-2])-(?:0[1-9]|[12]\\d|3[01]))(?![\\d\\/\\-.]?\\d)",
+      "flags": "giu"
+    },
+    "phone": {
+      "source": "(?<![A-Za-z0-9_\\-+.\\/])(?:\\+?1[\\s.\\-])?(?:\\(([2-9]\\d{2})\\)\\s?|([2-9]\\d{2})[\\s.\\-])([2-9]\\d{2})[\\s.\\-](\\d{4})(?![A-Za-z0-9_]|[\\-\\/.]\\d)",
+      "flags": "gu"
+    }
+  },
+  "student_id": {
+    "description": "student_id_label captures the label before the value; the value pattern captures the identifier in group 1. gap joins the label to the value. sid_label stays case-sensitive so the all-caps SID abbreviation is not read from ordinary words.",
+    "label": "(?<![A-Za-z0-9_])(?:(?:student|learner|sis)[\\s_\\-]*(?:user[\\s_\\-]*)?(?:id\\b(?:[\\s_\\-]*(?:number|num|no)\\b\\.?)?|(?:number|num|no)\\b\\.?|(?=#)))",
+    "sid_label": "(?<![A-Za-z0-9_])SID\\b",
+    "gap": "[\\s:=#\\-]{0,6}(?:(?:is|was)\\s+)?",
+    "sid_gap": "[\\s:=#\\-]{0,6}(?:(?:[Ii][Ss]|[Ww][Aa][Ss])\\s+)?",
+    "value": "([A-Za-z]{0,3}-?\\d{4,12}(?![A-Za-z0-9_]|[\\-\\/.,]\\d))",
+    "label_exclusions": [
+      "course",
+      "section",
+      "term",
+      "account",
+      "canvas"
+    ]
+  },
+  "institutional_phone": {
+    "description": "A phone number an institution publishes for its offices is course content, not a person's record: a redactor keeps it when these institutional words sit just before it and no personal words do. One verdict belongs to a number in a text: any personal mention masks every mention of it.",
+    "window": 160,
+    "sentences": 2,
+    "institutional": "\\b(?:university|college|campus|library|libraries|office|department|dept|desk|help ?desk|helpline|hotline|support|services|center|centre|admissions?|registrar|financial aid|bursar|bookstore|technical|toll[- ]free|main line|switchboard|front desk|reception|dean|advising|career|tutoring|counseling|clinic|hospital|poison control|crisis|lifeline|emergency services|dial[- ]?in|zoom)\\b",
+    "personal": "\\b(?:me|my|mine|i'm|students?|learners?|cells?|cellphones?|mobiles?|home|personal|private|parents?|guardians?|spouses?|emergency contacts?|his|her|their|whatsapp|text me)\\b"
+  },
+  "toll_free_area_codes": [
+    "800",
+    "833",
+    "844",
+    "855",
+    "866",
+    "877",
+    "888"
+  ],
+  "teaching_content_routes": {
+    "description": "The exact route keys a failed roster may still return through the plain stage-1 scrub. A route not listed here fails closed. The tool name and the route key must both match, so a catalog rename or a different route on the same tool is refused. The deny block below refuses a listed route when the request asks for learner data.",
+    "routes": [
+      {
+        "provider": "canvas",
+        "tool": "canvas_list_pages_courses",
+        "route": "GET /v1/courses/{course_id}/pages#list_pages_courses"
+      },
+      {
+        "provider": "canvas",
+        "tool": "canvas_list_pages_groups",
+        "route": "GET /v1/groups/{group_id}/pages#list_pages_groups"
+      },
+      {
+        "provider": "canvas",
+        "tool": "canvas_show_page_courses",
+        "route": "GET /v1/courses/{course_id}/pages/{url_or_id}#show_page_courses"
+      },
+      {
+        "provider": "canvas",
+        "tool": "canvas_show_page_groups",
+        "route": "GET /v1/groups/{group_id}/pages/{url_or_id}#show_page_groups"
+      },
+      {
+        "provider": "canvas",
+        "tool": "canvas_show_front_page_courses",
+        "route": "GET /v1/courses/{course_id}/front_page#show_front_page_courses"
+      },
+      {
+        "provider": "canvas",
+        "tool": "canvas_show_front_page_groups",
+        "route": "GET /v1/groups/{group_id}/front_page#show_front_page_groups"
+      },
+      {
+        "provider": "canvas",
+        "tool": "canvas_list_modules",
+        "route": "GET /v1/courses/{course_id}/modules#list_modules"
+      },
+      {
+        "provider": "canvas",
+        "tool": "canvas_list_module_items",
+        "route": "GET /v1/courses/{course_id}/modules/{module_id}/items#list_module_items"
+      },
+      {
+        "provider": "canvas",
+        "tool": "canvas_show_module",
+        "route": "GET /v1/courses/{course_id}/modules/{id}#show_module"
+      },
+      {
+        "provider": "canvas",
+        "tool": "canvas_show_module_item",
+        "route": "GET /v1/courses/{course_id}/modules/{module_id}/items/{id}#show_module_item"
+      },
+      {
+        "provider": "canvas",
+        "tool": "canvas_get_module_item_sequence",
+        "route": "GET /v1/courses/{course_id}/module_item_sequence#get_module_item_sequence"
+      },
+      {
+        "provider": "canvas",
+        "tool": "canvas_get_learning_object_s_date_information_modules",
+        "route": "GET /v1/courses/{course_id}/modules/{context_module_id}/date_details#get_learning_object_s_date_information_modules"
+      },
+      {
+        "provider": "canvas",
+        "tool": "canvas_get_single_course_courses",
+        "route": "GET /v1/courses/{id}#get_single_course_courses"
+      },
+      {
+        "provider": "canvas",
+        "tool": "canvas_list_assignments_assignments",
+        "route": "GET /v1/courses/{course_id}/assignments#list_assignments_assignments"
+      },
+      {
+        "provider": "canvas",
+        "tool": "canvas_get_single_assignment",
+        "route": "GET /v1/courses/{course_id}/assignments/{id}#get_single_assignment"
+      },
+      {
+        "provider": "canvas",
+        "tool": "canvas_list_assignment_groups",
+        "route": "GET /v1/courses/{course_id}/assignment_groups#list_assignment_groups"
+      },
+      {
+        "provider": "canvas",
+        "tool": "canvas_get_assignment_group",
+        "route": "GET /v1/courses/{course_id}/assignment_groups/{assignment_group_id}#get_assignment_group"
+      },
+      {
+        "provider": "canvas",
+        "tool": "canvas_get_learning_object_s_date_information_assignments",
+        "route": "GET /v1/courses/{course_id}/assignments/{assignment_id}/date_details#get_learning_object_s_date_information_assignments"
+      },
+      {
+        "provider": "canvas",
+        "tool": "canvas_list_announcements",
+        "route": "GET /v1/announcements#list_announcements"
+      },
+      {
+        "provider": "canvas",
+        "tool": "canvas_list_cohort_s_announcements",
+        "route": "GET /v1/accounts/{account_id}/cohorts/{cohort_id}/account_notifications#list_cohort_s_announcements"
+      },
+      {
+        "provider": "canvas",
+        "tool": "canvas_list_discussion_topics_courses",
+        "route": "GET /v1/courses/{course_id}/discussion_topics#list_discussion_topics_courses"
+      },
+      {
+        "provider": "canvas",
+        "tool": "canvas_list_discussion_topics_groups",
+        "route": "GET /v1/groups/{group_id}/discussion_topics#list_discussion_topics_groups"
+      },
+      {
+        "provider": "canvas",
+        "tool": "canvas_get_single_topic_courses",
+        "route": "GET /v1/courses/{course_id}/discussion_topics/{topic_id}#get_single_topic_courses"
+      },
+      {
+        "provider": "canvas",
+        "tool": "canvas_get_single_topic_groups",
+        "route": "GET /v1/groups/{group_id}/discussion_topics/{topic_id}#get_single_topic_groups"
+      },
+      {
+        "provider": "canvas",
+        "tool": "canvas_get_learning_object_s_date_information_discussion_topics",
+        "route": "GET /v1/courses/{course_id}/discussion_topics/{discussion_topic_id}/date_details#get_learning_object_s_date_information_discussion_topics"
+      },
+      {
+        "provider": "canvas",
+        "tool": "canvas_list_quizzes_in_course",
+        "route": "GET /v1/courses/{course_id}/quizzes#list_quizzes_in_course"
+      },
+      {
+        "provider": "canvas",
+        "tool": "canvas_list_new_quizzes",
+        "route": "GET /quiz/v1/courses/{course_id}/quizzes#list_new_quizzes"
+      },
+      {
+        "provider": "canvas",
+        "tool": "canvas_get_single_quiz",
+        "route": "GET /v1/courses/{course_id}/quizzes/{id}#get_single_quiz"
+      },
+      {
+        "provider": "canvas",
+        "tool": "canvas_get_new_quiz",
+        "route": "GET /quiz/v1/courses/{course_id}/quizzes/{assignment_id}#get_new_quiz"
+      },
+      {
+        "provider": "canvas",
+        "tool": "canvas_get_single_quiz_group",
+        "route": "GET /v1/courses/{course_id}/quizzes/{quiz_id}/groups/{id}#get_single_quiz_group"
+      },
+      {
+        "provider": "canvas",
+        "tool": "canvas_list_question_groups_in_quiz",
+        "route": "GET /v1/courses/{course_id}/quizzes/{quiz_id}/groups#list_question_groups_in_quiz"
+      },
+      {
+        "provider": "canvas",
+        "tool": "canvas_list_quiz_items",
+        "route": "GET /quiz/v1/courses/{course_id}/quizzes/{assignment_id}/items#list_quiz_items"
+      },
+      {
+        "provider": "canvas",
+        "tool": "canvas_get_quiz_item",
+        "route": "GET /quiz/v1/courses/{course_id}/quizzes/{assignment_id}/items/{item_id}#get_quiz_item"
+      },
+      {
+        "provider": "canvas",
+        "tool": "canvas_get_single_quiz_question",
+        "route": "GET /v1/courses/{course_id}/quizzes/{quiz_id}/questions/{id}#get_single_quiz_question"
+      },
+      {
+        "provider": "canvas",
+        "tool": "canvas_list_rubrics_courses",
+        "route": "GET /v1/courses/{course_id}/rubrics#list_rubrics_courses"
+      },
+      {
+        "provider": "canvas",
+        "tool": "canvas_list_rubrics_accounts",
+        "route": "GET /v1/accounts/{account_id}/rubrics#list_rubrics_accounts"
+      },
+      {
+        "provider": "canvas",
+        "tool": "canvas_get_single_rubric_courses",
+        "route": "GET /v1/courses/{course_id}/rubrics/{id}#get_single_rubric_courses"
+      },
+      {
+        "provider": "canvas",
+        "tool": "canvas_get_single_rubric_accounts",
+        "route": "GET /v1/accounts/{account_id}/rubrics/{id}#get_single_rubric_accounts"
+      },
+      {
+        "provider": "canvas",
+        "tool": "canvas_list_files_courses",
+        "route": "GET /v1/courses/{course_id}/files#list_files_courses"
+      },
+      {
+        "provider": "canvas",
+        "tool": "canvas_list_files_folders",
+        "route": "GET /v1/folders/{id}/files#list_files_folders"
+      },
+      {
+        "provider": "canvas",
+        "tool": "canvas_list_files_groups",
+        "route": "GET /v1/groups/{group_id}/files#list_files_groups"
+      },
+      {
+        "provider": "canvas",
+        "tool": "canvas_get_file_courses",
+        "route": "GET /v1/courses/{course_id}/files/{id}#get_file_courses"
+      },
+      {
+        "provider": "canvas",
+        "tool": "canvas_get_file_files",
+        "route": "GET /v1/files/{id}#get_file_files"
+      },
+      {
+        "provider": "canvas",
+        "tool": "canvas_get_file_groups",
+        "route": "GET /v1/groups/{group_id}/files/{id}#get_file_groups"
+      },
+      {
+        "provider": "canvas",
+        "tool": "canvas_list_folders",
+        "route": "GET /v1/folders/{id}/folders#list_folders"
+      },
+      {
+        "provider": "canvas",
+        "tool": "canvas_list_all_folders_courses",
+        "route": "GET /v1/courses/{course_id}/folders#list_all_folders_courses"
+      },
+      {
+        "provider": "canvas",
+        "tool": "canvas_list_all_folders_groups",
+        "route": "GET /v1/groups/{group_id}/folders#list_all_folders_groups"
+      },
+      {
+        "provider": "canvas",
+        "tool": "canvas_get_folder_courses",
+        "route": "GET /v1/courses/{course_id}/folders/{id}#get_folder_courses"
+      },
+      {
+        "provider": "canvas",
+        "tool": "canvas_get_folder_groups",
+        "route": "GET /v1/groups/{group_id}/folders/{id}#get_folder_groups"
+      },
+      {
+        "provider": "canvas",
+        "tool": "canvas_get_learning_object_s_date_information_files",
+        "route": "GET /v1/courses/{course_id}/files/{attachment_id}/date_details#get_learning_object_s_date_information_files"
+      },
+      {
+        "provider": "canvas",
+        "tool": "canvas_list_calendar_events",
+        "route": "GET /v1/calendar_events#list_calendar_events"
+      },
+      {
+        "provider": "canvas",
+        "tool": "canvas_get_single_calendar_event_or_assignment",
+        "route": "GET /v1/calendar_events/{id}#get_single_calendar_event_or_assignment"
+      },
+      {
+        "provider": "canvas",
+        "tool": "canvas_get_single_account_calendar",
+        "route": "GET /v1/account_calendars/{account_id}#get_single_account_calendar"
+      },
+      {
+        "provider": "canvas",
+        "tool": "canvas_list_all_account_calendars",
+        "route": "GET /v1/accounts/{account_id}/account_calendars#list_all_account_calendars"
+      },
+      {
+        "provider": "canvas",
+        "tool": "canvas_count_of_all_visible_account_calendars",
+        "route": "GET /v1/accounts/{account_id}/visible_calendars_count#count_of_all_visible_account_calendars"
+      },
+      {
+        "provider": "canvas",
+        "tool": "canvas_list_available_account_calendars",
+        "route": "GET /v1/account_calendars#list_available_account_calendars"
+      },
+      {
+        "provider": "moodle",
+        "tool": "moodle_get_course",
+        "route": "moodle.form.course.edit.read.v1"
+      },
+      {
+        "provider": "moodle",
+        "tool": "moodle_get_contents",
+        "route": "moodle.ajax.core_courseformat_get_state.v1"
+      },
+      {
+        "provider": "moodle",
+        "tool": "moodle_get_course_summary",
+        "route": "moodle.form.course.edit.summary.read.v1"
+      },
+      {
+        "provider": "moodle",
+        "tool": "moodle_get_section",
+        "route": "moodle.form.course.editsection.read.v1"
+      },
+      {
+        "provider": "moodle",
+        "tool": "moodle_get_subsection",
+        "route": "moodle.state.subsection.read.v1"
+      },
+      {
+        "provider": "moodle",
+        "tool": "moodle_list_subsection_contents",
+        "route": "moodle.state.subsection.contents.read.v1"
+      },
+      {
+        "provider": "moodle",
+        "tool": "moodle_get_page",
+        "route": "moodle.form.course.modedit.page.read.v1"
+      },
+      {
+        "provider": "moodle",
+        "tool": "moodle_get_lesson",
+        "route": "moodle.form.course.modedit.lesson.read.v1"
+      },
+      {
+        "provider": "moodle",
+        "tool": "moodle_list_lesson_pages",
+        "route": "moodle.form.lesson.pages.read.v1"
+      },
+      {
+        "provider": "moodle",
+        "tool": "moodle_get_lesson_page",
+        "route": "moodle.form.lesson.page.read.v1"
+      },
+      {
+        "provider": "moodle",
+        "tool": "moodle_get_book",
+        "route": "moodle.form.course.modedit.book.read.v1"
+      },
+      {
+        "provider": "moodle",
+        "tool": "moodle_list_book_chapters",
+        "route": "moodle.form.mod.book.chapters.read.v1"
+      },
+      {
+        "provider": "moodle",
+        "tool": "moodle_get_book_chapter",
+        "route": "moodle.form.mod.book.chapter.read.v1"
+      },
+      {
+        "provider": "moodle",
+        "tool": "moodle_list_assignments",
+        "route": "moodle.ajax.core_courseformat_get_state.assignments.v1"
+      },
+      {
+        "provider": "moodle",
+        "tool": "moodle_get_assignment",
+        "route": "moodle.form.course.modedit.assign.read.v1"
+      },
+      {
+        "provider": "moodle",
+        "tool": "moodle_list_quizzes",
+        "route": "moodle.ajax.core_courseformat_get_state.quizzes.v1"
+      },
+      {
+        "provider": "moodle",
+        "tool": "moodle_get_quiz",
+        "route": "moodle.form.course.modedit.quiz.read.v1"
+      },
+      {
+        "provider": "moodle",
+        "tool": "moodle_get_quiz_structure",
+        "route": "moodle.form.mod.quiz.edit.structure.read.v1"
+      },
+      {
+        "provider": "moodle",
+        "tool": "moodle_list_quiz_questions",
+        "route": "moodle.form.mod.quiz.edit.read.v1"
+      },
+      {
+        "provider": "moodle",
+        "tool": "moodle_get_quiz_question",
+        "route": "moodle.form.question.bank.editquestion.read.v1"
+      },
+      {
+        "provider": "moodle",
+        "tool": "moodle_get_forum",
+        "route": "moodle.form.course.modedit.forum.read.v1"
+      },
+      {
+        "provider": "moodle",
+        "tool": "moodle_get_glossary",
+        "route": "moodle.form.course.modedit.glossary.read.v1"
+      },
+      {
+        "provider": "moodle",
+        "tool": "moodle_get_wiki",
+        "route": "moodle.form.course.modedit.wiki.read.v1"
+      },
+      {
+        "provider": "moodle",
+        "tool": "moodle_get_folder",
+        "route": "moodle.form.course.modedit.folder.read.v1"
+      },
+      {
+        "provider": "moodle",
+        "tool": "moodle_get_folder_files",
+        "route": "moodle.form.course.modedit.folder.files.read.v1"
+      },
+      {
+        "provider": "moodle",
+        "tool": "moodle_get_resource_files",
+        "route": "moodle.form.course.modedit.resource.files.read.v1"
+      },
+      {
+        "provider": "moodle",
+        "tool": "moodle_list_course_events",
+        "route": "moodle.ajax.core_calendar.course_events.read.v1"
+      },
+      {
+        "provider": "moodle",
+        "tool": "moodle_get_course_dates",
+        "route": "moodle.ajax.core_calendar.course_dates.read.v1"
+      }
+    ],
+    "deny": {
+      "route_patterns": [
+        "/discussion_topics/[^/?#]+/view",
+        "/assignments/[^/?#]+/peer_reviews",
+        "/pages/[^/?#]+/revisions"
+      ],
+      "include_values": [
+        "submission",
+        "submissions",
+        "submission_comments",
+        "overrides",
+        "override",
+        "user",
+        "users",
+        "enrollments",
+        "observed_users",
+        "peer_reviews",
+        "rubric_assessments"
+      ],
+      "query_parameters": [
+        "student_id",
+        "student_ids",
+        "user_id",
+        "user_ids"
+      ]
+    }
+  },
+  "markers": {
+    "email": "[address removed]",
+    "ssn": "[SSN removed]",
+    "date_of_birth": "[birth date removed]",
+    "phone": "[phone removed]",
+    "student_id": "[student ID removed]",
+    "removed": "[removed]"
+  },
+  "plain_scrub": {
+    "description": "Documented identity fields the deterministic fallback removes wherever they appear, and the person containers whose records also lose their display fields. The fallback never guesses a name in prose, so the result is returned with the names-may-not-be-masked status.",
+    "student_fields": [
+      "author_name",
+      "user_name",
+      "sortable_name",
+      "login_id",
+      "login",
+      "email",
+      "sis_user_id",
+      "integration_id"
+    ],
+    "person_containers": [
+      "entries",
+      "replies",
+      "recent_replies",
+      "view",
+      "participants",
+      "submissions",
+      "submission_comments",
+      "author",
+      "user"
+    ],
+    "person_fields": [
+      "display_name",
+      "name",
+      "short_name",
+      "pronouns",
+      "avatar_image_url",
+      "html_url"
+    ]
+  }
+}

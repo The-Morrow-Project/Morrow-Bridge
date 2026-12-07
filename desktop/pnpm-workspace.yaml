@@ -1,0 +1,14 @@
+packages:
+  - packages/*
+engineStrict: true
+saveExact: true
+strictPeerDependencies: true
+minimumReleaseAge: 0
+allowBuilds:
+  esbuild: true
+overrides:
+  vite@>=7.0.0 <=7.3.6: 7.3.8
+  sanitize-html@>=2.18.0 <2.18.1: 2.18.2
+  ws@>=8.0.0 <8.23.0: 8.23.1
+  zod@<4.6.6: 4.6.7
+  cross-spawn@>=7.0.0 <7.1.1: 7.1.2

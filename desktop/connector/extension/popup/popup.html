@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <script src="../brand/focus-modality.js"></script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Morrow Bridge</title>
+  <link rel="stylesheet" href="../brand/theme.css">
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <main>
+    <header class="brand popup-head"><h1 class="brand-wordmark"><img class="brand-mark" src="../brand/morrow-knot.svg" alt=""><span>Morrow Bridge</span></h1><span id="pulse" class="state-dot" aria-hidden="true"></span></header>
+
+    <p id="error" role="alert" hidden></p>
+    <p id="status-announcement" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></p>
+
+    <section id="data-disclosure" class="data-disclosure consent-card" aria-labelledby="data-disclosure-title">
+      <h2 id="data-disclosure-title">What Morrow Bridge can read</h2>
+      <p>Morrow Bridge reads the Canvas or Moodle pages and course content needed for your requests. Course content can include names, email addresses, and messages; Morrow Bridge sends what is needed through the Morrow app on this computer to the assistant you choose. Your Chrome password and cookies stay in Chrome. <a href="https://meetmorrow.app/privacy" target="_blank" rel="noopener noreferrer">Privacy details</a></p>
+    </section>
+    <a id="privacy-link" class="link-button" href="https://meetmorrow.app/privacy" target="_blank" rel="noopener noreferrer" hidden>What Morrow Bridge can read</a>
+    <p id="consent-detail" hidden>Morrow Bridge will not connect to Morrow or read course data before you agree.</p>
+
+    <div id="connection-content" hidden>
+      <section class="status-card" aria-labelledby="status-headline">
+        <h2 id="status-headline">Checking…</h2>
+        <p id="status-detail"></p>
+      </section>
+
+      <section id="course-access" class="course-access" aria-labelledby="course-access-title" hidden>
+        <div class="course-access-copy"><strong id="course-access-title">Course access</strong><span id="course-access-course"></span></div>
+        <select id="course-access-menu" class="field"><option value="edit">Edit</option><option value="ask">Ask first</option><option value="manage">More in Courses &amp; access</option></select>
+      </section>
+
+      <section id="unresolved-waiting" class="unresolved-waiting" aria-labelledby="unresolved-title" hidden>
+        <div class="section-head"><h2 id="unresolved-title">Needs checking</h2><span id="unresolved-count" class="count-badge"></span></div>
+        <ul id="unresolved-list" class="unresolved-list"></ul>
+      </section>
+
+      <section id="reviews-waiting" class="reviews-waiting" aria-labelledby="reviews-waiting-title" hidden>
+        <div class="section-head"><h2 id="reviews-waiting-title">Waiting for your review</h2><span id="reviews-count" class="count-badge"></span></div>
+        <div id="reviews-list" class="reviews-list"></div>
+      </section>
+
+      <div id="edit-access-banner" class="edit-access-banner" hidden>
+        <p id="edit-access-banner-text"></p>
+        <button id="ask-first-all-courses" class="link-button" type="button">Ask first in all courses</button>
+      </div>
+
+      <p id="detail"></p>
+
+      <section id="courses" class="courses" aria-labelledby="courses-title" hidden>
+        <h2 id="courses-title">Your courses</h2>
+        <ul id="courses-list" class="courses-list"></ul>
+        <button id="all-courses" class="link-button" type="button" hidden>All courses</button>
+      </section>
+
+      <section id="account" class="account" hidden><span id="account-label">Connected site</span><strong id="account-origin"></strong></section>
+
+      <div class="secondary-actions" data-stack="deliberate">
+        <button id="ask-privately" class="link-button" type="button">Ask privately</button>
+        <button id="editing-settings" class="link-button" type="button">Open Courses & access</button>
+        <button id="setup-guide" class="link-button" type="button">Open setup guide</button>
+        <button id="reload-bridge" class="link-button" type="button" hidden>Reload Morrow Bridge</button>
+      </div>
+
+      <p id="notice" role="status" aria-live="polite" hidden></p>
+    </div>
+  </main>
+
+  <div class="action-bar" role="group" aria-label="Morrow Bridge actions">
+    <button id="consent-action" type="button" hidden>Agree and continue</button>
+    <button id="primary" type="button" disabled hidden>Connect the Morrow app</button>
+    <button id="open-platform-action" type="button" hidden>Open Canvas</button>
+    <button id="settings-button" class="icon-button" type="button" aria-label="Open Courses &amp; access"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.9.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.9 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1A1.7 1.7 0 0 0 4.6 9a1.7 1.7 0 0 0-.3-1.9l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.9.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.9-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.9v.1a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1Z"/></svg></button>
+  </div>
+
+  <script type="module" src="popup.js"></script>
+</body>
+</html>

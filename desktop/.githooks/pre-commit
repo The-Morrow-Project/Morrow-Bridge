@@ -1,0 +1,40 @@
+#!/bin/sh
+# Runs what CI (.github/workflows/ci.yml) runs for the staged paths: the
+# repository text gates on every commit, and each product's suite steps when
+# the change matches that product's path filter, which
+# desktop/scripts/test/lib/ci-path-filters.mjs reproduces from the workflow.
+# It runs the suite commands, not the dependency installs that prepare them
+# and not the browser harnesses, which need a display this machine may not
+# have. scripts/test/pre-commit-hook.test.mjs holds both sides to ci.yml, so
+# they cannot drift.
+# Install once, from the repository root: git config core.hooksPath desktop/.githooks
+set -eu
+
+REPO_ROOT=$(git rev-parse --show-toplevel)
+STAGED=$(git diff --cached --name-only)
+GIT_LOCAL_ENV_VARS=$(git rev-parse --local-env-vars)
+unset $GIT_LOCAL_ENV_VARS
+
+# check-repository has no path filter: the text gates read every tracked file.
+(cd "$REPO_ROOT" && node --test desktop/scripts/test/no-em-dash.test.mjs desktop/scripts/test/product-claims.test.mjs desktop/scripts/test/repository-policy.test.mjs desktop/scripts/test/no-borrowed-credentials.test.mjs desktop/scripts/test/ci-path-filters.test.mjs desktop/scripts/test/public-hygiene-deny-list.test.mjs)
+
+if printf '%s\n' "$STAGED" | grep -Eq '^(desktop/|\.github/|\.gitattributes$|docs/versioning\.md$|privacy-patterns\.v1\.json$|readback-volatile-params\.v1\.json$)'; then
+  # check-desktop's suite step: pnpm check runs the dependency audit, the
+  # generated checks, and the suites (pnpm test ends with the installer suites).
+  (cd "$REPO_ROOT/desktop" && pnpm check)
+fi
+
+if printf '%s\n' "$STAGED" | grep -Eq '^(morrow-for-muse/|desktop/connector/extension/src/|desktop/connector/extension/generated/moodle-browser-catalog\.json$|desktop/artifacts/moodle-browser/moodle-browser-routes\.json$|\.github/|\.gitattributes$|\.gitignore$|LICENSE$|privacy-patterns\.v1\.json$|publish-placeholder-markers\.v1\.json$|readback-volatile-params\.v1\.json$)'; then
+  # check-muse's four suite steps in order. The learner-privacy pytest tests
+  # need 'cryptography' and skip without it; MORROW_MUSE_PYTHON picks a python
+  # that has it (pip install -r morrow-for-muse/requirements-optional.txt).
+  # $RUNNER_TEMP becomes a fresh directory here, removed with the commit.
+  MUSE_PYTHON=${MORROW_MUSE_PYTHON:-python3}
+  MUSE_TEMP=$(mktemp -d "${TMPDIR:-/tmp}/morrow-pre-commit-muse.XXXXXX")
+  trap 'rm -rf "$MUSE_TEMP"' EXIT
+  cd "$REPO_ROOT/morrow-for-muse"
+  "$MUSE_PYTHON" -m pytest -q
+  bash scripts/dev-suites.sh --show-failures
+  python3 scripts/carve.py --out "$MUSE_TEMP/morrow-muse-connector"
+  bash "$MUSE_TEMP/morrow-muse-connector/scripts/install-suites.sh" --show-failures
+fi

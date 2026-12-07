@@ -1,0 +1,6 @@
+HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Google\Chrome
+    DeveloperToolsAvailability    REG_DWORD    0x1
+
+HKEY_CURRENT_USER\SOFTWARE\Policies\Google\Chrome\ExtensionInstallAllowlist
+HKEY_CURRENT_USER\SOFTWARE\Policies\Google\Chrome\ExtensionInstallAllowlist\1
+    (Default)    REG_SZ    abeloclekioohahgedmjcdbpllfjfhko

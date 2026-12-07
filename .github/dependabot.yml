@@ -1,0 +1,62 @@
+version: 2
+
+# Each ecosystem raises at most two pull requests a week: one with every
+# minor and patch update, and one with every major update, which usually
+# needs code changes and is reviewed apart.
+updates:
+  - package-ecosystem: npm
+    directories:
+      - /desktop
+      - /desktop/installer
+    schedule:
+      interval: weekly
+      day: monday
+      time: "09:00"
+      timezone: America/Chicago
+    versioning-strategy: increase-if-necessary
+    open-pull-requests-limit: 10
+    groups:
+      npm-minor-and-patch:
+        patterns: ["*"]
+        update-types: [minor, patch]
+      npm-major:
+        patterns: ["*"]
+        update-types: [major]
+    ignore:
+      # The Node type definitions follow the Node release the desktop payload
+      # embeds (NODE_VERSION in desktop/scripts/package-mcp-bundle.mjs).
+      # Raise both together.
+      - dependency-name: "@types/node"
+        update-types: ["version-update:semver-major"]
+
+  - package-ecosystem: pip
+    directory: /morrow-for-muse
+    schedule:
+      interval: weekly
+      day: monday
+      time: "09:30"
+      timezone: America/Chicago
+    open-pull-requests-limit: 10
+    groups:
+      pip-minor-and-patch:
+        patterns: ["*"]
+        update-types: [minor, patch]
+      pip-major:
+        patterns: ["*"]
+        update-types: [major]
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+      time: "09:45"
+      timezone: America/Chicago
+    open-pull-requests-limit: 10
+    groups:
+      actions-minor-and-patch:
+        patterns: ["*"]
+        update-types: [minor, patch]
+      actions-major:
+        patterns: ["*"]
+        update-types: [major]

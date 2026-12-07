@@ -1,0 +1,2063 @@
+{
+  "schema": "morrow.source-rights.v1",
+  "files": [
+    {
+      "path": ".gitignore",
+      "sha256": "6a515b0f4b6c42d94e9489fbca82452b9369b42ec62d0e33bed965e2aad98561",
+      "disposition": "direct_owned",
+      "review": "Braden approved Morrow parity repairs on 2026-12-06; reviewer=deputy-parity-campaign-review; source=HEAD"
+    },
+    {
+      "path": "ARCHITECTURE.md",
+      "sha256": "2dc940d52372ddeee991641b6a683ed9caca0864b1b779fd44d9ee5acacd21f9",
+      "disposition": "direct_owned",
+      "review": "Braden approved Morrow parity repairs on 2026-12-06; reviewer=deputy-parity-campaign-review; source=HEAD"
+    },
+    {
+      "path": "LICENSE",
+      "sha256": "f37f80963047fbbf92f6da766ca977de53d8ee56f60d1d26cf17b22cda65cace",
+      "disposition": "direct_owned",
+      "review": "Braden approved Morrow parity repairs on 2026-12-06; reviewer=deputy-parity-campaign-review; source=HEAD"
+    },
+    {
+      "path": "LIMITATIONS.md",
+      "sha256": "3a472c6f72d5e93fbfa0f95788f8fa062b1c4b92de3be1c7c9a471e31bbef829",
+      "disposition": "direct_owned",
+      "review": "Braden approved Morrow parity repairs on 2026-12-06; reviewer=deputy-parity-campaign-review; source=HEAD"
+    },
+    {
+      "path": "README.md",
+      "sha256": "bc7913077959fab8ea999c7437646ff76a20ba57b28db2767d9e6515e358d6e0",
+      "disposition": "direct_owned",
+      "review": "Braden approved Morrow parity repairs on 2026-12-06; reviewer=deputy-parity-campaign-review; source=HEAD"
+    },
+    {
+      "path": "SOURCE-ORIGIN.md",
+      "sha256": "e5cc39121fc418b604bef19a065849c619e86c8c4cd65d340cf1c7534d18ac6f",
+      "disposition": "direct_owned",
+      "review": "Braden approved Morrow parity repairs on 2026-12-06; reviewer=deputy-parity-campaign-review; source=HEAD"
+    },
+    {
+      "path": "artifacts/canvas-api/canvas-admission-report.json",
+      "sha256": "fc6ed5c61290669603fec5d0d713d7f1cedcf457a2d04c23f96555db4b98d03a",
+      "disposition": "direct_owned",
+      "review": "Braden approved Morrow parity repairs on 2026-12-06; reviewer=deputy-parity-campaign-review; source=HEAD"
+    },
+    {
+      "path": "artifacts/canvas-api/canvas-api-catalog.json",
+      "sha256": "960c8231c897830d827dbcb9befff28ab0967c4ebbd9c5696e21ffba0f3dcf1e",
+      "disposition": "direct_owned",
+      "review": "Braden approved Morrow parity repairs on 2026-12-06; reviewer=deputy-parity-campaign-review; source=HEAD"
+    },
+    {
+      "path": "config/publication-selections.example.json",
+      "sha256": "a8cc524b430eca079718453c6c08b32f34072e33aafb2a141e49b10fb911c788",
+      "disposition": "direct_owned",
+      "review": "Braden approved Morrow parity repairs on 2026-12-06; reviewer=deputy-parity-campaign-review; source=HEAD"
+    },
+    {
+      "path": "connector/extension/brand/Manrope-OFL.txt",
+      "sha256": "e01b637272e0cbdfb240184dd98ea5cc671556d9894dae2668d92ab2c906787c",
+      "disposition": "third_party_redistributable",
+      "review": "Braden approved Morrow parity repairs on 2026-12-06; reviewer=deputy-parity-campaign-review; source=HEAD",
+      "thirdParty": {
+        "assetSha256": "e01b637272e0cbdfb240184dd98ea5cc671556d9894dae2668d92ab2c906787c",
+        "copyright": "Copyright 2018 The Manrope Project Authors (https://github.com/sharanda/manrope)",
+        "license": "SIL-OFL-1.1",
+        "licensePath": "connector/extension/brand/Manrope-OFL.txt",
+        "licenseSha256": "e01b637272e0cbdfb240184dd98ea5cc671556d9894dae2668d92ab2c906787c",
+        "sourceUrl": "https://openfontlicense.org"
+      }
+    },
+    {
+      "path": "connector/extension/brand/Manrope-variable.ttf",
+      "sha256": "d0639be45d0af36e798172419d7bd173c4bd4f29e2b76cbb69db1d11bf8b0a40",
+      "disposition": "third_party_redistributable",
+      "review": "Braden approved Morrow parity repairs on 2026-12-06; reviewer=deputy-parity-campaign-review; source=HEAD",
+      "thirdParty": {
+        "assetSha256": "d0639be45d0af36e798172419d7bd173c4bd4f29e2b76cbb69db1d11bf8b0a40",
+        "copyright": "Copyright 2018 The Manrope Project Authors (https://github.com/sharanda/manrope)",
+        "license": "SIL-OFL-1.1",
+        "licensePath": "connector/extension/brand/Manrope-OFL.txt",
+        "licenseSha256": "e01b637272e0cbdfb240184dd98ea5cc671556d9894dae2668d92ab2c906787c",
+        "sourceUrl": "https://github.com/google/fonts/tree/main/ofl/manrope"
+      }
+    },
+    {
+      "path": "connector/extension/brand/focus-modality.js",
+      "sha256": "1fa35897f033b54346f6f2964ac36a024418ae12211ac62969572d6a48082926",
+      "disposition": "direct_owned",
+      "review": "Braden approved Morrow parity repairs on 2026-12-06; reviewer=deputy-parity-campaign-review; source=HEAD"
+    },
+    {
+      "path": "connector/extension/brand/morrow-knot-128.png",
+      "sha256": "41c4e1e10dce0ba77aa6a788ae0b50437c9aaf9e5289c671b01676ac613b99ae",
+      "disposition": "direct_owned",
+      "review": "Braden approved Morrow parity repairs on 2026-12-06; reviewer=deputy-parity-campaign-review; source=HEAD"
+    },
+    {
+      "path": "connector/extension/brand/morrow-knot.svg",
+      "sha256": "4caa420507d236c37d95176ea869453ec296001fa6307963a0f001bbb416b07b",
+      "disposition": "direct_owned",
+      "review": "Braden approved Morrow parity repairs on 2026-12-06; reviewer=deputy-parity-campaign-review; source=HEAD"
+    },
+    {
+      "path": "connector/extension/brand/review.css",
+      "sha256": "ec40836cb53a6fccf168fd5018665c0699c2e6ac169f6934fde891846834155e",
+      "disposition": "direct_owned",
+      "review": "Braden approved Morrow parity repairs on 2026-12-06; reviewer=deputy-parity-campaign-review; source=HEAD"
+    },
+    {
+      "path": "connector/extension/brand/theme.css",
+      "sha256": "ea9a65c09f4cd23e8ea1468c9669919e2e7b5ce65e0a7063d189cb609257781d",
+      "disposition": "direct_owned",
+      "review": "Braden approved Morrow parity repairs on 2026-12-06; reviewer=deputy-parity-campaign-review; source=HEAD"
+    },
+    {
+      "path": "connector/extension/generated/canvas-api-catalog.json",
+      "sha256": "960c8231c897830d827dbcb9befff28ab0967c4ebbd9c5696e21ffba0f3dcf1e",
+      "disposition": "direct_owned",
+      "review": "Braden approved Morrow parity repairs on 2026-12-06; reviewer=deputy-parity-campaign-review; source=HEAD"
+    },
+    {
+      "path": "connector/extension/generated/canvas-browser-catalog.json",
+      "sha256": "54f72f52a9b50440f5fca23a570a2b28e44f888df370f7147b543df304bb47aa",
+      "disposition": "direct_owned",
+      "review": "Braden approved Morrow parity repairs on 2026-12-06; reviewer=deputy-parity-campaign-review; source=HEAD"
+    },
+    {
+      "path": "connector/extension/generated/canvas-operation-admission.js",
+      "sha256": "29ed3e643d61bbdd0e1a156d73e6fb8a055c95018e970e6d7cdd7b8bc2c857d5",
+      "disposition": "direct_owned",
+      "review": "Braden approved Morrow parity repairs on 2026-12-06; reviewer=deputy-parity-campaign-review; source=HEAD"
+    },
+    {
+      "path": "connector/extension/generated/canvas-readback-plan.js",
+      "sha256": "56060e1a710e444c00f78c6c91e7d1875506083bcffcd6c2e5888983857bc9dd",
+      "disposition": "direct_owned",
+      "review": "Braden approved Morrow parity repairs on 2026-12-06; reviewer=deputy-parity-campaign-review; source=HEAD"
+    },
+    {
+      "path": "connector/extension/generated/canvas-readback-stable.js",
+      "sha256": "ce0d6ee778ea918de33c530891724d32aa6b280e11515f2c02d072d6305d8586",
+      "disposition": "direct_owned",
+      "review": "Braden approved Morrow parity repairs on 2026-12-06; reviewer=deputy-parity-campaign-review; source=HEAD"
+    },
+    {
+      "path": "connector/extension/generated/canvas-semantic-target.js",
+      "sha256": "bf41dd69fd63490ca1dce3a8147424a9a8dfc0a2bac54c1cac24d8ea4fe8aa34",
+      "disposition": "direct_owned",
+      "review": "Braden approved Morrow parity repairs on 2026-12-06; reviewer=deputy-parity-campaign-review; source=HEAD"
+    },
+    {
+      "path": "connector/extension/generated/moodle-browser-catalog.json",
+      "sha256": "67a5942ba3701d1aface73cd2ff9ee3936b3f741d170ca2e1a80e4ea53411228",
+      "disposition": "direct_owned",
+      "review": "Braden approved Morrow parity repairs on 2026-12-06; reviewer=deputy-parity-campaign-review; source=HEAD"
+    },
+    {
+      "path": "connector/extension/image-check/image-check.js",
+      "sha256": "b011ade121d8be88015a5978b146d3ce951b1be1b22f54416374af4d22e4df57",
+      "disposition": "direct_owned",
+      "review": "Braden approved Morrow parity repairs on 2026-12-06; reviewer=deputy-parity-campaign-review; source=HEAD"
+    },
+    {
+      "path": "connector/extension/manifest.json",
+      "sha256": "3b2cc2a2be95cf61f7a33f7ba536da88af30e52197bfaaac896a23409aa41b5b",
+      "disposition": "direct_owned",
+      "review": "Braden approved Morrow parity repairs on 2026-12-06; reviewer=deputy-parity-campaign-review; source=HEAD"
+    },
+    {
+      "path": "connector/extension/onboarding/onboarding-install.js",
+      "sha256": "37a6d5c5bc331e56cbabe33a3b07b84a9b7c17a24ae0d53b47f67b8bbe039b8a",
+      "disposition": "direct_owned",
+      "review": "Braden approved Morrow parity repairs on 2026-12-06; reviewer=deputy-parity-campaign-review; source=HEAD"
+    },
+    {
+      "path": "connector/extension/onboarding/onboarding-state.js",
+      "sha256": "7d331e0fea8319e110bc046142c98027d3514758a54d8343e160be2e4ecb99a8",
+      "disposition": "direct_owned",
+      "review": "Braden approved Morrow parity repairs on 2026-12-06; reviewer=deputy-parity-campaign-review; source=HEAD"
+    },
+    {
+      "path": "connector/extension/onboarding/onboarding.css",
+      "sha256": "33baf663bd84b9b54e01b27ea05430e02ae86f55ffabee2ba9f292efafcecf22",
+      "disposition": "direct_owned",
+      "review": "Braden approved Morrow parity repairs on 2026-12-06; reviewer=deputy-parity-campaign-review; source=HEAD"
+    },
+    {
+      "path": "connector/extension/onboarding/onboarding.html",
+      "sha256": "b3a46e68cea5ec4a26bb4fe400beed26c53698632279e5c5a934395e48942168",
+      "disposition": "direct_owned",
+      "review": "Braden approved Morrow parity repairs on 2026-12-06; reviewer=deputy-parity-campaign-review; source=HEAD"
+    },
+    {
+      "path": "connector/extension/onboarding/onboarding.js",
+      "sha256": "c6541d275b08358573733878811ab15981c0626028771ab9f39b20d28644e44f",
+      "disposition": "direct_owned",
+      "review": "Braden approved Morrow parity repairs on 2026-12-06; reviewer=deputy-parity-campaign-review; source=HEAD"
+    },
+    {
+      "path": "connector/extension/popup/popup-view.js",
+      "sha256": "c5fd48db8382b9d9ca29e9a8cb8c3bbcaeb5b68770d08428155e266d3e6a22bb",
+      "disposition": "direct_owned",
+      "review": "Braden approved Morrow parity repairs on 2026-12-06; reviewer=deputy-parity-campaign-review; source=HEAD"
+    },
+    {
+      "path": "connector/extension/popup/popup.css",
+      "sha256": "18f27f3e06406fa8f2c13589f291c57691a335de99071b50c9c8353e8342251e",
+      "disposition": "direct_owned",
+      "review": "Braden approved Morrow parity repairs on 2026-12-06; reviewer=deputy-parity-campaign-review; source=HEAD"
+    },
+    {
+      "path": "connector/extension/popup/popup.html",
+      "sha256": "c0f6a90dc5586c357ab6f5d78c440e63c01f5cf678a1936b59235523ddda63c0",
+      "disposition": "direct_owned",
+      "review": "Braden approved Morrow parity repairs on 2026-12-06; reviewer=deputy-parity-campaign-review; source=HEAD"
+    },
+    {
+      "path": "connector/extension/popup/popup.js",
+      "sha256": "941aa21b4cef328513ee9b522d52bbd442b03360ac7946769c7e4811adfa7471",
+      "disposition": "direct_owned",
+      "review": "Braden approved Morrow parity repairs on 2026-12-06; reviewer=deputy-parity-campaign-review; source=HEAD"
+    },
+    {
+      "path": "connector/extension/render-check/render-check-host.html",
+      "sha256": "882acf219545a5b5631a3282c0fd82589295fa9fcfda3d5d3e195ceabe493d8f",
+      "disposition": "direct_owned",
+      "review": "Braden approved Morrow parity repairs on 2026-12-06; reviewer=deputy-parity-campaign-review; source=HEAD"
+    },
+    {
+      "path": "connector/extension/render-check/render-check-host.js",
+      "sha256": "108d274aa8d1f388dcb4b661e52654e77db1c66114b3c06364c3393e81226b65",
+      "disposition": "direct_owned",
+      "review": "Braden approved Morrow parity repairs on 2026-12-06; reviewer=deputy-parity-campaign-review; source=HEAD"
+    },
+    {
+      "path": "connector/extension/render-check/render-check.html",
+      "sha256": "178399e3f686259040c88a0779e1a8f298d3dc124a0a1cfd61c1c904f71299bb",
+      "disposition": "direct_owned",
+      "review": "Braden approved Morrow parity repairs on 2026-12-06; reviewer=deputy-parity-campaign-review; source=HEAD"
+    },
+    {
+      "path": "connector/extension/render-check/render-check.js",
+      "sha256": "dac2d8287dc6ef5e4d1f017b4bee1031fa5b716d550c17f53fb107e9228a307c",
+      "disposition": "direct_owned",
+      "review": "Braden approved Morrow parity repairs on 2026-12-06; reviewer=deputy-parity-campaign-review; source=HEAD"
+    },
+    {
+      "path": "connector/extension/settings/settings.css",
+      "sha256": "54cd24fa1098d7b0cf855f365b456eddbd73972f09212bf1fb56202b8ce599a6",
+      "disposition": "direct_owned",
+      "review": "Braden approved Morrow parity repairs on 2026-12-06; reviewer=deputy-parity-campaign-review; source=HEAD"
+    },
+    {
+      "path": "connector/extension/settings/settings.html",
+      "sha256": "0104a841c5d596bccf46af7c3c954105a0cc5caeee340d9320ec03e46d273586",
+      "disposition": "direct_owned",
+      "review": "Braden approved Morrow parity repairs on 2026-12-06; reviewer=deputy-parity-campaign-review; source=HEAD"
+    },
+    {
+      "path": "connector/extension/settings/settings.js",
+      "sha256": "28773b9226d42eac10193f53a835b6aaae64cfa3a151cbd1aa0e7fda40136187",
+      "disposition": "direct_owned",
+      "review": "Braden approved Morrow parity repairs on 2026-12-06; reviewer=deputy-parity-campaign-review; source=HEAD"
+    },
+    {
+      "path": "connector/extension/src/anchor-tab.js",
+      "sha256": "2cf4b2612154863505444a61e489912206726fad7e382153553ebc9faad4ac70",
+      "disposition": "direct_owned",
+      "review": "Braden approved Morrow parity repairs on 2026-12-06; reviewer=deputy-parity-campaign-review; source=HEAD"
+    },
+    {
+      "path": "connector/extension/src/bridge-maintenance.js",
+      "sha256": "85cbc3f88b1e4076d9d4a506167260e2c9050521e76834659d61cc1060c8fe64",
+      "disposition": "direct_owned",
+      "review": "Braden approved Morrow parity repairs on 2026-12-06; reviewer=deputy-parity-campaign-review; source=HEAD"
+    },
+    {
+      "path": "connector/extension/src/bridge-problem-copy.js",
+      "sha256": "723a5f1d58cfc5c944f6023e0c8eab2951ef2354132b95ef944fa9e385dd09f0",
+      "disposition": "direct_owned",
+      "review": "Braden approved Morrow parity repairs on 2026-12-06; reviewer=deputy-parity-campaign-review; source=HEAD"
+    },
+    {
+      "path": "connector/extension/src/bridge-transport.js",
+      "sha256": "277eb8ce44d1f6ba499508625870d124f072a4dee019a98ffe144bd247fe9613",
+      "disposition": "direct_owned",
+      "review": "Braden approved Morrow parity repairs on 2026-12-06; reviewer=deputy-parity-campaign-review; source=HEAD"
+    },
+    {
+      "path": "connector/extension/src/canvas-classic-quiz-submission-read.js",
+      "sha256": "3359a7bbe6bfd6101eb0633fb77a30d2bc33e1a1d30f9c420d987248293a8502",
+      "disposition": "direct_owned",
+      "review": "Braden approved Morrow parity repairs on 2026-12-06; reviewer=deputy-parity-campaign-review; source=HEAD"
+    },
+    {
+      "path": "connector/extension/src/canvas-content.js",
+      "sha256": "26314bdaa800a989f05799c78ad0b6c2226de9d9c3fc965799c7106ff9eae431",
+      "disposition": "direct_owned",
+      "review": "Braden approved Morrow parity repairs on 2026-12-06; reviewer=deputy-parity-campaign-review; source=HEAD"
+    },
+    {
+      "path": "connector/extension/src/canvas-conversations.js",
+      "sha256": "4cd9aab80d4f27d46a05bfab4383be67c3e6f1f35e74b1f88098fdc0092d7a9d",
+      "disposition": "direct_owned",
+      "review": "Braden approved Morrow parity repairs on 2026-12-06; reviewer=deputy-parity-campaign-review; source=HEAD"
+    },
+    {
+      "path": "connector/extension/src/canvas-course-summary-read.js",
+      "sha256": "8bdeed8269d48a33bc98eacbdbd2a27f04548a5441d330c135f405fe62091404",
+      "disposition": "direct_owned",
+      "review": "Braden approved Morrow parity repairs on 2026-12-06; reviewer=deputy-parity-campaign-review; source=HEAD"
+    },
+    {
+      "path": "connector/extension/src/canvas-file-content.js",
+      "sha256": "a766420e5144c0fd107500e42a0385b3a54081901984803d009350e944ee58ad",
+      "disposition": "direct_owned",
+      "review": "Braden approved Morrow parity repairs on 2026-12-06; reviewer=deputy-parity-campaign-review; source=HEAD"
+    },
+    {
+      "path": "connector/extension/src/canvas-file-signals.js",
+      "sha256": "6c8db9fe36959ef3e184b80dea8b5ba5646d3f790321ceac2c7628f55d42581a",
+      "disposition": "direct_owned",
+      "review": "Braden approved Morrow parity repairs on 2026-12-06; reviewer=deputy-parity-campaign-review; source=HEAD"
+    },
+    {
+      "path": "connector/extension/src/canvas-file-transfer.js",
+      "sha256": "62a9ef8b3912d1a4cb808612121ad3c258fe610d57aee4a71442751cff144c12",
+      "disposition": "direct_owned",
+      "review": "Braden approved Morrow parity repairs on 2026-12-06; reviewer=deputy-parity-campaign-review; source=HEAD"
+    },
+    {
+      "path": "connector/extension/src/canvas-live-axe.js",
+      "sha256": "fca4d05e54d9a31d84cdd87c02a21fd5f04fa4d33fdc0693519c14673698081f",
+      "disposition": "direct_owned",
+      "review": "Braden approved Morrow parity repairs on 2026-12-06; reviewer=deputy-parity-campaign-review; source=HEAD"
+    },
+    {
+      "path": "connector/extension/src/canvas-new-quiz-hot-spot.js",
+      "sha256": "be20f6f582f9a0cdc7329a6f167177685aea885b4146dcdb1dee33a6dfd88d44",
+      "disposition": "direct_owned",
+      "review": "Braden approved Morrow parity repairs on 2026-12-06; reviewer=deputy-parity-campaign-review; source=HEAD"
+    },
+    {
+      "path": "connector/extension/src/canvas-operation-readback.js",
+      "sha256": "47d6354ebd9ef05b2e8c8340d74c3bb4a354a908626e33f98a62c972d7d4c8ba",
+      "disposition": "direct_owned",
+      "review": "Braden approved Morrow parity repairs on 2026-12-06; reviewer=deputy-parity-campaign-review; source=HEAD"
+    },
+    {
+      "path": "connector/extension/src/canvas-write-outcome.js",
+      "sha256": "fa3de21a81d870a4448d91a578d217d3d4ed33da25dd58a4da01006427445d51",
+      "disposition": "direct_owned",
+      "review": "Braden approved Morrow parity repairs on 2026-12-06; reviewer=deputy-parity-campaign-review; source=HEAD"
+    },
+    {
+      "path": "connector/extension/src/catalog-compatibility.js",
+      "sha256": "087d36ac7801b4d4771fed7352ebc0ed61559f3bae0def18becb177a9888ef6d",
+      "disposition": "direct_owned",
+      "review": "Braden approved Morrow parity repairs on 2026-12-06; reviewer=deputy-parity-campaign-review; source=HEAD"
+    },
+    {
+      "path": "connector/extension/src/course-connection-intent.js",
+      "sha256": "85251573afed35c14981ecb4879aebabdbadd8efe586f254c67f0a7e4dff461a",
+      "disposition": "direct_owned",
+      "review": "Braden approved Morrow parity repairs on 2026-12-06; reviewer=deputy-parity-campaign-review; source=HEAD"
+    },
+    {
+      "path": "connector/extension/src/course-data-consent.js",
+      "sha256": "824491ef6c20f0d8a3d8e2aae3a5b40b0c2d0dac6376595cf7a4a7ae18e71adf",
+      "disposition": "direct_owned",
+      "review": "Braden approved Morrow parity repairs on 2026-12-06; reviewer=deputy-parity-campaign-review; source=HEAD"
+    },
+    {
+      "path": "connector/extension/src/course-site-version.js",
+      "sha256": "df5667f97343b1c065103b73c6c44b1dd3c97a91f904c0a22412aa76625fdbe2",
+      "disposition": "direct_owned",
+      "review": "Braden approved Morrow parity repairs on 2026-12-06; reviewer=deputy-parity-campaign-review; source=HEAD"
+    },
+    {
+      "path": "connector/extension/src/edit-policy.js",
+      "sha256": "6741853a25006ae86ea3f21b671245af8eb4c8f946c28c52ac1f1df4c63e417a",
+      "disposition": "direct_owned",
+      "review": "Braden approved Morrow parity repairs on 2026-12-06; reviewer=deputy-parity-campaign-review; source=HEAD"
+    },
+    {
+      "path": "connector/extension/src/educator-status.js",
+      "sha256": "09064aa675520557b01a790e63d799f841d34b65ff25593ac87c17326f905093",
+      "disposition": "direct_owned",
+      "review": "Braden approved Morrow parity repairs on 2026-12-06; reviewer=deputy-parity-campaign-review; source=HEAD"
+    },
+    {
+      "path": "connector/extension/src/item-bank-credential.js",
+      "sha256": "a74e2c3342d8a738f8eb4a1c8cb31c256378da3eb00887e8aabfb6c21d3a2edf",
+      "disposition": "direct_owned",
+      "review": "Braden approved Morrow parity repairs on 2026-12-06; reviewer=deputy-parity-campaign-review; source=HEAD"
+    },
+    {
+      "path": "connector/extension/src/item-bank-executor.js",
+      "sha256": "d916c5bdea5815d17f7b505282d75e19a8babbe01b5b6e5895bf8420154fed69",
+      "disposition": "direct_owned",
+      "review": "Braden approved Morrow parity repairs on 2026-12-06; reviewer=deputy-parity-campaign-review; source=HEAD"
+    },
+    {
+      "path": "connector/extension/src/item-bank-fan-out.js",
+      "sha256": "ab2ca316c1f56f3a1a4fdf255c1ea20fd58b65ca5d7c5ef1ff81c3c205b1938c",
+      "disposition": "direct_owned",
+      "review": "Braden approved Morrow parity repairs on 2026-12-06; reviewer=deputy-parity-campaign-review; source=HEAD"
+    },
+    {
+      "path": "connector/extension/src/item-bank-frames.js",
+      "sha256": "2224be8b0983d15c4dc5e084213a414c86b151f202e41b78955754cbb2ed525d",
+      "disposition": "direct_owned",
+      "review": "Braden approved Morrow parity repairs on 2026-12-06; reviewer=deputy-parity-campaign-review; source=HEAD"
+    },
+    {
+      "path": "connector/extension/src/item-bank-guard.js",
+      "sha256": "2db7b4d5efe7f1ed73adc0cc161e339f1f83d097bebb5f86e27b2aba7e23cb30",
+      "disposition": "direct_owned",
+      "review": "Braden approved Morrow parity repairs on 2026-12-06; reviewer=deputy-parity-campaign-review; source=HEAD"
+    },
+    {
+      "path": "connector/extension/src/moodle-activity-content-executor.js",
+      "sha256": "15e52ac189e8175323b38429af37f078a33da9ad447d4b771d0f368a421d98f6",
+      "disposition": "direct_owned",
+      "review": "Braden approved Morrow parity repairs on 2026-12-06; reviewer=deputy-parity-campaign-review; source=HEAD"
+    },
+    {
+      "path": "connector/extension/src/moodle-activity-content-read.js",
+      "sha256": "147edaee215de529aaf170153b8aa546e113bbecdd570b5525fcadac007eff3c",
+      "disposition": "direct_owned",
+      "review": "Braden approved Morrow parity repairs on 2026-12-06; reviewer=deputy-parity-campaign-review; source=HEAD"
+    },
+    {
+      "path": "connector/extension/src/moodle-activity-lifecycle-executor.js",
+      "sha256": "3540bcd934405c60c9c4cca28b2db39cd6e248b3c34b2c06807e795b1105c28a",
+      "disposition": "direct_owned",
+      "review": "Braden approved Morrow parity repairs on 2026-12-06; reviewer=deputy-parity-campaign-review; source=HEAD"
+    },
+    {
+      "path": "connector/extension/src/moodle-assignment-submission-read.js",
+      "sha256": "7ed9bb986fd2d260727ebe1626ca02e824e860be43f16d43873796f1571819f8",
+      "disposition": "direct_owned",
+      "review": "Braden approved Morrow parity repairs on 2026-12-06; reviewer=deputy-parity-campaign-review; source=HEAD"
+    },
+    {
+      "path": "connector/extension/src/moodle-backup-executor.js",
+      "sha256": "20706383ee2aeafd953c804fe689ef020c2c3c3899cc5dc78a61fcee8c7bd71a",
+      "disposition": "direct_owned",
+      "review": "Braden approved Morrow parity repairs on 2026-12-06; reviewer=deputy-parity-campaign-review; source=HEAD"
+    },
+    {
+      "path": "connector/extension/src/moodle-bbb-executor.js",
+      "sha256": "f361f803041eb817d8d363a5e3abb7e2593386e7286625730d868663ae818eb1",
+      "disposition": "direct_owned",
+      "review": "Braden approved Morrow parity repairs on 2026-12-06; reviewer=deputy-parity-campaign-review; source=HEAD"
+    },
+    {
+      "path": "connector/extension/src/moodle-calendar-executor.js",
+      "sha256": "1dedb408f1fc300d788ea2d05246f3d532dcc2fc04c3e92bfa29235db48746d8",
+      "disposition": "direct_owned",
+      "review": "Braden approved Morrow parity repairs on 2026-12-06; reviewer=deputy-parity-campaign-review; source=HEAD"
+    },
+    {
+      "path": "connector/extension/src/moodle-completion-executor.js",
+      "sha256": "cc5e88fba0add29c8a262b7c66cd7bb355d244c886e3335c549f8cc7bd7d02d4",
+      "disposition": "direct_owned",
+      "review": "Braden approved Morrow parity repairs on 2026-12-06; reviewer=deputy-parity-campaign-review; source=HEAD"
+    },
+    {
+      "path": "connector/extension/src/moodle-course-settings-executor.js",
+      "sha256": "d4028ee5b8d3dc76d8789f05cdb1fd887adb1350506d018cb803b4c6de907fb4",
+      "disposition": "direct_owned",
+      "review": "Braden approved Morrow parity repairs on 2026-12-06; reviewer=deputy-parity-campaign-review; source=HEAD"
+    },
+    {
+      "path": "connector/extension/src/moodle-enrolment-executor.js",
+      "sha256": "1456e9267dac2effc6e19d32667afab06cb6c47de10341c066c573176db12e7c",
+      "disposition": "direct_owned",
+      "review": "Braden approved Morrow parity repairs on 2026-12-06; reviewer=deputy-parity-campaign-review; source=HEAD"
+    },
+    {
+      "path": "connector/extension/src/moodle-executor.js",
+      "sha256": "428a7990c895cfa31f1e68fa76030a8481f16979983eee4bbef65d7990262c33",
+      "disposition": "direct_owned",
+      "review": "Braden approved Morrow parity repairs on 2026-12-06; reviewer=deputy-parity-campaign-review; source=HEAD"
+    },
+    {
+      "path": "connector/extension/src/moodle-forum-activity-summary-read.js",
+      "sha256": "dc2336fad5366af48ad2920e55d5747ea7401a6f1fd8aabc8bb25592f374610e",
+      "disposition": "direct_owned",
+      "review": "Braden approved Morrow parity repairs on 2026-12-06; reviewer=deputy-parity-campaign-review; source=HEAD"
+    },
+    {
+      "path": "connector/extension/src/moodle-forum-post-executor.js",
+      "sha256": "89ccc185c4fd54a6fa0c2be025590ac2c6bc26109bc0525f122b8f67161c7fed",
+      "disposition": "direct_owned",
+      "review": "Braden approved Morrow parity repairs on 2026-12-06; reviewer=deputy-parity-campaign-review; source=HEAD"
+    },
+    {
+      "path": "connector/extension/src/moodle-forum-read.js",
+      "sha256": "b92d7ecc6d50858a968a5201f24855bfca0718e3c5874d1b7f8e7c383af50098",
+      "disposition": "direct_owned",
+      "review": "Braden approved Morrow parity repairs on 2026-12-06; reviewer=deputy-parity-campaign-review; source=HEAD"
+    },
+    {
+      "path": "connector/extension/src/moodle-glossary-wiki-executor.js",
+      "sha256": "0883d87a8577edc460c72f7beac4559381b74ea881dba506d966808bccd2d56c",
+      "disposition": "direct_owned",
+      "review": "Braden approved Morrow parity repairs on 2026-12-06; reviewer=deputy-parity-campaign-review; source=HEAD"
+    },
+    {
+      "path": "connector/extension/src/moodle-grade-report-read.js",
+      "sha256": "8dc40b5f9cdb9f68bdc2594b39e92ceaac6b2d342cae777ab654d51065e4657e",
+      "disposition": "direct_owned",
+      "review": "Braden approved Morrow parity repairs on 2026-12-06; reviewer=deputy-parity-campaign-review; source=HEAD"
+    },
+    {
+      "path": "connector/extension/src/moodle-gradebook-executor.js",
+      "sha256": "1c74338b5da5d24d8c2b21ae6d3776fbc127dafbc9be1c71b94f723c30f4cbf0",
+      "disposition": "direct_owned",
+      "review": "Braden approved Morrow parity repairs on 2026-12-06; reviewer=deputy-parity-campaign-review; source=HEAD"
+    },
+    {
+      "path": "connector/extension/src/moodle-groups-executor.js",
+      "sha256": "28f809518dafc7653f325051cefa86effeead7340f1651ca0683ab4095b8b306",
+      "disposition": "direct_owned",
+      "review": "Braden approved Morrow parity repairs on 2026-12-06; reviewer=deputy-parity-campaign-review; source=HEAD"
+    },
+    {
+      "path": "connector/extension/src/moodle-groups-read.js",
+      "sha256": "8b2ca32f2a9345df96ee82b6b0adac37574734fccd3e7ad5a9095d2958834aa9",
+      "disposition": "direct_owned",
+      "review": "Braden approved Morrow parity repairs on 2026-12-06; reviewer=deputy-parity-campaign-review; source=HEAD"
+    },
+    {
+      "path": "connector/extension/src/moodle-h5p-executor.js",
+      "sha256": "f0c6986ff9b0a8e93270abec96921122ddb85decf0bb79d993a0b45df99f8b85",
+      "disposition": "direct_owned",
+      "review": "Braden approved Morrow parity repairs on 2026-12-06; reviewer=deputy-parity-campaign-review; source=HEAD"
+    },
+    {
+      "path": "connector/extension/src/moodle-learner-submission-read.js",
+      "sha256": "335572b09d90b55c34d79ad332bc806149742d644022d736c6834ca3ad5c07b7",
+      "disposition": "direct_owned",
+      "review": "Braden approved Morrow parity repairs on 2026-12-06; reviewer=deputy-parity-campaign-review; source=HEAD"
+    },
+    {
+      "path": "connector/extension/src/moodle-lesson-executor.js",
+      "sha256": "51cc92e34118b5668dfe128ab12aa53e3c99b39e293b2dc9ae24a45179825483",
+      "disposition": "direct_owned",
+      "review": "Braden approved Morrow parity repairs on 2026-12-06; reviewer=deputy-parity-campaign-review; source=HEAD"
+    },
+    {
+      "path": "connector/extension/src/moodle-lesson-read.js",
+      "sha256": "d3429f976581d05b10dc1a80e36b20816d2257e131a8fb7da86e2caeb5b4b1bb",
+      "disposition": "direct_owned",
+      "review": "Braden approved Morrow parity repairs on 2026-12-06; reviewer=deputy-parity-campaign-review; source=HEAD"
+    },
+    {
+      "path": "connector/extension/src/moodle-lti-executor.js",
+      "sha256": "4e2f016d4b4663606e6dca13f96edf4844bb6e5a4d2147d5d1d7aa9163300314",
+      "disposition": "direct_owned",
+      "review": "Braden approved Morrow parity repairs on 2026-12-06; reviewer=deputy-parity-campaign-review; source=HEAD"
+    },
+    {
+      "path": "connector/extension/src/moodle-participants-read.js",
+      "sha256": "2fda54fbfa405d1c078a4caa0ceaf746996f9dc44c7c6d963c6a02c4d7e2818f",
+      "disposition": "direct_owned",
+      "review": "Braden approved Morrow parity repairs on 2026-12-06; reviewer=deputy-parity-campaign-review; source=HEAD"
+    },
+    {
+      "path": "connector/extension/src/moodle-privacy.js",
+      "sha256": "19b6850a5bdd62e526c5ce949bc68a541235d6ff6af920b8807cfd11134d1890",
+      "disposition": "direct_owned",
+      "review": "Braden approved Morrow parity repairs on 2026-12-06; reviewer=deputy-parity-campaign-review; source=HEAD"
+    },
+    {
+      "path": "connector/extension/src/moodle-qbank-executor.js",
+      "sha256": "fbfca71a0dbb79ab02aa3b876a8b648c76216df195b9c9a52bd53a2b9087ddc5",
+      "disposition": "direct_owned",
+      "review": "Braden approved Morrow parity repairs on 2026-12-06; reviewer=deputy-parity-campaign-review; source=HEAD"
+    },
+    {
+      "path": "connector/extension/src/moodle-qbank-question-executor.js",
+      "sha256": "d0c95055d090403dcce30f7e6aa90a105f52fab174010f4ae7bde54c89edd98c",
+      "disposition": "direct_owned",
+      "review": "Braden approved Morrow parity repairs on 2026-12-06; reviewer=deputy-parity-campaign-review; source=HEAD"
+    },
+    {
+      "path": "connector/extension/src/moodle-question-impact-read.js",
+      "sha256": "fc4641f9a4da28ecfc59483abc071f833b09955563d27255d778f89cb87417ab",
+      "disposition": "direct_owned",
+      "review": "Braden approved Morrow parity repairs on 2026-12-06; reviewer=deputy-parity-campaign-review; source=HEAD"
+    },
+    {
+      "path": "connector/extension/src/moodle-quiz-attempt-detail-read.js",
+      "sha256": "a109d35414d78c33aa1ebc43ceb186b9cac08af1e80eab83c2c31f5ffde51d38",
+      "disposition": "direct_owned",
+      "review": "Braden approved Morrow parity repairs on 2026-12-06; reviewer=deputy-parity-campaign-review; source=HEAD"
+    },
+    {
+      "path": "connector/extension/src/moodle-quiz-attempt-summary-read.js",
+      "sha256": "2f41f08a52d1a27e1aacccaf28e959ddd686d5f5d6237ce6918a09066a73ca6b",
+      "disposition": "direct_owned",
+      "review": "Braden approved Morrow parity repairs on 2026-12-06; reviewer=deputy-parity-campaign-review; source=HEAD"
+    },
+    {
+      "path": "connector/extension/src/moodle-quiz-structure-executor.js",
+      "sha256": "f0d1ec3d74a135b41690f6aaaed1fc76be96e750079d09e82526ed9799a4a8fd",
+      "disposition": "direct_owned",
+      "review": "Braden approved Morrow parity repairs on 2026-12-06; reviewer=deputy-parity-campaign-review; source=HEAD"
+    },
+    {
+      "path": "connector/extension/src/moodle-reports-read.js",
+      "sha256": "083b795b993c3f2ceb5bb11e84081ad3a4194c1ae249fc35b1f6d91aeacfce24",
+      "disposition": "direct_owned",
+      "review": "Braden approved Morrow parity repairs on 2026-12-06; reviewer=deputy-parity-campaign-review; source=HEAD"
+    },
+    {
+      "path": "connector/extension/src/moodle-restrictions-executor.js",
+      "sha256": "d9000ef442f5f4f0a9f139150ceccbed84e39966820bb2f7205be0bb82b15c03",
+      "disposition": "direct_owned",
+      "review": "Braden approved Morrow parity repairs on 2026-12-06; reviewer=deputy-parity-campaign-review; source=HEAD"
+    },
+    {
+      "path": "connector/extension/src/moodle-scorm-executor.js",
+      "sha256": "1e74642c32bac210e5d15c370725e72606fec47df249e81ea1865eb2379325c1",
+      "disposition": "direct_owned",
+      "review": "Braden approved Morrow parity repairs on 2026-12-06; reviewer=deputy-parity-campaign-review; source=HEAD"
+    },
+    {
+      "path": "connector/extension/src/moodle-scorm-report-read.js",
+      "sha256": "f550bd3e56716ebee9e0d1324d47295d66a6aa5a42dc2f3fa3af62470cc81ec9",
+      "disposition": "direct_owned",
+      "review": "Braden approved Morrow parity repairs on 2026-12-06; reviewer=deputy-parity-campaign-review; source=HEAD"
+    },
+    {
+      "path": "connector/extension/src/moodle-section-executor.js",
+      "sha256": "41e3b94993d1c4786d0ca45a7dcc57f110bd1e9a2bbd1eeba6a61df927773c6c",
+      "disposition": "direct_owned",
+      "review": "Braden approved Morrow parity repairs on 2026-12-06; reviewer=deputy-parity-campaign-review; source=HEAD"
+    },
+    {
+      "path": "connector/extension/src/moodle-site-inventory-read.js",
+      "sha256": "3852c0ebcd2fe62f69b3be3b22e1ee1708bb7b8e208105b70d70948de28785de",
+      "disposition": "direct_owned",
+      "review": "Braden approved Morrow parity repairs on 2026-12-06; reviewer=deputy-parity-campaign-review; source=HEAD"
+    },
+    {
+      "path": "connector/extension/src/moodle-subsection-executor.js",
+      "sha256": "3aaa51907ca68b14b184fc168154f47c98997dbd600acf4040bcf41a7b4e744d",
+      "disposition": "direct_owned",
+      "review": "Braden approved Morrow parity repairs on 2026-12-06; reviewer=deputy-parity-campaign-review; source=HEAD"
+    },
+    {
+      "path": "connector/extension/src/moodle-workshop-executor.js",
+      "sha256": "7eab3a80247564234f124d4c694c28d020a36e66e007e5f30421a877ac384f14",
+      "disposition": "direct_owned",
+      "review": "Braden approved Morrow parity repairs on 2026-12-06; reviewer=deputy-parity-campaign-review; source=HEAD"
+    },
+    {
+      "path": "connector/extension/src/new-quiz-item-guard.js",
+      "sha256": "be7f459ea4624617b4b85bc49426b49c2915a64c8d3397d4220820f91b18a954",
+      "disposition": "direct_owned",
+      "review": "Braden approved Morrow parity repairs on 2026-12-06; reviewer=deputy-parity-campaign-review; source=HEAD"
+    },
+    {
+      "path": "connector/extension/src/new-quiz-write-contract.js",
+      "sha256": "85aee2225ae2c54a60cfc21798542a6d8af6d3ec0464b22bdb92851f41e91e3b",
+      "disposition": "direct_owned",
+      "review": "Braden approved Morrow parity repairs on 2026-12-06; reviewer=deputy-parity-campaign-review; source=HEAD"
+    },
+    {
+      "path": "connector/extension/src/protected-request.js",
+      "sha256": "ee3024da29fe394ea2a2b841c9d1672f612f3398b7623b8891400bc95f9bee3d",
+      "disposition": "direct_owned",
+      "review": "Braden approved Morrow parity repairs on 2026-12-06; reviewer=deputy-parity-campaign-review; source=HEAD"
+    },
+    {
+      "path": "connector/extension/src/quiz-bank-draw-executor.js",
+      "sha256": "094441e1ed26e13b1ca9bdd8c55da8e1c78853900207dbe9e80394a40e6064eb",
+      "disposition": "direct_owned",
+      "review": "Braden approved Morrow parity repairs on 2026-12-06; reviewer=deputy-parity-campaign-review; source=HEAD"
+    },
+    {
+      "path": "connector/extension/src/quiz-item-payload.js",
+      "sha256": "02956ddde147b90545bfe82181f09933e0b08fea5e6afe938405c3fa01bb2e24",
+      "disposition": "direct_owned",
+      "review": "Braden approved Morrow parity repairs on 2026-12-06; reviewer=deputy-parity-campaign-review; source=HEAD"
+    },
+    {
+      "path": "connector/extension/src/review-approval-content.js",
+      "sha256": "95758d9ce7719b6d1520e8b3c7ef860ea31c69a06ff6436ef85bc2abe47d79ca",
+      "disposition": "direct_owned",
+      "review": "Braden approved Morrow parity repairs on 2026-12-06; reviewer=deputy-parity-campaign-review; source=HEAD"
+    },
+    {
+      "path": "connector/extension/src/review-approval.js",
+      "sha256": "8faf0e42143b7018a534a762a493d4d0b1274b8493916b696b4452d5baa9e4c2",
+      "disposition": "direct_owned",
+      "review": "Braden approved Morrow parity repairs on 2026-12-06; reviewer=deputy-parity-campaign-review; source=HEAD"
+    },
+    {
+      "path": "connector/extension/src/service-worker.js",
+      "sha256": "9576b63eab6bf3f6d2e573da67379c3b49370e283b7df758e2c81d27cf69ee7f",
+      "disposition": "direct_owned",
+      "review": "Braden approved Morrow parity repairs on 2026-12-06; reviewer=deputy-parity-campaign-review; source=HEAD"
+    },
+    {
+      "path": "connector/extension/src/verification.js",
+      "sha256": "6de404152b0abae4f830f9e3c857daea07e8087273db69377a8eb30259ff6349",
+      "disposition": "direct_owned",
+      "review": "Braden approved Morrow parity repairs on 2026-12-06; reviewer=deputy-parity-campaign-review; source=HEAD"
+    },
+    {
+      "path": "connector/extension/vendor/axe/LICENSE",
+      "sha256": "af175b9d96ee93c21a036152e1b905b0b95304d4ae8c2c921c7609100ba8df7e",
+      "disposition": "third_party_redistributable",
+      "review": "Braden approved Morrow parity repairs on 2026-12-06; reviewer=deputy-parity-campaign-review; source=HEAD",
+      "thirdParty": {
+        "assetSha256": "af175b9d96ee93c21a036152e1b905b0b95304d4ae8c2c921c7609100ba8df7e",
+        "copyright": "Copyright (c) 2015 - 2026 Deque Systems, Inc.",
+        "license": "MPL-2.0",
+        "licensePath": "connector/extension/vendor/axe/LICENSE",
+        "licenseSha256": "af175b9d96ee93c21a036152e1b905b0b95304d4ae8c2c921c7609100ba8df7e",
+        "sourceUrl": "https://www.mozilla.org/en-US/MPL/2.0/"
+      }
+    },
+    {
+      "path": "connector/extension/vendor/axe/axe.min.js",
+      "sha256": "29348999450cdf2849a8e70b7912fc2da85a849da39c0d0d5394f51d4a9ed95c",
+      "disposition": "third_party_redistributable",
+      "review": "Braden approved Morrow parity repairs on 2026-12-06; reviewer=deputy-parity-campaign-review; source=HEAD",
+      "thirdParty": {
+        "assetSha256": "29348999450cdf2849a8e70b7912fc2da85a849da39c0d0d5394f51d4a9ed95c",
+        "copyright": "Copyright (c) 2015 - 2026 Deque Systems, Inc.",
+        "license": "MPL-2.0",
+        "licensePath": "connector/extension/vendor/axe/LICENSE",
+        "licenseSha256": "af175b9d96ee93c21a036152e1b905b0b95304d4ae8c2c921c7609100ba8df7e",
+        "sourceUrl": "https://github.com/dequelabs/axe-core"
+      }
+    },
+    {
+      "path": "connector/extension/vendor/tesseract/eng.traineddata.LICENSE",
+      "sha256": "33fb8161898e34fcf5c6b8585d6be97642d7e8f34a922e783c6c5c970d0b09ad",
+      "disposition": "third_party_redistributable",
+      "review": "Braden approved Morrow parity repairs on 2026-12-06; reviewer=deputy-parity-campaign-review; source=HEAD",
+      "thirdParty": {
+        "assetSha256": "33fb8161898e34fcf5c6b8585d6be97642d7e8f34a922e783c6c5c970d0b09ad",
+        "copyright": "Copyright 1988-1995 Hewlett Packard Company; 2006-2022 Google Inc.",
+        "license": "Apache-2.0",
+        "licensePath": "connector/extension/vendor/tesseract/eng.traineddata.LICENSE",
+        "licenseSha256": "33fb8161898e34fcf5c6b8585d6be97642d7e8f34a922e783c6c5c970d0b09ad",
+        "sourceUrl": "https://www.apache.org/licenses/LICENSE-2.0"
+      }
+    },
+    {
+      "path": "connector/extension/vendor/tesseract/eng.traineddata.gz",
+      "sha256": "fcbb43be1c6da07155b35b9aec2db9a4070540d0e9dc133b93346b46b4611741",
+      "disposition": "third_party_redistributable",
+      "review": "Braden approved Morrow parity repairs on 2026-12-06; reviewer=deputy-parity-campaign-review; source=HEAD",
+      "thirdParty": {
+        "assetSha256": "fcbb43be1c6da07155b35b9aec2db9a4070540d0e9dc133b93346b46b4611741",
+        "copyright": "Copyright 1988-1995 Hewlett Packard Company; 2006-2022 Google Inc.",
+        "license": "Apache-2.0",
+        "licensePath": "connector/extension/vendor/tesseract/eng.traineddata.LICENSE",
+        "licenseSha256": "33fb8161898e34fcf5c6b8585d6be97642d7e8f34a922e783c6c5c970d0b09ad",
+        "sourceUrl": "https://github.com/tesseract-ocr/tessdata_fast"
+      }
+    },
+    {
+      "path": "connector/extension/vendor/tesseract/tesseract-core-simd-lstm.js",
+      "sha256": "be3504705d7111d1d1f3f7f9dff326c26d334031ede36e31c4d3cf883027e982",
+      "disposition": "third_party_redistributable",
+      "review": "Braden approved Morrow parity repairs on 2026-12-06; reviewer=deputy-parity-campaign-review; source=HEAD",
+      "thirdParty": {
+        "assetSha256": "be3504705d7111d1d1f3f7f9dff326c26d334031ede36e31c4d3cf883027e982",
+        "copyright": "Copyright Tesseract.js-core and Tesseract OCR Authors",
+        "license": "Apache-2.0",
+        "licensePath": "connector/extension/vendor/tesseract/tesseract-core.LICENSE",
+        "licenseSha256": "c6596eb7be8581c18be736c846fb9173b69eccf6ef94c5135893ec56bd92ba08",
+        "sourceUrl": "https://github.com/naptha/tesseract.js-core"
+      }
+    },
+    {
+      "path": "connector/extension/vendor/tesseract/tesseract-core-simd-lstm.wasm",
+      "sha256": "187d76742dfc0d8929f0b49a619f145bb6370730776c7bd0d3e20c6b2098808d",
+      "disposition": "third_party_redistributable",
+      "review": "Braden approved Morrow parity repairs on 2026-12-06; reviewer=deputy-parity-campaign-review; source=HEAD",
+      "thirdParty": {
+        "assetSha256": "187d76742dfc0d8929f0b49a619f145bb6370730776c7bd0d3e20c6b2098808d",
+        "copyright": "Copyright Tesseract.js-core and Tesseract OCR Authors",
+        "license": "Apache-2.0",
+        "licensePath": "connector/extension/vendor/tesseract/tesseract-core.LICENSE",
+        "licenseSha256": "c6596eb7be8581c18be736c846fb9173b69eccf6ef94c5135893ec56bd92ba08",
+        "sourceUrl": "https://github.com/naptha/tesseract.js-core"
+      }
+    },
+    {
+      "path": "connector/extension/vendor/tesseract/tesseract-core.LICENSE",
+      "sha256": "c6596eb7be8581c18be736c846fb9173b69eccf6ef94c5135893ec56bd92ba08",
+      "disposition": "third_party_redistributable",
+      "review": "Braden approved Morrow parity repairs on 2026-12-06; reviewer=deputy-parity-campaign-review; source=HEAD",
+      "thirdParty": {
+        "assetSha256": "c6596eb7be8581c18be736c846fb9173b69eccf6ef94c5135893ec56bd92ba08",
+        "copyright": "Copyright Tesseract.js-core and Tesseract OCR Authors",
+        "license": "Apache-2.0",
+        "licensePath": "connector/extension/vendor/tesseract/tesseract-core.LICENSE",
+        "licenseSha256": "c6596eb7be8581c18be736c846fb9173b69eccf6ef94c5135893ec56bd92ba08",
+        "sourceUrl": "https://www.apache.org/licenses/LICENSE-2.0"
+      }
+    },
+    {
+      "path": "connector/extension/vendor/tesseract/tesseract.js.LICENSE.md",
+      "sha256": "b40930bbcf80744c86c46a12bc9da056641d722716c378f5659b9e555ef833e1",
+      "disposition": "third_party_redistributable",
+      "review": "Braden approved Morrow parity repairs on 2026-12-06; reviewer=deputy-parity-campaign-review; source=HEAD",
+      "thirdParty": {
+        "assetSha256": "b40930bbcf80744c86c46a12bc9da056641d722716c378f5659b9e555ef833e1",
+        "copyright": "Copyright 2015-2026 Tesseract.js Authors",
+        "license": "Apache-2.0",
+        "licensePath": "connector/extension/vendor/tesseract/tesseract.js.LICENSE.md",
+        "licenseSha256": "b40930bbcf80744c86c46a12bc9da056641d722716c378f5659b9e555ef833e1",
+        "sourceUrl": "https://www.apache.org/licenses/LICENSE-2.0"
+      }
+    },
+    {
+      "path": "connector/extension/vendor/tesseract/tesseract.min.js",
+      "sha256": "000c27d9cd0def655f77b36c72a389c0ab13793aa31cb4d7aab56d09c0afbc7e",
+      "disposition": "third_party_redistributable",
+      "review": "Braden approved Morrow parity repairs on 2026-12-06; reviewer=deputy-parity-campaign-review; source=HEAD",
+      "thirdParty": {
+        "assetSha256": "000c27d9cd0def655f77b36c72a389c0ab13793aa31cb4d7aab56d09c0afbc7e",
+        "copyright": "Copyright 2015-2026 Tesseract.js Authors",
+        "license": "Apache-2.0",
+        "licensePath": "connector/extension/vendor/tesseract/tesseract.js.LICENSE.md",
+        "licenseSha256": "b40930bbcf80744c86c46a12bc9da056641d722716c378f5659b9e555ef833e1",
+        "sourceUrl": "https://github.com/naptha/tesseract.js"
+      }
+    },
+    {
+      "path": "connector/extension/vendor/tesseract/worker.min.js",
+      "sha256": "576b7df7e3393e137e51849357c9adb53fe7ac1bb69bfa06cf3d61520f182c6d",
+      "disposition": "third_party_redistributable",
+      "review": "Braden approved Morrow parity repairs on 2026-12-06; reviewer=deputy-parity-campaign-review; source=HEAD",
+      "thirdParty": {
+        "assetSha256": "576b7df7e3393e137e51849357c9adb53fe7ac1bb69bfa06cf3d61520f182c6d",
+        "copyright": "Copyright 2015-2026 Tesseract.js Authors",
+        "license": "Apache-2.0",
+        "licensePath": "connector/extension/vendor/tesseract/tesseract.js.LICENSE.md",
+        "licenseSha256": "b40930bbcf80744c86c46a12bc9da056641d722716c378f5659b9e555ef833e1",
+        "sourceUrl": "https://github.com/naptha/tesseract.js"
+      }
+    },
+    {
+      "path": "docs/architecture/ADR-001-federated-convergence.md",
+      "sha256": "5df9ad43fc856d353942cb633ccd4de7aa145c873ddb5fafcf61e63cac69ecfb",
+      "disposition": "direct_owned",
+      "review": "Braden approved Morrow parity repairs on 2026-12-06; reviewer=deputy-parity-campaign-review; source=HEAD"
+    },
+    {
+      "path": "docs/architecture/ADR-002-local-extension-bridge.md",
+      "sha256": "8b2ea0008706f90b6fce99d5a34d2ffff520e1b9b68fe82a080a11ad5b12ad07",
+      "disposition": "direct_owned",
+      "review": "Braden approved Morrow parity repairs on 2026-12-06; reviewer=deputy-parity-campaign-review; source=HEAD"
+    },
+    {
+      "path": "docs/implementation/MULTI-LMS-AND-LESSON-REVIEW.md",
+      "sha256": "503ddb66924705596c403b1bd10c43f346f8b896bc4d68d6380fc95b4f685d84",
+      "disposition": "direct_owned",
+      "review": "Braden approved Morrow parity repairs on 2026-12-06; reviewer=deputy-parity-campaign-review; source=HEAD"
+    },
+    {
+      "path": "docs/release/CONNECT-MINDTAP-INCLUSION-REVIEW-2026-09-05.md",
+      "sha256": "97348b69855a4b67a535d7bcd8dd4474b5bb0c1017476a0d3dd97826707e4e06",
+      "disposition": "direct_owned",
+      "review": "Braden approved Morrow parity repairs on 2026-12-06; reviewer=deputy-parity-campaign-review; source=HEAD"
+    },
+    {
+      "path": "docs/release/PUBLIC-CANVAS-LIMITATIONS.md",
+      "sha256": "66e7a0958cd6fe25a513a389cbc9ad65d95a278dc65f6f1321f69263cbfde5fc",
+      "disposition": "direct_owned",
+      "review": "Braden approved Morrow parity repairs on 2026-12-06; reviewer=deputy-parity-campaign-review; source=HEAD"
+    },
+    {
+      "path": "installer/shared/bridge-delivery.cjs",
+      "sha256": "9278074a8578452bf565fd395951f81e987cb50eda5a02f8c0ea5539ec550a97",
+      "disposition": "direct_owned",
+      "review": "Braden approved Morrow parity repairs on 2026-12-06; reviewer=deputy-parity-campaign-review; source=HEAD"
+    },
+    {
+      "path": "installer/shared/bridge-updates.cjs",
+      "sha256": "2787f8f6edc00abf56f58e53580034f58542a6505e8405fe33ff22e5cf2c1c0a",
+      "disposition": "direct_owned",
+      "review": "Braden approved Morrow parity repairs on 2026-12-06; reviewer=deputy-parity-campaign-review; source=HEAD"
+    },
+    {
+      "path": "installer/shared/packager-admission.cjs",
+      "sha256": "7a3586575490196169448bf53977c7eb2d80bf0b362c93d329361e76477e4aa2",
+      "disposition": "direct_owned",
+      "review": "Braden approved Morrow parity repairs on 2026-12-06; reviewer=deputy-parity-campaign-review; source=HEAD"
+    },
+    {
+      "path": "installer/shared/process-lifetime.cjs",
+      "sha256": "a9563b787beb9cca33599a61dcb85260081e7b8e480718ffc5c7a8f7e19eb981",
+      "disposition": "direct_owned",
+      "review": "Braden approved Morrow parity repairs on 2026-12-06; reviewer=deputy-parity-campaign-review; source=HEAD"
+    },
+    {
+      "path": "morrow.upstreams.connector.example.json",
+      "sha256": "d60ff028d165937eeb3eaed9cdcf0bfc69f3d1089d85e6304fd66a2a74ded088",
+      "disposition": "direct_owned",
+      "review": "Braden approved Morrow parity repairs on 2026-12-06; reviewer=deputy-parity-campaign-review; source=HEAD"
+    },
+    {
+      "path": "morrow.upstreams.public-canvas.example.json",
+      "sha256": "5c02995b9cc3e5e86121580de7598c28301b9aafb307fc1a83a9ed2f852f40b5",
+      "disposition": "direct_owned",
+      "review": "Braden approved Morrow parity repairs on 2026-12-06; reviewer=deputy-parity-campaign-review; source=HEAD"
+    },
+    {
+      "path": "package.json",
+      "sha256": "b532dbc323793025d9e93d838195d1c163d36d8ac02911765bc464849961898b",
+      "disposition": "direct_owned",
+      "review": "Braden approved Morrow parity repairs on 2026-12-06; reviewer=deputy-parity-campaign-review; source=HEAD"
+    },
+    {
+      "path": "packages/batch-engine/package.json",
+      "sha256": "d41e37674ab6b2908732b4b9e452f87c127b32089fa7ef3569ffb21c24ac3db8",
+      "disposition": "adapted_owned",
+      "review": "Braden approved Morrow parity repairs on 2026-12-06; reviewer=deputy-parity-campaign-review; source=HEAD"
+    },
+    {
+      "path": "packages/batch-engine/src/canvas-result-binding.ts",
+      "sha256": "a8314298eaa61624420b32df0f9c62cd8def200dbd0ba27eca70f0f85d454940",
+      "disposition": "adapted_owned",
+      "review": "Braden approved Morrow parity repairs on 2026-12-06; reviewer=deputy-parity-campaign-review; source=HEAD"
+    },
+    {
+      "path": "packages/batch-engine/src/facade.ts",
+      "sha256": "4099580e88d9b59056171b3939eb21cd21a884b6567e476d46b672c4429c0ec3",
+      "disposition": "adapted_owned",
+      "review": "Braden approved Morrow parity repairs on 2026-12-06; reviewer=deputy-parity-campaign-review; source=HEAD"
+    },
+    {
+      "path": "packages/batch-engine/src/index.ts",
+      "sha256": "ce69841eac93f605f9a9946f26e3000d2322e9d36d08d0c1d7bd5ce87d148f19",
+      "disposition": "adapted_owned",
+      "review": "Braden approved Morrow parity repairs on 2026-12-06; reviewer=deputy-parity-campaign-review; source=HEAD"
+    },
+    {
+      "path": "packages/batch-engine/src/node-sqlite-compat.d.ts",
+      "sha256": "8e1e61028b7e401b02c0edd747960d74b3511b0754c83afd8e85ba68265a798a",
+      "disposition": "adapted_owned",
+      "review": "Braden approved Morrow parity repairs on 2026-12-06; reviewer=deputy-parity-campaign-review; source=HEAD"
+    },
+    {
+      "path": "packages/batch-engine/src/public.ts",
+      "sha256": "e03729178de1b1f10729b6c8bf0da46a8ea5650d069682e3bf6ed0b286a123b3",
+      "disposition": "adapted_owned",
+      "review": "Braden approved Morrow parity repairs on 2026-12-06; reviewer=deputy-parity-campaign-review; source=HEAD"
+    },
+    {
+      "path": "packages/batch-engine/src/recovery.ts",
+      "sha256": "7f98751f52173f902f9916185257bb2a61faf49f9997772809236978687b3c5e",
+      "disposition": "adapted_owned",
+      "review": "Braden approved Morrow parity repairs on 2026-12-06; reviewer=deputy-parity-campaign-review; source=HEAD"
+    },
+    {
+      "path": "packages/batch-engine/src/settlement.ts",
+      "sha256": "1061e1bee6c7c33343108ae7fa7a5d775e857b3180347cce69b64ea31f65eb1f",
+      "disposition": "adapted_owned",
+      "review": "Braden approved Morrow parity repairs on 2026-12-06; reviewer=deputy-parity-campaign-review; source=HEAD"
+    },
+    {
+      "path": "packages/batch-engine/tsconfig.json",
+      "sha256": "c0416651fb924b94421509ec89bf153b3bda9fe7d93d34557ee312b8ec4c2e95",
+      "disposition": "adapted_owned",
+      "review": "Braden approved Morrow parity repairs on 2026-12-06; reviewer=deputy-parity-campaign-review; source=HEAD"
+    },
+    {
+      "path": "packages/blackboard-learn-api/package.json",
+      "sha256": "1e4cd525e3ff44593cf67dee10d9a511424f28e63a1c696fe9564c4ca7ad44a5",
+      "disposition": "direct_owned",
+      "review": "Braden approved Morrow parity repairs on 2026-12-06; reviewer=deputy-parity-campaign-review; source=HEAD"
+    },
+    {
+      "path": "packages/blackboard-learn-api/src/binding.ts",
+      "sha256": "9e1c693bb060895dc21e826926fb3331880b9f1f54c33d2088cf4b93694deed8",
+      "disposition": "direct_owned",
+      "review": "Braden approved Morrow parity repairs on 2026-12-06; reviewer=deputy-parity-campaign-review; source=HEAD"
+    },
+    {
+      "path": "packages/blackboard-learn-api/src/client.ts",
+      "sha256": "e2719e82fe32e3518947a114c0faa63175bdd315fca7a08a788541bd7253b3aa",
+      "disposition": "direct_owned",
+      "review": "Braden approved Morrow parity repairs on 2026-12-06; reviewer=deputy-parity-campaign-review; source=HEAD"
+    },
+    {
+      "path": "packages/blackboard-learn-api/src/config.ts",
+      "sha256": "3a2a1030a6e678285243d357ef80bdf2f2a6d4977b477c00b4ab2edac2d64a69",
+      "disposition": "direct_owned",
+      "review": "Braden approved Morrow parity repairs on 2026-12-06; reviewer=deputy-parity-campaign-review; source=HEAD"
+    },
+    {
+      "path": "packages/blackboard-learn-api/src/effect-grant.ts",
+      "sha256": "06a30e81de01eeda19655e0c5512a5dcaf190af2023c32056077cd3c777f539d",
+      "disposition": "direct_owned",
+      "review": "Braden approved Morrow parity repairs on 2026-12-06; reviewer=deputy-parity-campaign-review; source=HEAD"
+    },
+    {
+      "path": "packages/blackboard-learn-api/src/index.ts",
+      "sha256": "d7f2d786d084d22317f5f5415befd14a50b08128fc3253a462553ab5a09c6392",
+      "disposition": "direct_owned",
+      "review": "Braden approved Morrow parity repairs on 2026-12-06; reviewer=deputy-parity-campaign-review; source=HEAD"
+    },
+    {
+      "path": "packages/blackboard-learn-api/src/library.ts",
+      "sha256": "61562f440a7608ee3c9f532932f7b00082b0fac150d585f8209dace9b6466ca0",
+      "disposition": "direct_owned",
+      "review": "Braden approved Morrow parity repairs on 2026-12-06; reviewer=deputy-parity-campaign-review; source=HEAD"
+    },
+    {
+      "path": "packages/blackboard-learn-api/src/operations/announcements.ts",
+      "sha256": "5fc91a72426ade753f6b8c9a1f723873304b92d2d77a21e5161f5cf0e6ba94ae",
+      "disposition": "direct_owned",
+      "review": "Braden approved Morrow parity repairs on 2026-12-06; reviewer=deputy-parity-campaign-review; source=HEAD"
+    },
+    {
+      "path": "packages/blackboard-learn-api/src/operations/assignments.ts",
+      "sha256": "4791b47495a233c080a69b675d025bd3ca405e6de5630b98cf132e70863f1a23",
+      "disposition": "direct_owned",
+      "review": "Braden approved Morrow parity repairs on 2026-12-06; reviewer=deputy-parity-campaign-review; source=HEAD"
+    },
+    {
+      "path": "packages/blackboard-learn-api/src/operations/catalog.ts",
+      "sha256": "5e5c624c941688e0aadea0360d6e98416083a7d766fbc4a5a42289abdf613e7a",
+      "disposition": "direct_owned",
+      "review": "Braden approved Morrow parity repairs on 2026-12-06; reviewer=deputy-parity-campaign-review; source=HEAD"
+    },
+    {
+      "path": "packages/blackboard-learn-api/src/operations/content-patch.ts",
+      "sha256": "b7e9d5f89e88fd9f084a184c921dc56680fd021ae6b9e8416e839e58ed153ad7",
+      "disposition": "direct_owned",
+      "review": "Braden approved Morrow parity repairs on 2026-12-06; reviewer=deputy-parity-campaign-review; source=HEAD"
+    },
+    {
+      "path": "packages/blackboard-learn-api/src/operations/course-contents.ts",
+      "sha256": "05f7b8d1edeb85c18ff7b5a0a3eaac56934a40124fdcbde039b25485c92dcdca",
+      "disposition": "direct_owned",
+      "review": "Braden approved Morrow parity repairs on 2026-12-06; reviewer=deputy-parity-campaign-review; source=HEAD"
+    },
+    {
+      "path": "packages/blackboard-learn-api/src/operations/course-lifecycle.ts",
+      "sha256": "34984212aa35481f24f5b690cedf3460719f1cc712ff7985a204938a6556a68c",
+      "disposition": "direct_owned",
+      "review": "Braden approved Morrow parity repairs on 2026-12-06; reviewer=deputy-parity-campaign-review; source=HEAD"
+    },
+    {
+      "path": "packages/blackboard-learn-api/src/operations/course-read.ts",
+      "sha256": "242d4ee4e5ffcf0cff8817fa6a4ba5da01b1cb2d0247d5a85cea540f88fc5b81",
+      "disposition": "direct_owned",
+      "review": "Braden approved Morrow parity repairs on 2026-12-06; reviewer=deputy-parity-campaign-review; source=HEAD"
+    },
+    {
+      "path": "packages/blackboard-learn-api/src/operations/definition.ts",
+      "sha256": "cccca28728425a3c390be688497f60811d559f860c88ffa9eb5dbc2f30242ed9",
+      "disposition": "direct_owned",
+      "review": "Braden approved Morrow parity repairs on 2026-12-06; reviewer=deputy-parity-campaign-review; source=HEAD"
+    },
+    {
+      "path": "packages/blackboard-learn-api/src/operations/durable-state.ts",
+      "sha256": "2f3b383227aeea9e99e08aac79d32ceb9cce3274a66a4b766a605c62b14da0e3",
+      "disposition": "direct_owned",
+      "review": "Braden approved Morrow parity repairs on 2026-12-06; reviewer=deputy-parity-campaign-review; source=HEAD"
+    },
+    {
+      "path": "packages/blackboard-learn-api/src/operations/effect-receipts.ts",
+      "sha256": "08b38a7888f7ce9d66f0dd4e1f3a207e57f2250cd2eb183ae3ddedbcdafb5020",
+      "disposition": "direct_owned",
+      "review": "Braden approved Morrow parity repairs on 2026-12-06; reviewer=deputy-parity-campaign-review; source=HEAD"
+    },
+    {
+      "path": "packages/blackboard-learn-api/src/operations/effect-scope.ts",
+      "sha256": "7f902279481fa72cdf777c1d990d3397df594b15128a195031434960c5081bc2",
+      "disposition": "direct_owned",
+      "review": "Braden approved Morrow parity repairs on 2026-12-06; reviewer=deputy-parity-campaign-review; source=HEAD"
+    },
+    {
+      "path": "packages/blackboard-learn-api/src/operations/files.ts",
+      "sha256": "5787da30c98c243faf41a6f486dda30abda2419b1511c4c851e2734f381cb723",
+      "disposition": "direct_owned",
+      "review": "Braden approved Morrow parity repairs on 2026-12-06; reviewer=deputy-parity-campaign-review; source=HEAD"
+    },
+    {
+      "path": "packages/blackboard-learn-api/src/operations/gradebook.ts",
+      "sha256": "dc7738c5599d99e24dae22b151f7a39b88de225c6469369e4fe94841e37a4e55",
+      "disposition": "direct_owned",
+      "review": "Braden approved Morrow parity repairs on 2026-12-06; reviewer=deputy-parity-campaign-review; source=HEAD"
+    },
+    {
+      "path": "packages/blackboard-learn-api/src/operations/groups.ts",
+      "sha256": "1ceb2a6e7581ab654431089169e6774c4b014afcf555f4d80f044a64460c47dd",
+      "disposition": "direct_owned",
+      "review": "Braden approved Morrow parity repairs on 2026-12-06; reviewer=deputy-parity-campaign-review; source=HEAD"
+    },
+    {
+      "path": "packages/blackboard-learn-api/src/operations/health.ts",
+      "sha256": "bf1ecc5bc837d9d00c52ae130e31c678a574e371de81d5f51352b7a8162529a8",
+      "disposition": "direct_owned",
+      "review": "Braden approved Morrow parity repairs on 2026-12-06; reviewer=deputy-parity-campaign-review; source=HEAD"
+    },
+    {
+      "path": "packages/blackboard-learn-api/src/operations/index.ts",
+      "sha256": "99adaaebda929b80c4a761e59ab452e88e2921dfb998826e41016ed08ff844f6",
+      "disposition": "direct_owned",
+      "review": "Braden approved Morrow parity repairs on 2026-12-06; reviewer=deputy-parity-campaign-review; source=HEAD"
+    },
+    {
+      "path": "packages/blackboard-learn-api/src/operations/memberships.ts",
+      "sha256": "26b521f43629e5bcd8b9430e643e2cd425c394f169c66405ab59ef4ba04720dd",
+      "disposition": "direct_owned",
+      "review": "Braden approved Morrow parity repairs on 2026-12-06; reviewer=deputy-parity-campaign-review; source=HEAD"
+    },
+    {
+      "path": "packages/blackboard-learn-api/src/provider-contract.ts",
+      "sha256": "f526405d4b7f394e55d5f3653fde473e05274bb321badfc22f079de411333701",
+      "disposition": "direct_owned",
+      "review": "Braden approved Morrow parity repairs on 2026-12-06; reviewer=deputy-parity-campaign-review; source=HEAD"
+    },
+    {
+      "path": "packages/blackboard-learn-api/src/runtime.ts",
+      "sha256": "dd6a6e932c53a40d8b422dcf6efcc00dd0bfec2de81bbac0452afac9152a74f0",
+      "disposition": "direct_owned",
+      "review": "Braden approved Morrow parity repairs on 2026-12-06; reviewer=deputy-parity-campaign-review; source=HEAD"
+    },
+    {
+      "path": "packages/blackboard-learn-api/src/server.ts",
+      "sha256": "ac19851970230715f858587d7b1d731492eff0b5e4d313e8bd8f68d98c5fe540",
+      "disposition": "direct_owned",
+      "review": "Braden approved Morrow parity repairs on 2026-12-06; reviewer=deputy-parity-campaign-review; source=HEAD"
+    },
+    {
+      "path": "packages/blackboard-learn-api/src/types.ts",
+      "sha256": "e551299895bf3614ae853665672dbe2c936d1a61e5963ecbfd805c651e21056c",
+      "disposition": "direct_owned",
+      "review": "Braden approved Morrow parity repairs on 2026-12-06; reviewer=deputy-parity-campaign-review; source=HEAD"
+    },
+    {
+      "path": "packages/blackboard-learn-api/tsconfig.json",
+      "sha256": "c0416651fb924b94421509ec89bf153b3bda9fe7d93d34557ee312b8ec4c2e95",
+      "disposition": "direct_owned",
+      "review": "Braden approved Morrow parity repairs on 2026-12-06; reviewer=deputy-parity-campaign-review; source=HEAD"
+    },
+    {
+      "path": "packages/bridge-loopback/package.json",
+      "sha256": "c223dd36c23518d807185f00563971499a183d49166446ff86a1a367b3ba8d71",
+      "disposition": "adapted_owned",
+      "review": "Braden approved Morrow parity repairs on 2026-12-06; reviewer=deputy-parity-campaign-review; source=HEAD"
+    },
+    {
+      "path": "packages/bridge-loopback/src/brand.ts",
+      "sha256": "637481b0491f6178688ed2e64cd32318c55df77332e046dc079f47068d9cd494",
+      "disposition": "adapted_owned",
+      "review": "Braden approved Morrow parity repairs on 2026-12-06; reviewer=deputy-parity-campaign-review; source=HEAD"
+    },
+    {
+      "path": "packages/bridge-loopback/src/index.ts",
+      "sha256": "c679e10f436e1b3600ea182181736a5c28f357719432ff9f7cdc81bde7e66a47",
+      "disposition": "adapted_owned",
+      "review": "Braden approved Morrow parity repairs on 2026-12-06; reviewer=deputy-parity-campaign-review; source=HEAD"
+    },
+    {
+      "path": "packages/bridge-loopback/tsconfig.json",
+      "sha256": "a2c353baddf47787e313489a705377d479738f219808eebce41b8bda23aff1b4",
+      "disposition": "adapted_owned",
+      "review": "Braden approved Morrow parity repairs on 2026-12-06; reviewer=deputy-parity-campaign-review; source=HEAD"
+    },
+    {
+      "path": "packages/bridge-protocol/package.json",
+      "sha256": "7df5a7809648e4cfd26de070b6543eb986275d6778016a2b590d3073491f72da",
+      "disposition": "adapted_owned",
+      "review": "Braden approved Morrow parity repairs on 2026-12-06; reviewer=deputy-parity-campaign-review; source=HEAD"
+    },
+    {
+      "path": "packages/bridge-protocol/src/index.ts",
+      "sha256": "58ab3ada26fd24f233d1eb778fd897e36f3a8edab118cc2710416eb88d11b4ff",
+      "disposition": "adapted_owned",
+      "review": "Braden approved Morrow parity repairs on 2026-12-06; reviewer=deputy-parity-campaign-review; source=HEAD"
+    },
+    {
+      "path": "packages/bridge-protocol/tsconfig.json",
+      "sha256": "a2c353baddf47787e313489a705377d479738f219808eebce41b8bda23aff1b4",
+      "disposition": "adapted_owned",
+      "review": "Braden approved Morrow parity repairs on 2026-12-06; reviewer=deputy-parity-campaign-review; source=HEAD"
+    },
+    {
+      "path": "packages/canvas-api-catalog/package.json",
+      "sha256": "df017dc24d6561421738031ad7ce4f1b16218a74a6e94162b4ac2528b306a8e4",
+      "disposition": "direct_owned",
+      "review": "Braden approved Morrow parity repairs on 2026-12-06; reviewer=deputy-parity-campaign-review; source=HEAD"
+    },
+    {
+      "path": "packages/canvas-api-catalog/plain-labels.json",
+      "sha256": "a205ebd91b3f55ec42cbea2a18dbecd3f775e9fbae0bdc0798b79e9edc754f57",
+      "disposition": "direct_owned",
+      "review": "Braden approved Morrow parity repairs on 2026-12-06; reviewer=deputy-parity-campaign-review; source=HEAD"
+    },
+    {
+      "path": "packages/canvas-api-catalog/src/classic-quiz-question-contract.ts",
+      "sha256": "b129e580d232fdc1402b2c9b34ed1719e69c1afa1ac06069efda593881c6e192",
+      "disposition": "direct_owned",
+      "review": "Braden approved Morrow parity repairs on 2026-12-06; reviewer=deputy-parity-campaign-review; source=HEAD"
+    },
+    {
+      "path": "packages/canvas-api-catalog/src/entity-read-routes.ts",
+      "sha256": "e2134db474e403c0f3e4a116713c73052fe5e5978c0736be62a5abeccd9f399a",
+      "disposition": "direct_owned",
+      "review": "Braden approved Morrow parity repairs on 2026-12-06; reviewer=deputy-parity-campaign-review; source=HEAD"
+    },
+    {
+      "path": "packages/canvas-api-catalog/src/index.ts",
+      "sha256": "89f79b3ca61b797e9f0ab1a437fb9c73987c3c2a44dfc6f05948c0e6c450e99d",
+      "disposition": "direct_owned",
+      "review": "Braden approved Morrow parity repairs on 2026-12-06; reviewer=deputy-parity-campaign-review; source=HEAD"
+    },
+    {
+      "path": "packages/canvas-api-catalog/src/module-order.ts",
+      "sha256": "7c5d221bea3631da2fd7f1dcfee1531d807b8fb48d27391fb7c1c2f7ac9b0aa8",
+      "disposition": "direct_owned",
+      "review": "Braden approved Morrow parity repairs on 2026-12-06; reviewer=deputy-parity-campaign-review; source=HEAD"
+    },
+    {
+      "path": "packages/canvas-api-catalog/src/operation-admission.ts",
+      "sha256": "30b7d2abef7e02cc596f6f332dab75aa165819a5bf85e2107476cb22898e2e5d",
+      "disposition": "direct_owned",
+      "review": "Braden approved Morrow parity repairs on 2026-12-06; reviewer=deputy-parity-campaign-review; source=HEAD"
+    },
+    {
+      "path": "packages/canvas-api-catalog/src/readback-plan.ts",
+      "sha256": "e208fbff50b234a7c6e88f8570cdc801d8864d6b5242c6cc808f1661c364ab3d",
+      "disposition": "direct_owned",
+      "review": "Braden approved Morrow parity repairs on 2026-12-06; reviewer=deputy-parity-campaign-review; source=HEAD"
+    },
+    {
+      "path": "packages/canvas-api-catalog/src/readback-stable.ts",
+      "sha256": "e38a7f4bdff96cf2d7542b063f2638134e767ce54a26d409029128a3a3344ab8",
+      "disposition": "direct_owned",
+      "review": "Braden approved Morrow parity repairs on 2026-12-06; reviewer=deputy-parity-campaign-review; source=HEAD"
+    },
+    {
+      "path": "packages/canvas-api-catalog/src/semantic-target.ts",
+      "sha256": "060ddc562f078498d5fcc00d4fb19e7986fe9bc3b15129c75e0276f0f1789e3f",
+      "disposition": "direct_owned",
+      "review": "Braden approved Morrow parity repairs on 2026-12-06; reviewer=deputy-parity-campaign-review; source=HEAD"
+    },
+    {
+      "path": "packages/canvas-api-catalog/tsconfig.json",
+      "sha256": "2d7b3bb8c244034a0c123fad7913ee4d68501f6b4019400e51e1e047265f8ba3",
+      "disposition": "direct_owned",
+      "review": "Braden approved Morrow parity repairs on 2026-12-06; reviewer=deputy-parity-campaign-review; source=HEAD"
+    },
+    {
+      "path": "packages/canvas-connector-mcp/package.json",
+      "sha256": "cf23dfd217dbee2fc08008490a9d5859a50037b55553daec8cde6854de031b1c",
+      "disposition": "direct_owned",
+      "review": "Braden approved Morrow parity repairs on 2026-12-06; reviewer=deputy-parity-campaign-review; source=HEAD"
+    },
+    {
+      "path": "packages/canvas-connector-mcp/src/browser-catalog.ts",
+      "sha256": "1daaa54c0a03002cc29fb3fcf636cc2eeb4fa8a30a85fc731d3884eadae9982f",
+      "disposition": "direct_owned",
+      "review": "Braden approved Morrow parity repairs on 2026-12-06; reviewer=deputy-parity-campaign-review; source=HEAD"
+    },
+    {
+      "path": "packages/canvas-connector-mcp/src/config.ts",
+      "sha256": "48a3ec61d8cb24af98f29e8a52bb59a43b60af34542fdc12bd466bc4f856ad5f",
+      "disposition": "direct_owned",
+      "review": "Braden approved Morrow parity repairs on 2026-12-06; reviewer=deputy-parity-campaign-review; source=HEAD"
+    },
+    {
+      "path": "packages/canvas-connector-mcp/src/index.ts",
+      "sha256": "47f25ade5f51cf5c05c571058be6399a63f88cd9627cd1fea3f94cba10debef7",
+      "disposition": "direct_owned",
+      "review": "Braden approved Morrow parity repairs on 2026-12-06; reviewer=deputy-parity-campaign-review; source=HEAD"
+    },
+    {
+      "path": "packages/canvas-connector-mcp/src/runtime.ts",
+      "sha256": "c6358466802df1186fbf0007ec4b295e4cd83f92beb82b782110f712a3cbf637",
+      "disposition": "direct_owned",
+      "review": "Braden approved Morrow parity repairs on 2026-12-06; reviewer=deputy-parity-campaign-review; source=HEAD"
+    },
+    {
+      "path": "packages/canvas-connector-mcp/src/server.ts",
+      "sha256": "4d7e784dcd63b34a51bdabe57d351e41041b7080636696fea20b2634f87ef8d0",
+      "disposition": "direct_owned",
+      "review": "Braden approved Morrow parity repairs on 2026-12-06; reviewer=deputy-parity-campaign-review; source=HEAD"
+    },
+    {
+      "path": "packages/canvas-connector-mcp/tsconfig.json",
+      "sha256": "48b018b4b3461e9a4a240ff42d10f09ccba6a4ebb0de283c833ace5b45a69c86",
+      "disposition": "direct_owned",
+      "review": "Braden approved Morrow parity repairs on 2026-12-06; reviewer=deputy-parity-campaign-review; source=HEAD"
+    },
+    {
+      "path": "packages/client-config/package.json",
+      "sha256": "31c7801a94b403aff1240a43a4385f20978f1a3b906b6bbafccadb28fb7dbb72",
+      "disposition": "direct_owned",
+      "review": "Braden approved Morrow parity repairs on 2026-12-06; reviewer=deputy-parity-campaign-review; source=HEAD"
+    },
+    {
+      "path": "packages/client-config/src/cli.ts",
+      "sha256": "b8ea79195bebf8e4c2a15e4c7c29072128c7a73bbc9df45dac0bd15121149f78",
+      "disposition": "direct_owned",
+      "review": "Braden approved Morrow parity repairs on 2026-12-06; reviewer=deputy-parity-campaign-review; source=HEAD"
+    },
+    {
+      "path": "packages/client-config/src/index.ts",
+      "sha256": "b4a5ed399ac78e013cad8d4400fb26291da2b9e3d88c1f3bf79510411fdbb581",
+      "disposition": "direct_owned",
+      "review": "Braden approved Morrow parity repairs on 2026-12-06; reviewer=deputy-parity-campaign-review; source=HEAD"
+    },
+    {
+      "path": "packages/client-config/tsconfig.json",
+      "sha256": "a2c353baddf47787e313489a705377d479738f219808eebce41b8bda23aff1b4",
+      "disposition": "direct_owned",
+      "review": "Braden approved Morrow parity repairs on 2026-12-06; reviewer=deputy-parity-campaign-review; source=HEAD"
+    },
+    {
+      "path": "packages/contracts/package.json",
+      "sha256": "480683f74149b039458dc0946ba062f2380b21d3109f839de55077a2341f10da",
+      "disposition": "adapted_owned",
+      "review": "Braden approved Morrow parity repairs on 2026-12-06; reviewer=deputy-parity-campaign-review; source=HEAD"
+    },
+    {
+      "path": "packages/contracts/src/index.ts",
+      "sha256": "2cbb1e88ebcd82c8a838457f925f4af39e416f301dec7dda0597755b242fa308",
+      "disposition": "adapted_owned",
+      "review": "Braden approved Morrow parity repairs on 2026-12-06; reviewer=deputy-parity-campaign-review; source=HEAD"
+    },
+    {
+      "path": "packages/contracts/tsconfig.json",
+      "sha256": "a2c353baddf47787e313489a705377d479738f219808eebce41b8bda23aff1b4",
+      "disposition": "adapted_owned",
+      "review": "Braden approved Morrow parity repairs on 2026-12-06; reviewer=deputy-parity-campaign-review; source=HEAD"
+    },
+    {
+      "path": "packages/gateway-core/package.json",
+      "sha256": "cddfae1321cbb6f88e14a5149377b744924be83d83f579fd01c4ce996252717a",
+      "disposition": "adapted_owned",
+      "review": "Braden approved Morrow parity repairs on 2026-12-06; reviewer=deputy-parity-campaign-review; source=HEAD"
+    },
+    {
+      "path": "packages/gateway-core/src/canvas-privacy-pagination.ts",
+      "sha256": "56f1969f9b2796a15f9ddb6b924bc29b1464f648a5ad24ea5f3542d330d96291",
+      "disposition": "adapted_owned",
+      "review": "Braden approved Morrow parity repairs on 2026-12-06; reviewer=deputy-parity-campaign-review; source=HEAD"
+    },
+    {
+      "path": "packages/gateway-core/src/catalog.ts",
+      "sha256": "4a7965c01dc24169acf9b391c06fddd9275bcb7096903b3f62f472b8c68e85a6",
+      "disposition": "adapted_owned",
+      "review": "Braden approved Morrow parity repairs on 2026-12-06; reviewer=deputy-parity-campaign-review; source=HEAD"
+    },
+    {
+      "path": "packages/gateway-core/src/index.ts",
+      "sha256": "1f80ad8d17f45ae3965ce65a9b8dd21171382b70bdfe4867b324f780a21f6514",
+      "disposition": "adapted_owned",
+      "review": "Braden approved Morrow parity repairs on 2026-12-06; reviewer=deputy-parity-campaign-review; source=HEAD"
+    },
+    {
+      "path": "packages/gateway-core/src/privacy-patterns.generated.ts",
+      "sha256": "c37df32951942818c8f3fead463beda32f14fb92b15c337ee44d29e48b474930",
+      "disposition": "adapted_owned",
+      "review": "Braden approved Morrow parity repairs on 2026-12-06; reviewer=deputy-parity-campaign-review; source=HEAD"
+    },
+    {
+      "path": "packages/gateway-core/src/privacy-patterns.ts",
+      "sha256": "497072d439bccacc8ee7522e4c653cb425c3e7362e3b834fe089f883e476b6b9",
+      "disposition": "adapted_owned",
+      "review": "Braden approved Morrow parity repairs on 2026-12-06; reviewer=deputy-parity-campaign-review; source=HEAD"
+    },
+    {
+      "path": "packages/gateway-core/src/privacy.ts",
+      "sha256": "b55161ae5d9c2747d1efbb501a884dd6dd28a4ef0f68d8d3ca083ad2fd20f30a",
+      "disposition": "adapted_owned",
+      "review": "Braden approved Morrow parity repairs on 2026-12-06; reviewer=deputy-parity-campaign-review; source=HEAD"
+    },
+    {
+      "path": "packages/gateway-core/src/private-file-access.ts",
+      "sha256": "d2fa3b69e16f28c42e6bdad0e1888ddcb098190eea4f8b8a6b97d2051b8e23d9",
+      "disposition": "adapted_owned",
+      "review": "Braden approved Morrow parity repairs on 2026-12-06; reviewer=deputy-parity-campaign-review; source=HEAD"
+    },
+    {
+      "path": "packages/gateway-core/src/private-sqlite-state.ts",
+      "sha256": "04c7aae32735f5176f31910ea4d5bc61aba6099cd495e20aa514f554794569b7",
+      "disposition": "adapted_owned",
+      "review": "Braden approved Morrow parity repairs on 2026-12-06; reviewer=deputy-parity-campaign-review; source=HEAD"
+    },
+    {
+      "path": "packages/gateway-core/src/private-state-file.ts",
+      "sha256": "b1f18201ef534190de01e927932452e1710c23b58e89295f14a1696c78c52354",
+      "disposition": "adapted_owned",
+      "review": "Braden approved Morrow parity repairs on 2026-12-06; reviewer=deputy-parity-campaign-review; source=HEAD"
+    },
+    {
+      "path": "packages/gateway-core/src/process-lifetime.ts",
+      "sha256": "e86084d8f24ba73118314b18e8777426ffab34b8aa9500768e71071b3fa1858d",
+      "disposition": "adapted_owned",
+      "review": "Braden approved Morrow parity repairs on 2026-12-06; reviewer=deputy-parity-campaign-review; source=HEAD"
+    },
+    {
+      "path": "packages/gateway-core/src/publication-candidate.ts",
+      "sha256": "47b1e77b8c4d6536194f35f43dfb942d9ebb1e97ab28aa796b39eebe2937379b",
+      "disposition": "adapted_owned",
+      "review": "Braden approved Morrow parity repairs on 2026-12-06; reviewer=deputy-parity-campaign-review; source=HEAD"
+    },
+    {
+      "path": "packages/gateway-core/src/publication.ts",
+      "sha256": "3be7fd0929f402a814f0905325f344654c681690fd209ca21307d3222bd20dc4",
+      "disposition": "adapted_owned",
+      "review": "Braden approved Morrow parity repairs on 2026-12-06; reviewer=deputy-parity-campaign-review; source=HEAD"
+    },
+    {
+      "path": "packages/gateway-core/src/reconcile.ts",
+      "sha256": "70ad0f4b6fcbccfaf22204aac4988feebebb02df122c9b31156978c65a4b8564",
+      "disposition": "adapted_owned",
+      "review": "Braden approved Morrow parity repairs on 2026-12-06; reviewer=deputy-parity-campaign-review; source=HEAD"
+    },
+    {
+      "path": "packages/gateway-core/src/result.ts",
+      "sha256": "6cff3c69a28bbb29a6078d36a42b8c31a49c6a379aded803f5b0d4ed6a88bb90",
+      "disposition": "adapted_owned",
+      "review": "Braden approved Morrow parity repairs on 2026-12-06; reviewer=deputy-parity-campaign-review; source=HEAD"
+    },
+    {
+      "path": "packages/gateway-core/src/source-mcp-privacy.ts",
+      "sha256": "247b26502e54f883b36cc332572993e0a0776031adf45301d6464f060af269ca",
+      "disposition": "adapted_owned",
+      "review": "Braden approved Morrow parity repairs on 2026-12-06; reviewer=deputy-parity-campaign-review; source=HEAD"
+    },
+    {
+      "path": "packages/gateway-core/src/source-rights.ts",
+      "sha256": "becfb7e1adb73b80be239e972ed619092aa529c88fdbcc24c8ccbd047f5503ab",
+      "disposition": "adapted_owned",
+      "review": "Braden approved Morrow parity repairs on 2026-12-06; reviewer=deputy-parity-campaign-review; source=HEAD"
+    },
+    {
+      "path": "packages/gateway-core/tsconfig.json",
+      "sha256": "a2c353baddf47787e313489a705377d479738f219808eebce41b8bda23aff1b4",
+      "disposition": "adapted_owned",
+      "review": "Braden approved Morrow parity repairs on 2026-12-06; reviewer=deputy-parity-campaign-review; source=HEAD"
+    },
+    {
+      "path": "packages/mcp-server/package.json",
+      "sha256": "98824e68feedc87e7223d0377f4997d9ead4c7c999a8590f3af00c874b88f87c",
+      "disposition": "adapted_owned",
+      "review": "Braden approved Morrow parity repairs on 2026-12-06; reviewer=deputy-parity-campaign-review; source=HEAD"
+    },
+    {
+      "path": "packages/mcp-server/src/activity-tools.ts",
+      "sha256": "dc4dda3d5e0d7ea7ccbfdba4ce47eb5dad7f7e5c32434b792d2633ab113aa999",
+      "disposition": "adapted_owned",
+      "review": "Braden approved Morrow parity repairs on 2026-12-06; reviewer=deputy-parity-campaign-review; source=HEAD"
+    },
+    {
+      "path": "packages/mcp-server/src/approval-context.ts",
+      "sha256": "f33dcfb5aea9a4c34441b7f96985500a54dd477a295d52f0d94304a03bbf1a8c",
+      "disposition": "adapted_owned",
+      "review": "Braden approved Morrow parity repairs on 2026-12-06; reviewer=deputy-parity-campaign-review; source=HEAD"
+    },
+    {
+      "path": "packages/mcp-server/src/approval-entry.ts",
+      "sha256": "f6bb73de5580982c7f6876533d4161ed5ccddfd5ce0f6b7dba5f35c9ebe9cced",
+      "disposition": "adapted_owned",
+      "review": "Braden approved Morrow parity repairs on 2026-12-06; reviewer=deputy-parity-campaign-review; source=HEAD"
+    },
+    {
+      "path": "packages/mcp-server/src/approval-preview.ts",
+      "sha256": "f22915d30c83819516c71b9245413e34af24067873cb2763eb31c1a63f7b5def",
+      "disposition": "adapted_owned",
+      "review": "Braden approved Morrow parity repairs on 2026-12-06; reviewer=deputy-parity-campaign-review; source=HEAD"
+    },
+    {
+      "path": "packages/mcp-server/src/approval-server.ts",
+      "sha256": "07eb4579d364b71c84465911d53082e17ea82a6295c277e8919cbd99e2ba9fae",
+      "disposition": "adapted_owned",
+      "review": "Braden approved Morrow parity repairs on 2026-12-06; reviewer=deputy-parity-campaign-review; source=HEAD"
+    },
+    {
+      "path": "packages/mcp-server/src/batch-recovery.ts",
+      "sha256": "8d1896aca4a151017329e15a71a79e5d5f1ee25ef62ec418d168126d4bd996a3",
+      "disposition": "adapted_owned",
+      "review": "Braden approved Morrow parity repairs on 2026-12-06; reviewer=deputy-parity-campaign-review; source=HEAD"
+    },
+    {
+      "path": "packages/mcp-server/src/batch-tools.ts",
+      "sha256": "44fdc0813ac99a118f6e0252bf4957fb0eba049fc21fd67d61a89fc478351612",
+      "disposition": "adapted_owned",
+      "review": "Braden approved Morrow parity repairs on 2026-12-06; reviewer=deputy-parity-campaign-review; source=HEAD"
+    },
+    {
+      "path": "packages/mcp-server/src/batch-window-scheduler.ts",
+      "sha256": "7f73ea00299e97a22af8372c031c77933a01ac3f6561b68d2bca6db1cbc9e217",
+      "disposition": "adapted_owned",
+      "review": "Braden approved Morrow parity repairs on 2026-12-06; reviewer=deputy-parity-campaign-review; source=HEAD"
+    },
+    {
+      "path": "packages/mcp-server/src/blackboard-actions.ts",
+      "sha256": "79f2c4596ef982dcad6656f8addf9c17824e6cd72aed69630a05cb6ba25f589e",
+      "disposition": "adapted_owned",
+      "review": "Braden approved Morrow parity repairs on 2026-12-06; reviewer=deputy-parity-campaign-review; source=HEAD"
+    },
+    {
+      "path": "packages/mcp-server/src/blackboard-content-patch.ts",
+      "sha256": "8bd05666905ecf4868dd3fd9e6f54bd4100dbc00d8d8d5e13f6ef38faf3b5c36",
+      "disposition": "adapted_owned",
+      "review": "Braden approved Morrow parity repairs on 2026-12-06; reviewer=deputy-parity-campaign-review; source=HEAD"
+    },
+    {
+      "path": "packages/mcp-server/src/canvas-classic-quiz-submissions.ts",
+      "sha256": "b73267c4b0c72306d76fc40273e6ebb6a459efb06366876c35c32216e0249014",
+      "disposition": "adapted_owned",
+      "review": "Braden approved Morrow parity repairs on 2026-12-06; reviewer=deputy-parity-campaign-review; source=HEAD"
+    },
+    {
+      "path": "packages/mcp-server/src/canvas-conversations.ts",
+      "sha256": "8d8c628604d59f2f9c05b7c1ab2b9e2439467e11c9897ce76dc2e79cb7bad7a5",
+      "disposition": "adapted_owned",
+      "review": "Braden approved Morrow parity repairs on 2026-12-06; reviewer=deputy-parity-campaign-review; source=HEAD"
+    },
+    {
+      "path": "packages/mcp-server/src/canvas-course-compose.ts",
+      "sha256": "bd69bf278d7b411c1888429484fe72a4079eaa30c8d9b3caf3738ed5b54eb78a",
+      "disposition": "adapted_owned",
+      "review": "Braden approved Morrow parity repairs on 2026-12-06; reviewer=deputy-parity-campaign-review; source=HEAD"
+    },
+    {
+      "path": "packages/mcp-server/src/canvas-course-summaries.ts",
+      "sha256": "b8abd54be6a945fbf60561d9dd849304a7f08f29226a4d06198fed9a556afad1",
+      "disposition": "adapted_owned",
+      "review": "Braden approved Morrow parity repairs on 2026-12-06; reviewer=deputy-parity-campaign-review; source=HEAD"
+    },
+    {
+      "path": "packages/mcp-server/src/canvas-file-transfer.ts",
+      "sha256": "2a2b13f44e46269990fd73b5d23b78c6037a361396e699c70c791294f8a6f2d4",
+      "disposition": "adapted_owned",
+      "review": "Braden approved Morrow parity repairs on 2026-12-06; reviewer=deputy-parity-campaign-review; source=HEAD"
+    },
+    {
+      "path": "packages/mcp-server/src/canvas-new-quiz-hot-spot.ts",
+      "sha256": "f7d6dcf659ab62961bd000d407236c910f962135e22dde596b1e5cca1ada0fc5",
+      "disposition": "adapted_owned",
+      "review": "Braden approved Morrow parity repairs on 2026-12-06; reviewer=deputy-parity-campaign-review; source=HEAD"
+    },
+    {
+      "path": "packages/mcp-server/src/canvas-read.ts",
+      "sha256": "7482474923f59c28232fc6e9afa65f0d0b319b72e3eb88254e1dd8b887279c54",
+      "disposition": "adapted_owned",
+      "review": "Braden approved Morrow parity repairs on 2026-12-06; reviewer=deputy-parity-campaign-review; source=HEAD"
+    },
+    {
+      "path": "packages/mcp-server/src/canvas-write-integrity.ts",
+      "sha256": "693d09c5ad407882c07814f2d66410a3ee70d830765fb2c387d072c53aae49e6",
+      "disposition": "adapted_owned",
+      "review": "Braden approved Morrow parity repairs on 2026-12-06; reviewer=deputy-parity-campaign-review; source=HEAD"
+    },
+    {
+      "path": "packages/mcp-server/src/client-route.ts",
+      "sha256": "18a8a8729164fe15e8816df784c5045c3ac30d5fc00707d4c7c0003b9f9818f9",
+      "disposition": "adapted_owned",
+      "review": "Braden approved Morrow parity repairs on 2026-12-06; reviewer=deputy-parity-campaign-review; source=HEAD"
+    },
+    {
+      "path": "packages/mcp-server/src/config.ts",
+      "sha256": "c686e159d9d36b60aa10d3f34ddd2947a0147ac0634dbed398c634993359e566",
+      "disposition": "adapted_owned",
+      "review": "Braden approved Morrow parity repairs on 2026-12-06; reviewer=deputy-parity-campaign-review; source=HEAD"
+    },
+    {
+      "path": "packages/mcp-server/src/course-audit.ts",
+      "sha256": "220613d0f09956af9d5cf4a94ef59b5e0ece97a8b623e94324f14881b8db8e12",
+      "disposition": "adapted_owned",
+      "review": "Braden approved Morrow parity repairs on 2026-12-06; reviewer=deputy-parity-campaign-review; source=HEAD"
+    },
+    {
+      "path": "packages/mcp-server/src/course-copy-fix.ts",
+      "sha256": "3a72063a10f256aa166a85cb7d06134236a0c2ef37e8c522e8d31e1f68204d2a",
+      "disposition": "adapted_owned",
+      "review": "Braden approved Morrow parity repairs on 2026-12-06; reviewer=deputy-parity-campaign-review; source=HEAD"
+    },
+    {
+      "path": "packages/mcp-server/src/course-find-copies.ts",
+      "sha256": "5c1c665e39c91d86bac8812b9b4a90a621e5a38b54745c33773baaf63db2a351",
+      "disposition": "adapted_owned",
+      "review": "Braden approved Morrow parity repairs on 2026-12-06; reviewer=deputy-parity-campaign-review; source=HEAD"
+    },
+    {
+      "path": "packages/mcp-server/src/course-image-read.ts",
+      "sha256": "4e878e1f943b2ea212be2cef24ff4c4614c4d236d208739e0c924dc428dd686e",
+      "disposition": "adapted_owned",
+      "review": "Braden approved Morrow parity repairs on 2026-12-06; reviewer=deputy-parity-campaign-review; source=HEAD"
+    },
+    {
+      "path": "packages/mcp-server/src/course-inventory.ts",
+      "sha256": "42f06c3834158a2d1d5ab2d7e4cbe844530e29ae220324ee5a191b93ce223d56",
+      "disposition": "adapted_owned",
+      "review": "Braden approved Morrow parity repairs on 2026-12-06; reviewer=deputy-parity-campaign-review; source=HEAD"
+    },
+    {
+      "path": "packages/mcp-server/src/edit-access-review.ts",
+      "sha256": "4b9099cc61847925492bc9108d859dbcc036a6f2a36372e07af7c21a8dba2dcb",
+      "disposition": "adapted_owned",
+      "review": "Braden approved Morrow parity repairs on 2026-12-06; reviewer=deputy-parity-campaign-review; source=HEAD"
+    },
+    {
+      "path": "packages/mcp-server/src/edit-access.ts",
+      "sha256": "c579733643dbcad7489b086f17b51318334ccdffbeafd80aa511a5d1f83f36d7",
+      "disposition": "adapted_owned",
+      "review": "Braden approved Morrow parity repairs on 2026-12-06; reviewer=deputy-parity-campaign-review; source=HEAD"
+    },
+    {
+      "path": "packages/mcp-server/src/exact-trust-file.ts",
+      "sha256": "50e48ad25225d1aab8685cdae10ea037870afd9ce38b1ecfb9f0dcb03610f3eb",
+      "disposition": "adapted_owned",
+      "review": "Braden approved Morrow parity repairs on 2026-12-06; reviewer=deputy-parity-campaign-review; source=HEAD"
+    },
+    {
+      "path": "packages/mcp-server/src/file-staging.ts",
+      "sha256": "b7dc47c9577222194d618581e760f750e3cb5fd22f35bc43dbfb53920067f4c9",
+      "disposition": "adapted_owned",
+      "review": "Braden approved Morrow parity repairs on 2026-12-06; reviewer=deputy-parity-campaign-review; source=HEAD"
+    },
+    {
+      "path": "packages/mcp-server/src/full-server.ts",
+      "sha256": "61d887290e1645f7972f6e331ca126de746a3606d2c0c1c07222c0184b9f1dd5",
+      "disposition": "adapted_owned",
+      "review": "Braden approved Morrow parity repairs on 2026-12-06; reviewer=deputy-parity-campaign-review; source=HEAD"
+    },
+    {
+      "path": "packages/mcp-server/src/grading-consistency.ts",
+      "sha256": "6ff793e57c72e3810e5e177e587bd57d37068fefd66e5bedda58239bb740ece4",
+      "disposition": "adapted_owned",
+      "review": "Braden approved Morrow parity repairs on 2026-12-06; reviewer=deputy-parity-campaign-review; source=HEAD"
+    },
+    {
+      "path": "packages/mcp-server/src/html5-entities.ts",
+      "sha256": "3272f90b72a0a2a96aaaa9ca124c6e3ba2d24635ce4ac061fee00ea983bc2515",
+      "disposition": "adapted_owned",
+      "review": "Braden approved Morrow parity repairs on 2026-12-06; reviewer=deputy-parity-campaign-review; source=HEAD"
+    },
+    {
+      "path": "packages/mcp-server/src/index.ts",
+      "sha256": "edc28b4cc36488465a48f31322ea48eb5b40c02eedb0c19d0945114a94014e6f",
+      "disposition": "adapted_owned",
+      "review": "Braden approved Morrow parity repairs on 2026-12-06; reviewer=deputy-parity-campaign-review; source=HEAD"
+    },
+    {
+      "path": "packages/mcp-server/src/item-bank-fan-out.ts",
+      "sha256": "bf1e0217b7d9d1632843f7884a973cb603b27a06ef128a224941f66825e41446",
+      "disposition": "adapted_owned",
+      "review": "Braden approved Morrow parity repairs on 2026-12-06; reviewer=deputy-parity-campaign-review; source=HEAD"
+    },
+    {
+      "path": "packages/mcp-server/src/item-bank-repair.ts",
+      "sha256": "616463e89c802a1ac81d8821b64c9b32fc958916fea9e737902b57a4c52c6535",
+      "disposition": "adapted_owned",
+      "review": "Braden approved Morrow parity repairs on 2026-12-06; reviewer=deputy-parity-campaign-review; source=HEAD"
+    },
+    {
+      "path": "packages/mcp-server/src/lesson-review.ts",
+      "sha256": "af9ba66aa7a58db13c684742f04180f1724c963124f1298355fbbba2993810cb",
+      "disposition": "adapted_owned",
+      "review": "Braden approved Morrow parity repairs on 2026-12-06; reviewer=deputy-parity-campaign-review; source=HEAD"
+    },
+    {
+      "path": "packages/mcp-server/src/local-owner-maintenance.ts",
+      "sha256": "a777de002ba30eb8deaa34946c56efd3e0949fecac3c224e8488243a5db3d8a7",
+      "disposition": "adapted_owned",
+      "review": "Braden approved Morrow parity repairs on 2026-12-06; reviewer=deputy-parity-campaign-review; source=HEAD"
+    },
+    {
+      "path": "packages/mcp-server/src/local-owner-sidecar-access.ts",
+      "sha256": "7f9c0c04bd7bb5888168d0bad826ec30668b42a19a84191606183f13d477619a",
+      "disposition": "adapted_owned",
+      "review": "Braden approved Morrow parity repairs on 2026-12-06; reviewer=deputy-parity-campaign-review; source=HEAD"
+    },
+    {
+      "path": "packages/mcp-server/src/local-owner.ts",
+      "sha256": "4444512d76a9ff3e662146fb8a8e3ed48753e4f921ff3405ea0f1c95ab0bbb01",
+      "disposition": "adapted_owned",
+      "review": "Braden approved Morrow parity repairs on 2026-12-06; reviewer=deputy-parity-campaign-review; source=HEAD"
+    },
+    {
+      "path": "packages/mcp-server/src/module-item-move.ts",
+      "sha256": "678f9821522333e375935f395d4fab1c9fbc586501c172b4619d1e545d1f4c2e",
+      "disposition": "adapted_owned",
+      "review": "Braden approved Morrow parity repairs on 2026-12-06; reviewer=deputy-parity-campaign-review; source=HEAD"
+    },
+    {
+      "path": "packages/mcp-server/src/moodle-activity-content.ts",
+      "sha256": "7cde97761ced39bf8221db8f192806e8cbc6f779096ef5c97d2f6b038ae2e7c8",
+      "disposition": "adapted_owned",
+      "review": "Braden approved Morrow parity repairs on 2026-12-06; reviewer=deputy-parity-campaign-review; source=HEAD"
+    },
+    {
+      "path": "packages/mcp-server/src/moodle-assignment-submission-detail.ts",
+      "sha256": "a590067adf7c4080f754b697838c04d853040e9f47ee69ecf64a8bf68e1743c8",
+      "disposition": "adapted_owned",
+      "review": "Braden approved Morrow parity repairs on 2026-12-06; reviewer=deputy-parity-campaign-review; source=HEAD"
+    },
+    {
+      "path": "packages/mcp-server/src/moodle-assignment-submissions.ts",
+      "sha256": "80a7a1be0b73e89105d1824e932ed9747d33ad4da10e3ac934b5f6aad4a3132b",
+      "disposition": "adapted_owned",
+      "review": "Braden approved Morrow parity repairs on 2026-12-06; reviewer=deputy-parity-campaign-review; source=HEAD"
+    },
+    {
+      "path": "packages/mcp-server/src/moodle-course-list.ts",
+      "sha256": "b6536a83aaf11dee86c8e52caac0c23d4e8281290b7642e959399adca03b0c01",
+      "disposition": "adapted_owned",
+      "review": "Braden approved Morrow parity repairs on 2026-12-06; reviewer=deputy-parity-campaign-review; source=HEAD"
+    },
+    {
+      "path": "packages/mcp-server/src/moodle-forum-activity-summaries.ts",
+      "sha256": "c2918f55b1e5039ce843ef2e45651668bcd5847c0e26eff1b485d3e2c713c511",
+      "disposition": "adapted_owned",
+      "review": "Braden approved Morrow parity repairs on 2026-12-06; reviewer=deputy-parity-campaign-review; source=HEAD"
+    },
+    {
+      "path": "packages/mcp-server/src/moodle-grade-reports.ts",
+      "sha256": "1f905f269f62a9a416bc916a6ee520fe09b504f3102be66a2c5b19b1d4cbf2c8",
+      "disposition": "adapted_owned",
+      "review": "Braden approved Morrow parity repairs on 2026-12-06; reviewer=deputy-parity-campaign-review; source=HEAD"
+    },
+    {
+      "path": "packages/mcp-server/src/moodle-learner-input.ts",
+      "sha256": "f0e27fc840e94702d80360363e96ac09e51920a6e8fc2ef1daba29a177c1e93b",
+      "disposition": "adapted_owned",
+      "review": "Braden approved Morrow parity repairs on 2026-12-06; reviewer=deputy-parity-campaign-review; source=HEAD"
+    },
+    {
+      "path": "packages/mcp-server/src/moodle-lesson-pages.ts",
+      "sha256": "502a3c27df10bf1a2b623aa15ebb64e74acabf293bda7bc1845cf36793d09cf3",
+      "disposition": "adapted_owned",
+      "review": "Braden approved Morrow parity repairs on 2026-12-06; reviewer=deputy-parity-campaign-review; source=HEAD"
+    },
+    {
+      "path": "packages/mcp-server/src/moodle-participants.ts",
+      "sha256": "d9c0a354a8f278e600606de365632b929f1f76b7be5450be0fcc528dc22e85b1",
+      "disposition": "adapted_owned",
+      "review": "Braden approved Morrow parity repairs on 2026-12-06; reviewer=deputy-parity-campaign-review; source=HEAD"
+    },
+    {
+      "path": "packages/mcp-server/src/moodle-question-impact.ts",
+      "sha256": "7540ebca3d562badb793884d6456e8f0a52698fe7447be38cb1bdc75d53f5272",
+      "disposition": "adapted_owned",
+      "review": "Braden approved Morrow parity repairs on 2026-12-06; reviewer=deputy-parity-campaign-review; source=HEAD"
+    },
+    {
+      "path": "packages/mcp-server/src/moodle-quiz-attempt-detail.ts",
+      "sha256": "fb8a6997cd9d002f9463895b1454bbe5d6faafba61bbbc2d6f822519c82b66a8",
+      "disposition": "adapted_owned",
+      "review": "Braden approved Morrow parity repairs on 2026-12-06; reviewer=deputy-parity-campaign-review; source=HEAD"
+    },
+    {
+      "path": "packages/mcp-server/src/moodle-quiz-attempt-summaries.ts",
+      "sha256": "e659df82f7c3a2d4fd76d0b522d2c0af06946588329cd2553c3793bfcda5a2c5",
+      "disposition": "adapted_owned",
+      "review": "Braden approved Morrow parity repairs on 2026-12-06; reviewer=deputy-parity-campaign-review; source=HEAD"
+    },
+    {
+      "path": "packages/mcp-server/src/moodle-reports.ts",
+      "sha256": "39dfc2ea0a5646e6151cdc6fe29351c1f45e524eebf29c96d1388010196e2081",
+      "disposition": "adapted_owned",
+      "review": "Braden approved Morrow parity repairs on 2026-12-06; reviewer=deputy-parity-campaign-review; source=HEAD"
+    },
+    {
+      "path": "packages/mcp-server/src/moodle-resource-file.ts",
+      "sha256": "bc01d0aae5921be282377ba7a6d3dcda2e52a429bb191c166f6715b05955b9e8",
+      "disposition": "adapted_owned",
+      "review": "Braden approved Morrow parity repairs on 2026-12-06; reviewer=deputy-parity-campaign-review; source=HEAD"
+    },
+    {
+      "path": "packages/mcp-server/src/moodle-scorm-reports.ts",
+      "sha256": "eb076f4ae67adf06dcdc2ea21cade8d31219dcfeedba43cea250bb512afa2fb5",
+      "disposition": "adapted_owned",
+      "review": "Braden approved Morrow parity repairs on 2026-12-06; reviewer=deputy-parity-campaign-review; source=HEAD"
+    },
+    {
+      "path": "packages/mcp-server/src/moodle-site-inventory.ts",
+      "sha256": "46d7135f9d0d69552a2034a2346347303a449d667ecca987a588c4f2a6b3fdab",
+      "disposition": "adapted_owned",
+      "review": "Braden approved Morrow parity repairs on 2026-12-06; reviewer=deputy-parity-campaign-review; source=HEAD"
+    },
+    {
+      "path": "packages/mcp-server/src/morrow-runtime.ts",
+      "sha256": "6406ea9cc60b266b0fbce5bb3c0b586031388e50924c05b58dfe86bff4889d85",
+      "disposition": "adapted_owned",
+      "review": "Braden approved Morrow parity repairs on 2026-12-06; reviewer=deputy-parity-campaign-review; source=HEAD"
+    },
+    {
+      "path": "packages/mcp-server/src/native-tool-manifest.ts",
+      "sha256": "5e16439a6c561d7bc72b9d5838f49293a47a0b1442411e52505b260ad517d172",
+      "disposition": "adapted_owned",
+      "review": "Braden approved Morrow parity repairs on 2026-12-06; reviewer=deputy-parity-campaign-review; source=HEAD"
+    },
+    {
+      "path": "packages/mcp-server/src/new-quiz-effects.ts",
+      "sha256": "e1ae0e3a9de3cf9601fd4c64549b2930130d57fd4ade45105c2ca5557ec8fed0",
+      "disposition": "adapted_owned",
+      "review": "Braden approved Morrow parity repairs on 2026-12-06; reviewer=deputy-parity-campaign-review; source=HEAD"
+    },
+    {
+      "path": "packages/mcp-server/src/new-quiz-item-lifecycle.ts",
+      "sha256": "5bf5ffb0e9f78da4ecf812a0d62c83e1f918d2ac8c700e8c81b75ce049a79077",
+      "disposition": "adapted_owned",
+      "review": "Braden approved Morrow parity repairs on 2026-12-06; reviewer=deputy-parity-campaign-review; source=HEAD"
+    },
+    {
+      "path": "packages/mcp-server/src/new-quiz-item-order.ts",
+      "sha256": "086a0c3d46f3b36733fc8ecef85de8390a9ab885a9fde2143245dd82d3bb3090",
+      "disposition": "adapted_owned",
+      "review": "Braden approved Morrow parity repairs on 2026-12-06; reviewer=deputy-parity-campaign-review; source=HEAD"
+    },
+    {
+      "path": "packages/mcp-server/src/new-quiz-lifecycle.ts",
+      "sha256": "274fb271a72660c33a4dea1a85b7a1d024c11a95171f5fc9d9cf5f7fd1ea2e36",
+      "disposition": "adapted_owned",
+      "review": "Braden approved Morrow parity repairs on 2026-12-06; reviewer=deputy-parity-campaign-review; source=HEAD"
+    },
+    {
+      "path": "packages/mcp-server/src/new-quiz-settings.ts",
+      "sha256": "a2fa0c127d2ae26a6908d150ffcd51c11f0b71d10c3cfa2cf98e423e94362942",
+      "disposition": "adapted_owned",
+      "review": "Braden approved Morrow parity repairs on 2026-12-06; reviewer=deputy-parity-campaign-review; source=HEAD"
+    },
+    {
+      "path": "packages/mcp-server/src/operation-tools.ts",
+      "sha256": "8b0087adae83c993eeea582b4972c52d1a6e30fe376e5b8e0456c0fde2ee010b",
+      "disposition": "adapted_owned",
+      "review": "Braden approved Morrow parity repairs on 2026-12-06; reviewer=deputy-parity-campaign-review; source=HEAD"
+    },
+    {
+      "path": "packages/mcp-server/src/page-correction.ts",
+      "sha256": "005845a0951281e7d8645c8462ae7f6f857cf98d420ff4e31ef7a2e4c23aa093",
+      "disposition": "adapted_owned",
+      "review": "Braden approved Morrow parity repairs on 2026-12-06; reviewer=deputy-parity-campaign-review; source=HEAD"
+    },
+    {
+      "path": "packages/mcp-server/src/private-chat.ts",
+      "sha256": "449692608fee5e340f964d677b3bfd478b1de9bfa0c934f55581ebf1b764148f",
+      "disposition": "adapted_owned",
+      "review": "Braden approved Morrow parity repairs on 2026-12-06; reviewer=deputy-parity-campaign-review; source=HEAD"
+    },
+    {
+      "path": "packages/mcp-server/src/program-ledger.ts",
+      "sha256": "bed8e5b5cb54f9e58cac470d9ee6e9cbfcabb870a7401bb7df2eb60654c28980",
+      "disposition": "adapted_owned",
+      "review": "Braden approved Morrow parity repairs on 2026-12-06; reviewer=deputy-parity-campaign-review; source=HEAD"
+    },
+    {
+      "path": "packages/mcp-server/src/publish-integrity.ts",
+      "sha256": "581d2752bf67bbebd74996ed2560daf16729bfd68365fdcd2f31d354af61bc14",
+      "disposition": "adapted_owned",
+      "review": "Braden approved Morrow parity repairs on 2026-12-06; reviewer=deputy-parity-campaign-review; source=HEAD"
+    },
+    {
+      "path": "packages/mcp-server/src/publish-markers.generated.ts",
+      "sha256": "8ae6e4f0e974b2b32b3db0e5a8bc5651aced58a59e619b5894b7a0aade7ada23",
+      "disposition": "adapted_owned",
+      "review": "Braden approved Morrow parity repairs on 2026-12-06; reviewer=deputy-parity-campaign-review; source=HEAD"
+    },
+    {
+      "path": "packages/mcp-server/src/quiz-check.ts",
+      "sha256": "cebfd1e9aef3c8e6d60a53ca3211efb687c227bdb9475199682b50db2587801d",
+      "disposition": "adapted_owned",
+      "review": "Braden approved Morrow parity repairs on 2026-12-06; reviewer=deputy-parity-campaign-review; source=HEAD"
+    },
+    {
+      "path": "packages/mcp-server/src/quiz-item-payload.ts",
+      "sha256": "f80b681d1f3adc5c62cdae8d3485d2e574e187752f4d5dd27eb34455abac001d",
+      "disposition": "adapted_owned",
+      "review": "Braden approved Morrow parity repairs on 2026-12-06; reviewer=deputy-parity-campaign-review; source=HEAD"
+    },
+    {
+      "path": "packages/mcp-server/src/result-artifacts.ts",
+      "sha256": "ac54d7fb41a97f9669120b2ac1e1dd4f75cc65dc92491e1c45e39a41160c8905",
+      "disposition": "adapted_owned",
+      "review": "Braden approved Morrow parity repairs on 2026-12-06; reviewer=deputy-parity-campaign-review; source=HEAD"
+    },
+    {
+      "path": "packages/mcp-server/src/review-loop-guidance.ts",
+      "sha256": "182d399696ea1bff3d8c3a0af50916d2a9b97b4ddd60b1a31fec1a05b2496bf8",
+      "disposition": "adapted_owned",
+      "review": "Braden approved Morrow parity repairs on 2026-12-06; reviewer=deputy-parity-campaign-review; source=HEAD"
+    },
+    {
+      "path": "packages/mcp-server/src/runtime.ts",
+      "sha256": "148046aa12123caa33d066cff70f93374ba9c6137bb4f4b39f6b612ace477595",
+      "disposition": "adapted_owned",
+      "review": "Braden approved Morrow parity repairs on 2026-12-06; reviewer=deputy-parity-campaign-review; source=HEAD"
+    },
+    {
+      "path": "packages/mcp-server/src/sandbox-upstream.ts",
+      "sha256": "6c865f56b77cf2e765a185349d5c3740774f422674e2896fea7b18654c6196ad",
+      "disposition": "adapted_owned",
+      "review": "Braden approved Morrow parity repairs on 2026-12-06; reviewer=deputy-parity-campaign-review; source=HEAD"
+    },
+    {
+      "path": "packages/mcp-server/src/server-instructions.ts",
+      "sha256": "0fd90114351ea1b340ebd885bea655c7f456d70fa12651ad3a96e9668f0dbfcb",
+      "disposition": "adapted_owned",
+      "review": "Braden approved Morrow parity repairs on 2026-12-06; reviewer=deputy-parity-campaign-review; source=HEAD"
+    },
+    {
+      "path": "packages/mcp-server/src/server.ts",
+      "sha256": "41e7cf55646dc25f042d3ffbdf3e94395e120f5bf3f1dc386aeaf015720c4e00",
+      "disposition": "adapted_owned",
+      "review": "Braden approved Morrow parity repairs on 2026-12-06; reviewer=deputy-parity-campaign-review; source=HEAD"
+    },
+    {
+      "path": "packages/mcp-server/src/source-attestation.ts",
+      "sha256": "bcde37f85451fe9efba546b18752da3862da286b64263c2de2ac0fe4ca8e8673",
+      "disposition": "adapted_owned",
+      "review": "Braden approved Morrow parity repairs on 2026-12-06; reviewer=deputy-parity-campaign-review; source=HEAD"
+    },
+    {
+      "path": "packages/mcp-server/src/state-lease.ts",
+      "sha256": "a4313b24864554078b7ec021288f4e3af7d0914fedcee45b64b526b4a7884eeb",
+      "disposition": "adapted_owned",
+      "review": "Braden approved Morrow parity repairs on 2026-12-06; reviewer=deputy-parity-campaign-review; source=HEAD"
+    },
+    {
+      "path": "packages/mcp-server/src/strict-stdio.ts",
+      "sha256": "9cb01e1a429f9e7b636b1649188c1dbdb4154e4593e4ae0a93429ab3972caf09",
+      "disposition": "adapted_owned",
+      "review": "Braden approved Morrow parity repairs on 2026-12-06; reviewer=deputy-parity-campaign-review; source=HEAD"
+    },
+    {
+      "path": "packages/mcp-server/src/student-view.ts",
+      "sha256": "33e12b18d968fcd62a8e2604eeab34520f042f89e30b6c0a685057eeed6fc642",
+      "disposition": "adapted_owned",
+      "review": "Braden approved Morrow parity repairs on 2026-12-06; reviewer=deputy-parity-campaign-review; source=HEAD"
+    },
+    {
+      "path": "packages/mcp-server/src/table-captions.ts",
+      "sha256": "d2d325c7b1a40c8ad71a393577cc9eec38c1b360e51c5b4d5126b80c9de5b890",
+      "disposition": "adapted_owned",
+      "review": "Braden approved Morrow parity repairs on 2026-12-06; reviewer=deputy-parity-campaign-review; source=HEAD"
+    },
+    {
+      "path": "packages/mcp-server/tsconfig.json",
+      "sha256": "a2c353baddf47787e313489a705377d479738f219808eebce41b8bda23aff1b4",
+      "disposition": "adapted_owned",
+      "review": "Braden approved Morrow parity repairs on 2026-12-06; reviewer=deputy-parity-campaign-review; source=HEAD"
+    },
+    {
+      "path": "packages/operation-journal/package.json",
+      "sha256": "eccd8ff801a3f6e2cfac650d33ab2cf2e7aae78508f384135c4697614c3dc02a",
+      "disposition": "adapted_owned",
+      "review": "Braden approved Morrow parity repairs on 2026-12-06; reviewer=deputy-parity-campaign-review; source=HEAD"
+    },
+    {
+      "path": "packages/operation-journal/src/causal-sequence.ts",
+      "sha256": "56b454e7b5766b78040c042c8cec56c99f9581ed72c368731b6f2c5223f9cf51",
+      "disposition": "adapted_owned",
+      "review": "Braden approved Morrow parity repairs on 2026-12-06; reviewer=deputy-parity-campaign-review; source=HEAD"
+    },
+    {
+      "path": "packages/operation-journal/src/effect-broker.ts",
+      "sha256": "895c243cbfb5c82ccd9a4ba01c794f5c77747afd2db9f984b40adfa58b8ac6c2",
+      "disposition": "adapted_owned",
+      "review": "Braden approved Morrow parity repairs on 2026-12-06; reviewer=deputy-parity-campaign-review; source=HEAD"
+    },
+    {
+      "path": "packages/operation-journal/src/index.ts",
+      "sha256": "216267893df78c0faf293ab3fdae4a69dcbc35b24ae81da6126df335971eb76d",
+      "disposition": "adapted_owned",
+      "review": "Braden approved Morrow parity repairs on 2026-12-06; reviewer=deputy-parity-campaign-review; source=HEAD"
+    },
+    {
+      "path": "packages/operation-journal/tsconfig.json",
+      "sha256": "c0416651fb924b94421509ec89bf153b3bda9fe7d93d34557ee312b8ec4c2e95",
+      "disposition": "adapted_owned",
+      "review": "Braden approved Morrow parity repairs on 2026-12-06; reviewer=deputy-parity-campaign-review; source=HEAD"
+    },
+    {
+      "path": "packages/upstream-mcp/package.json",
+      "sha256": "d1aa08647c1dd599a74abf7b60157b8ca671059f2725141979bcbfa51ff730a4",
+      "disposition": "adapted_owned",
+      "review": "Braden approved Morrow parity repairs on 2026-12-06; reviewer=deputy-parity-campaign-review; source=HEAD"
+    },
+    {
+      "path": "packages/upstream-mcp/src/index.ts",
+      "sha256": "3d7045458a92f837d7f5ad3a5c7d5fe87c38dd7fdf7789dbd2d72abb68d704af",
+      "disposition": "adapted_owned",
+      "review": "Braden approved Morrow parity repairs on 2026-12-06; reviewer=deputy-parity-campaign-review; source=HEAD"
+    },
+    {
+      "path": "packages/upstream-mcp/src/strict-stdio.ts",
+      "sha256": "6532966ecb4007b8e839e76c57011418ffecc8dcab2eb192a1f06c6606e81bc2",
+      "disposition": "adapted_owned",
+      "review": "Braden approved Morrow parity repairs on 2026-12-06; reviewer=deputy-parity-campaign-review; source=HEAD"
+    },
+    {
+      "path": "packages/upstream-mcp/tsconfig.json",
+      "sha256": "a2c353baddf47787e313489a705377d479738f219808eebce41b8bda23aff1b4",
+      "disposition": "adapted_owned",
+      "review": "Braden approved Morrow parity repairs on 2026-12-06; reviewer=deputy-parity-campaign-review; source=HEAD"
+    },
+    {
+      "path": "pnpm-lock.yaml",
+      "sha256": "1b5b7283cbaee9bedb4cc7365633864306dcf05f3d6a0b1db01b3460c8979e12",
+      "disposition": "direct_owned",
+      "review": "Braden approved Morrow parity repairs on 2026-12-06; reviewer=deputy-parity-campaign-review; source=HEAD"
+    },
+    {
+      "path": "pnpm-workspace.yaml",
+      "sha256": "51a89e49fca899934253a55ec89132d5b04f0dc3161ab585ede99fb0646d3ff4",
+      "disposition": "direct_owned",
+      "review": "Braden approved Morrow parity repairs on 2026-12-06; reviewer=deputy-parity-campaign-review; source=HEAD"
+    },
+    {
+      "path": "scripts/generate-canvas-api-catalog.mjs",
+      "sha256": "e2926aa5e830f63ce2c24a4faf0e1cf1ae8b5d220ef9f09b5ba3a5747e254b48",
+      "disposition": "direct_owned",
+      "review": "Braden approved Morrow parity repairs on 2026-12-06; reviewer=deputy-parity-campaign-review; source=HEAD"
+    },
+    {
+      "path": "scripts/lib/deterministic-archive.mjs",
+      "sha256": "c3a7a075a7cfa7f7d57fd350f44496129985d0b15dfeeed1f8ce6f31b49edc7f",
+      "disposition": "direct_owned",
+      "review": "Braden approved Morrow parity repairs on 2026-12-06; reviewer=deputy-parity-campaign-review; source=HEAD"
+    },
+    {
+      "path": "scripts/package-canvas-connector.mjs",
+      "sha256": "dc31cd545cf1816d65e51dcd7d7181d0bd6dd0fd4606e8ed3c163d097607eca8",
+      "disposition": "direct_owned",
+      "review": "Braden approved Morrow parity repairs on 2026-12-06; reviewer=deputy-parity-campaign-review; source=HEAD"
+    },
+    {
+      "path": "scripts/package-mcp-bundle.mjs",
+      "sha256": "9f14ba200fff528f7321e158ad2215575117eb01b1cca647e0df1d8ffd2c1308",
+      "disposition": "direct_owned",
+      "review": "Braden approved Morrow parity repairs on 2026-12-06; reviewer=deputy-parity-campaign-review; source=HEAD"
+    },
+    {
+      "path": "scripts/sync-canvas-readback-plan.mjs",
+      "sha256": "a6388cd3498fd4c2c62b7ac650d1485c5e8bd8b051437ef63d20028c18dbad88",
+      "disposition": "direct_owned",
+      "review": "Braden approved Morrow parity repairs on 2026-12-06; reviewer=deputy-parity-campaign-review; source=HEAD"
+    },
+    {
+      "path": "tsconfig.base.json",
+      "sha256": "87fe4790e8f588c357efa665a1215777a8b284df559dc7c21591674f988a0e68",
+      "disposition": "direct_owned",
+      "review": "Braden approved Morrow parity repairs on 2026-12-06; reviewer=deputy-parity-campaign-review; source=HEAD"
+    }
+  ]
+}

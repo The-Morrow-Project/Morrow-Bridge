@@ -1,0 +1,3 @@
+HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Google\Chrome
+    DeveloperToolsAvailability    REG_DWORD    0x0
+    ExtensionDeveloperModeSettings    REG_DWORD    0x1
