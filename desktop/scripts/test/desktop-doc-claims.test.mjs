@@ -333,7 +333,7 @@ test("the published 1.0.17 release is the Mac and Windows download", () => {
   assert.ok(readme.includes(`This checkout carries Morrow Bridge for Mac and Windows ${version}.`));
   assert.ok(limitations.includes(`Morrow Bridge for Mac and Windows \`${version}\` runs on Mac with Apple silicon and Windows x64`));
   assert.doesNotMatch(limitations, /Until Morrow Bridge for Mac and Windows `1\.0\.17` is published/);
-  assert.ok(changelog.includes(`## ${version} (2026-12-06)`));
+  assert.ok(changelog.includes(`## ${version} (2026-12-07)`));
   assert.match(changelog, /^# Changelog Release notes for Morrow Bridge for Mac and Windows\. Blackboard is not shipped\..*## 1\.0\.14 \(2026-10-07\).*## 1\.0\.13 \(2026-10-03\).*## 1\.0\.11 \(2026-10-02\)/);
   const bridgeVersion = JSON.parse(read("connector/extension/manifest.json")).version;
   assert.ok(readme.includes(`This checkout contains Morrow Bridge for Mac and Windows ${version} with Morrow Bridge Extension ${bridgeVersion}`));
