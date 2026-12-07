@@ -1,7 +1,7 @@
 {
   "schema": "morrow.source-origin-ledger.v1",
   "status": "unreviewed",
-  "candidateCommit": "ef8336295f2f35043c0142ce886a5c3cc450090e",
+  "candidateCommit": "a76009810d1eb43687614b82eef7596fb98249c3",
   "entries": [
     {
       "path": ".better-web-ui.md",
@@ -247,14 +247,14 @@
     },
     {
       "path": "config/source-rights.manifest.json",
-      "sourceCommit": "13744040bd9ecfb2668363216274c72417b01954",
+      "sourceCommit": "3649285ec9dffe1ce09ae7231fd40f9cf9370b32",
       "originalPath": "config/source-rights.manifest.json",
       "ownership": "new",
       "dependencies": [],
       "testMapping": [],
       "reviewer": null,
-      "beforeDigest": "a02c4ac83bef86dc71a007b89eee91f4c978c66f42154a31d73115447b7e28ef",
-      "afterDigest": "9fbb00039c9e1260a53dfdc3731d1f5e4421770b4d634aa9b51479034286e1c8"
+      "beforeDigest": "9fbb00039c9e1260a53dfdc3731d1f5e4421770b4d634aa9b51479034286e1c8",
+      "afterDigest": "e7ef6c09179bdf7127a4dcd6abbcdf684c3535c41cc92ea7bc7a766ee914fd42"
     },
     {
       "path": "connector/extension-test/versioning.test.mjs",
@@ -10783,14 +10783,14 @@
     },
     {
       "path": "scripts/test/desktop-doc-claims.test.mjs",
-      "sourceCommit": "e5f652db2fbe2349a47faa2a549c6fd91153048c",
+      "sourceCommit": "a76009810d1eb43687614b82eef7596fb98249c3",
       "originalPath": "scripts/test/desktop-doc-claims.test.mjs",
       "ownership": "new",
       "dependencies": [],
       "testMapping": [],
       "reviewer": null,
-      "beforeDigest": null,
-      "afterDigest": "c6f5726ccffcd6cad9731c0d275bb0400e864eddbd3b3ca355a75a4ebebb4fb6"
+      "beforeDigest": "c6f5726ccffcd6cad9731c0d275bb0400e864eddbd3b3ca355a75a4ebebb4fb6",
+      "afterDigest": "597d90d1b091a9c9e041d426e0607c2d83fc6e980d1b1a57a29261c0fbe1221c"
     },
     {
       "path": "scripts/test/desktop-entrypoint-uniqueness.test.mjs",
