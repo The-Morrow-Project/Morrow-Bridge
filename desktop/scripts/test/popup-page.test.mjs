@@ -17,6 +17,8 @@ import { DomEvent, clearExtensionGlobals, loadExtensionPage } from "./lib/extens
 import { problemText } from "../../connector/extension/src/bridge-problem-copy.js";
 
 const LAST_SEEN = Date.UTC(2026, 8, 1, 15, 4, 5);
+// The popup shows the viewer's local time, so the expected text uses the same formatter in the runner's zone.
+const CONNECTED_ON = `Connected on ${new Intl.DateTimeFormat(undefined, { dateStyle: "medium", timeStyle: "medium" }).format(new Date(LAST_SEEN))}.`;
 const COURSE_ORIGIN = "https://canvas.example.edu";
 
 const connection = (fields = {}) => ({
@@ -163,7 +165,7 @@ test("once Morrow is connected the popup names the course state and the one step
     ["a signed-in site is connected and no course is chosen", () => connection({ paired: true, connected: true, siteAnchors: [anchor()] }), {
       headline: "Choose a course.", primary: "Choose courses", primaryDisabled: false, primaryBusy: "false",
       openPlatform: null, courseMenu: null,
-      detail: "Choose courses in Courses & access. A course you connect starts in Edit, within your own account's permissions. Choose Ask first there to review every change first. Connected on Sep 1, 2026, 10:04:05 AM.",
+      detail: `Choose courses in Courses & access. A course you connect starts in Edit, within your own account's permissions. Choose Ask first there to review every change first. ${CONNECTED_ON}`,
     }],
     ["a selected course has no open tab", () => connection({ paired: true, connected: true, bindings: [binding({ runtimeVerified: false })], bindingCount: 1, siteAnchors: [anchor()] }), {
       headline: "Open your Canvas tab.", primary: null, primaryDisabled: false, primaryBusy: "false",
@@ -173,7 +175,7 @@ test("once Morrow is connected the popup names the course state and the one step
     ["a selected course is connected", () => connection({ paired: true, connected: true, bindings: [binding()], bindingCount: 1, siteAnchors: [anchor()] }), {
       headline: "Ready · Anatomy", primary: null, primaryDisabled: false, primaryBusy: "false",
       openPlatform: "Open Canvas", courseMenu: "ask",
-      detail: "This selected course is connected. Keep one signed-in Canvas course tab open while you work in your assistant. Connected on Sep 1, 2026, 10:04:05 AM.",
+      detail: `This selected course is connected. Keep one signed-in Canvas course tab open while you work in your assistant. ${CONNECTED_ON}`,
     }],
   ];
   for (const [name, status, expected] of states) {

@@ -11,7 +11,7 @@ import { runOwnedProcess } from "../lib/owned-process.mjs";
 import { bridgeReleaseManifest } from "../package-mcp-bundle.mjs";
 
 export const BRIDGE_VERSION = "1.0.143";
-export const BRIDGE_SEAL = "3713ba1441a05aafb506adf2e3472903b9b5e891a6f6172aa96990bc7e21fc8f";
+export const BRIDGE_SEAL = "377a443f9782b1a475e369140f4418d4ac230fb070c10f8389050ce1f1f47cb4";
 const DESKTOP_ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "../..");
 const EXTENSION_ID = "abeloclekioohahgedmjcdbpllfjfhko";
 const sha256 = (bytes) => createHash("sha256").update(bytes).digest("hex");
