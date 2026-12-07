@@ -27,7 +27,7 @@
 # Full closure, not just the direct pin: with --require-hashes pip
 # refuses to install ANY package that lacks a listed hash, including
 # transitive dependencies. So the closure is pinned too:
-#   - cryptography==50.0.2 (requires cffi on CPython)
+#   - cryptography==51.0.1 (requires cffi on CPython)
 #   - cffi==2.1.1 (requires pycparser on CPython)
 #   - pycparser==3.0 (pure Python, no deps)
 #
@@ -69,7 +69,7 @@ urllib3==2.8.0 \
 certifi==2026.7.22 \
     --hash=sha256:62f22742b58a1a33014a2b6b706588a8d7e2a88ae7bd1a6ebe8c992928483775 \
     --hash=sha256:741e2c3b351ddf169a738da9f2c048608ff7f2c5cc02f1ebc6b118bb090d5d55
-cryptography==50.0.2 \
+cryptography==51.0.1 \
     --hash=sha256:7b46165bb56eb4704e2eaaf86f3c940d19154535d9b0ca7d6d590b04060e00d5 \
     --hash=sha256:fa8f5efb344d6908a1ce62f4a24e2e5780f825d6f53f5f50ec5ffacac72936cb \
     --hash=sha256:79def8d059362e7831389ed3be0ecdf58a89386e1271e35dd9f5af84e81bffd0 \
