@@ -170,9 +170,9 @@ test("no code describes Edit access as having a length or an end time", () => {
 });
 
 // Morrow Bridge reconnects by itself with a saved connection once it is reloaded, and the popup
-// shows no Pair Morrow button while one is saved.
+// shows no Connect the Morrow app button while one is saved.
 test("a version mismatch leads with the popup's own Reload button, then the app's Update step", () => {
-  assert.doesNotMatch(problemText("bridge_version_mismatch"), /Pair Morrow/);
+  assert.doesNotMatch(problemText("bridge_version_mismatch"), /Pair Morrow|Connect the Morrow app/);
   assert.match(problemText("bridge_version_mismatch"), /Select Reload Morrow Bridge in the Morrow Bridge popup\. If the versions still do not match, open the Morrow app and select Update Bridge\./);
 });
 
@@ -273,7 +273,7 @@ test("an unknown code still shows the code, so a support conversation can start 
 
 test("one code reads as one line for the single region each page shows a problem in", () => {
   const line = problemText("bridge_not_connected");
-  assert.equal(line, "Morrow is not running on this computer. Morrow Bridge asked the Morrow app on this computer to start a connection, and nothing answered. Open the Morrow app, then select Pair Morrow again.");
+  assert.equal(line, "Morrow is not running on this computer. Morrow Bridge asked the Morrow app on this computer to start a connection, and nothing answered. Open the Morrow app, then select Connect the Morrow app again.");
   assert.doesNotMatch(line, /\s\s|\n/);
 });
 

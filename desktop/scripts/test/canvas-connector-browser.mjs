@@ -1339,7 +1339,7 @@ try {
   assert.equal(await firstInstallSetupGuide.locator("#setup-content").isHidden(), true);
   await captureSetupGuide(firstInstallSetupGuide, "setup-guide-course-data-consent");
   await firstInstallSetupGuide.getByRole("button", { name: "Agree and continue", exact: true }).click();
-  await firstInstallSetupGuide.getByText("Morrow Bridge is not set up to work with Morrow yet", { exact: true }).waitFor();
+  await firstInstallSetupGuide.getByText("Morrow app is not open yet", { exact: true }).waitFor();
   await firstInstallSetupGuide.getByText("Morrow version is checked when Morrow Bridge connects", { exact: true }).waitFor();
   await firstInstallSetupGuide.getByText("No first read is completed yet", { exact: true }).waitFor();
   await firstInstallSetupGuide.getByRole("heading", { name: "Open Morrow", exact: true }).waitFor();
@@ -1364,11 +1364,11 @@ try {
 
   let popup = await context.newPage();
   await popup.goto(`chrome-extension://${EXTENSION_ID}/popup/popup.html`);
-  await popup.getByRole("button", { name: "Pair Morrow", exact: true }).waitFor();
+  await popup.getByRole("button", { name: "Connect the Morrow app", exact: true }).waitFor();
   await captureThemes(popup, "popup-unpaired", 360);
   const pagesBeforePairing = context.pages().length;
   const pairingApprovedAt = performance.now();
-  await popup.getByRole("button", { name: "Pair Morrow", exact: true }).click();
+  await popup.getByRole("button", { name: "Connect the Morrow app", exact: true }).click();
   await popup.locator("#status-announcement").filter({ hasText: /^Morrow: Connected\. Course: Not connected\.$/ }).waitFor({ timeout: 5_000 });
   assert.equal(context.pages().length, pagesBeforePairing, "Pair Morrow pairs in the popup and opens no page");
   await popup.locator("#status-headline").filter({ hasText: /^Connect (?:Canvas|a course)\.$/ }).waitFor();
@@ -4004,7 +4004,7 @@ try {
     await secondGuide.getByRole("button", { name: "Agree and continue", exact: true }).click();
     const secondPopup = await secondContext.newPage();
     await secondPopup.goto(`chrome-extension://${EXTENSION_ID}/popup/popup.html`);
-    await secondPopup.getByRole("button", { name: "Pair Morrow", exact: true }).click();
+    await secondPopup.getByRole("button", { name: "Connect the Morrow app", exact: true }).click();
     await secondPopup.locator("#status-announcement").filter({ hasText: /^Morrow: In another Chrome profile\./ }).waitFor({ timeout: 10_000 });
     assert.equal(await secondPopup.locator("#detail").innerText(), "Morrow is working with Morrow Bridge in another Chrome profile. Only one profile connects at a time, so this profile waits and connects on its own when that profile closes. Select Use Morrow in this profile to move the connection here now.");
     await secondPopup.waitForTimeout(6_000);

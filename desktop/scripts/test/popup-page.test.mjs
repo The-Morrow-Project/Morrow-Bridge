@@ -332,7 +332,7 @@ test("a Bridge Morrow cannot confirm names the Bridge folder to load", async () 
   await page.click("#primary");
   assert.equal(page.hidden("#error"), false);
   assert.match(page.text("#error"), /Show Bridge folder/);
-  assert.match(page.text("#error"), /Pair Morrow again/);
+  assert.match(page.text("#error"), /Connect the Morrow app again/);
 });
 
 test("a version-mismatched Bridge reloads itself in one press", async () => {
