@@ -1,7 +1,7 @@
 {
   "schema": "morrow.source-origin-ledger.v1",
   "status": "unreviewed",
-  "candidateCommit": "e00576daa9649bbcf7445796108561f7fb75ad05",
+  "candidateCommit": "c750415a91c950ff0f17f407acb853395990407b",
   "entries": [
     {
       "path": ".better-web-ui.md",
@@ -247,14 +247,14 @@
     },
     {
       "path": "config/source-rights.manifest.json",
-      "sourceCommit": "84804b3b2c876665421c8e03f1da850069d11ead",
+      "sourceCommit": "13744040bd9ecfb2668363216274c72417b01954",
       "originalPath": "config/source-rights.manifest.json",
       "ownership": "new",
       "dependencies": [],
       "testMapping": [],
       "reviewer": null,
-      "beforeDigest": "bd6c49fae10d42ddfc264f454693f54b144346261384ad22884a514941c3db62",
-      "afterDigest": "a02c4ac83bef86dc71a007b89eee91f4c978c66f42154a31d73115447b7e28ef"
+      "beforeDigest": "a02c4ac83bef86dc71a007b89eee91f4c978c66f42154a31d73115447b7e28ef",
+      "afterDigest": "9fbb00039c9e1260a53dfdc3731d1f5e4421770b4d634aa9b51479034286e1c8"
     },
     {
       "path": "connector/extension-test/versioning.test.mjs",
@@ -10739,14 +10739,14 @@
     },
     {
       "path": "scripts/test/course-find-copies.test.mjs",
-      "sourceCommit": "e5f652db2fbe2349a47faa2a549c6fd91153048c",
+      "sourceCommit": "c750415a91c950ff0f17f407acb853395990407b",
       "originalPath": "scripts/test/course-find-copies.test.mjs",
       "ownership": "new",
       "dependencies": [],
       "testMapping": [],
       "reviewer": null,
-      "beforeDigest": null,
-      "afterDigest": "ae0bcfa16d3a91ecf004054e4f598f69d7a02d56fbfeb56f0a64ca714416c30b"
+      "beforeDigest": "ae0bcfa16d3a91ecf004054e4f598f69d7a02d56fbfeb56f0a64ca714416c30b",
+      "afterDigest": "0dcf946bb7a50584196cd61ba7a352450726d77a0292f5ea6209eeef06ab362b"
     },
     {
       "path": "scripts/test/course-id-from-tab-url.test.mjs",
@@ -11883,14 +11883,14 @@
     },
     {
       "path": "scripts/test/popup-page.test.mjs",
-      "sourceCommit": "e5f652db2fbe2349a47faa2a549c6fd91153048c",
+      "sourceCommit": "c750415a91c950ff0f17f407acb853395990407b",
       "originalPath": "scripts/test/popup-page.test.mjs",
       "ownership": "new",
       "dependencies": [],
       "testMapping": [],
       "reviewer": null,
-      "beforeDigest": null,
-      "afterDigest": "f608eac80f02e39e70eeff711427de6053069e5e90eb416b7c3964d585d88054"
+      "beforeDigest": "f608eac80f02e39e70eeff711427de6053069e5e90eb416b7c3964d585d88054",
+      "afterDigest": "2b577a8cdd22b3c4eb687ebab4f2ace531376512ea591b2fc3a5e44da5219c1e"
     },
     {
       "path": "scripts/test/popup-view.test.mjs",
@@ -12125,14 +12125,14 @@
     },
     {
       "path": "scripts/test/sealed-desktop-bridge.mjs",
-      "sourceCommit": "e5f652db2fbe2349a47faa2a549c6fd91153048c",
+      "sourceCommit": "c750415a91c950ff0f17f407acb853395990407b",
       "originalPath": "scripts/test/sealed-desktop-bridge.mjs",
       "ownership": "new",
       "dependencies": [],
       "testMapping": [],
       "reviewer": null,
-      "beforeDigest": null,
-      "afterDigest": "7c1e7fd29aac55e4b280cfdcc6a97db76409ef25dc77a51a77ea129fa0e5b390"
+      "beforeDigest": "7c1e7fd29aac55e4b280cfdcc6a97db76409ef25dc77a51a77ea129fa0e5b390",
+      "afterDigest": "106f6fdc117e838327a679fed109da70f7804e14ac80223c45c0e37d0dd55ce4"
     },
     {
       "path": "scripts/test/sealed-desktop-bridge.test.mjs",
