@@ -1,7 +1,7 @@
 {
   "schema": "morrow.source-origin-ledger.v1",
   "status": "unreviewed",
-  "candidateCommit": "ec782c577dd7fc6f97baadccbe364280a7bf4628",
+  "candidateCommit": "10d24628a0ce058491f609adf468499c4de29bad",
   "entries": [
     {
       "path": ".better-web-ui.md",
@@ -247,14 +247,14 @@
     },
     {
       "path": "config/source-rights.manifest.json",
-      "sourceCommit": "3649285ec9dffe1ce09ae7231fd40f9cf9370b32",
+      "sourceCommit": "1ab77e236c6fb6ec017a20d7d30d339c2e70caf7",
       "originalPath": "config/source-rights.manifest.json",
       "ownership": "new",
       "dependencies": [],
       "testMapping": [],
       "reviewer": null,
-      "beforeDigest": "9fbb00039c9e1260a53dfdc3731d1f5e4421770b4d634aa9b51479034286e1c8",
-      "afterDigest": "e7ef6c09179bdf7127a4dcd6abbcdf684c3535c41cc92ea7bc7a766ee914fd42"
+      "beforeDigest": "e7ef6c09179bdf7127a4dcd6abbcdf684c3535c41cc92ea7bc7a766ee914fd42",
+      "afterDigest": "93160a5864d30fb6e35c5744fe3a4f0c7fa5382a2156abae59a3f71576b33b24"
     },
     {
       "path": "connector/extension-test/versioning.test.mjs",
@@ -10090,14 +10090,14 @@
     },
     {
       "path": "scripts/test/canvas-connector-browser.mjs",
-      "sourceCommit": "ec782c577dd7fc6f97baadccbe364280a7bf4628",
+      "sourceCommit": "10d24628a0ce058491f609adf468499c4de29bad",
       "originalPath": "scripts/test/canvas-connector-browser.mjs",
       "ownership": "new",
       "dependencies": [],
       "testMapping": [],
       "reviewer": null,
-      "beforeDigest": "6bf202fc066154e0101f7a20e8a8d9f4241ca8bdc89b443aaaf6d76472ebc8b5",
-      "afterDigest": "6967fe2344f425952aa86cae1f5d79b3022b9ebb71ebf5aff175a272ca497ca6"
+      "beforeDigest": "6967fe2344f425952aa86cae1f5d79b3022b9ebb71ebf5aff175a272ca497ca6",
+      "afterDigest": "1129e2703de218c654593f4c387fc9f00116fe46ddd5db3931bdd5095c02a5ed"
     },
     {
       "path": "scripts/test/canvas-connector-package.test.mjs",
