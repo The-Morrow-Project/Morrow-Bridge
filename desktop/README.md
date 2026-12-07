@@ -328,7 +328,7 @@ Client configuration contains only the local Node command, server entry path, wo
 
 ## The Morrow Bridge app
 
-Morrow Bridge is one desktop application. It carries the Morrow MCP runtime, the Node runtime that runs it, and the Bridge browser extension files Chrome loads. `installer/electron-builder.config.cjs` builds `Morrow-<version>-mac-arm64.dmg`, a matching Mac ZIP, and `Morrow-<version>-win-x64.exe`. This checkout carries Morrow Bridge for Mac and Windows 1.0.17. Published downloads are Mac 1.0.17 and Windows 1.0.17, reviewed on 2026-12-06.
+Morrow Bridge is one desktop application. It carries the Morrow MCP runtime, the Node runtime that runs it, and the Bridge browser extension files Chrome loads. `installer/electron-builder.config.cjs` builds `Morrow-<version>-mac-arm64.dmg`, a matching Mac ZIP, and `Morrow-<version>-win-x64.exe`. This checkout carries Morrow Bridge for Mac and Windows 1.0.17. Published downloads are Mac 1.0.17 and Windows 1.0.17, reviewed on 2026-12-07.
 
 | System | Artifact | What has been checked |
 | --- | --- | --- |

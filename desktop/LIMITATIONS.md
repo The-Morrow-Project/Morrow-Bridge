@@ -1,6 +1,6 @@
 # Limitations
 
-Morrow Bridge for Mac and Windows `1.0.17` runs on Mac with Apple silicon and Windows x64 (published 2026-12-06, tag `desktop/v1.0.17`). No Windows 1.0.6 or 1.0.7 asset was published. Live provider verification remains subject to the evidence below. The version is not an Instructure authorization claim.
+Morrow Bridge for Mac and Windows `1.0.17` runs on Mac with Apple silicon and Windows x64 (published 2026-12-07, tag `desktop/v1.0.17`). No Windows 1.0.6 or 1.0.7 asset was published. Live provider verification remains subject to the evidence below. The version is not an Instructure authorization claim.
 
 ## Platform coverage
 
